@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thư viện style web sản phẩm</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--text:#1d1c1a;--muted:#6b6862;--line:#e2ded6;--accent:#1d1c1a}
+@media (prefers-color-scheme:dark){:root{--bg:#151413;--card:#1f1e1c;--text:#f1eee8;--muted:#a19d95;--line:#33312d;--accent:#f1eee8}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,"Segoe UI",sans-serif;padding:40px 16px 80px;overflow-x:clip}
+header{max-width:1320px;margin:0 auto 28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1}
+header p{color:var(--muted);max-width:60ch}
+input{font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);min-width:260px}
+.grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.img{aspect-ratio:16/9;background:var(--line);display:grid;place-items:center;color:var(--muted)}
+.img img{width:100%;height:100%;object-fit:cover}
+.txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.no{font:700 12px/1 ui-monospace,monospace;color:var(--muted)}
+h2{font-size:20px;line-height:1.2}
+.ng{color:var(--muted);font-size:13px}
+.meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.chips{display:flex} .chips i{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);margin-left:-6px} .chips i:first-child{margin-left:0}
+.txt a{font-weight:600;font-size:13px}
+.hide{display:none}
+</style></head><body>
+<header><div><h1>Thư viện style web sản phẩm</h1><p>20 hướng thẩm mỹ gợi ý theo ngành. Đây là điểm xuất phát để biến tấu, không phải khuôn cố định.</p></div>
+<input type="search" id="q" placeholder="Lọc theo ngành, ví dụ: mỹ phẩm" aria-label="Lọc style theo ngành"></header>
+<main class="grid">
+<article data-k="điện ảnh tối đồ uống, ô tô, game, rượu mạnh, thiết bị âm thanh cao cấp cinematic dark, spotlight product, moody scroll storytelling">
+  <div class="img"><img src="preview/01_dien-anh-toi.webp" alt="Ảnh xem trước style Điện ảnh tối" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">01</div>
+    <h2>Điện ảnh tối</h2>
+    <p class="ng">đồ uống, ô tô, game, rượu mạnh, thiết bị âm thanh cao cấp</p>
+    <p>Như ngồi trong rạp khi đèn vừa tắt: nền gần đen, một chùm sáng rơi lên sản phẩm, mọi thứ còn lại lùi vào bóng tối. Người xem thấy mạnh, bí ẩn, đáng khao khát, nên hợp đồ uống, ô tô, game, nơi cảm giác quan trọng hơn thông số.</p>
+    <div class="meta"><span class="chips"><i style="background:#0A0A0C" title="#0A0A0C"></i><i style="background:#17171B" title="#17171B"></i><i style="background:#F2F2F0" title="#F2F2F0"></i><i style="background:#FF4D2E" title="#FF4D2E"></i></span><span class="f">Barlow Condensed (600, 700), viết hoa + Inter (400, 500)</span></div>
+    <a href="01_dien-anh-toi.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="tối giản thụy sĩ, lưới chặt nội thất, kiến trúc, phần mềm b2b, thiết kế công nghiệp swiss grid, helvetica minimal, rational layout">
+  <div class="img"><img src="preview/02_toi-gian-thuy-si.webp" alt="Ảnh xem trước style Tối giản Thụy Sĩ, lưới chặt" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">02</div>
+    <h2>Tối giản Thụy Sĩ, lưới chặt</h2>
+    <p class="ng">nội thất, kiến trúc, phần mềm B2B, thiết kế công nghiệp</p>
+    <p>Như một cuốn catalogue được sắp bằng thước kẻ: mọi thứ thẳng hàng, nền sáng, chữ đậm rõ, ảnh sản phẩm là điểm duy nhất có màu. Người xem thấy thông minh, có trật tự, đáng tin, nên hợp nội thất, kiến trúc, phần mềm B2B nơi sản phẩm tự nói chuyện.</p>
+    <div class="meta"><span class="chips"><i style="background:#F5F5F2" title="#F5F5F2"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#111111" title="#111111"></i><i style="background:#D50011" title="#D50011"></i></span><span class="f">Inter Tight (600, 700) + IBM Plex Mono (400) cho nhãn, số</span></div>
+    <a href="02_toi-gian-thuy-si.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="tạp chí sang, chữ có chân mỹ phẩm, nước hoa, trang sức, khách sạn, thời trang cao cấp luxury editorial, serif magazine, quiet luxury">
+  <div class="img"><img src="preview/03_tap-chi-sang.webp" alt="Ảnh xem trước style Tạp chí sang, chữ có chân" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">03</div>
+    <h2>Tạp chí sang, chữ có chân</h2>
+    <p class="ng">mỹ phẩm, nước hoa, trang sức, khách sạn, thời trang cao cấp</p>
+    <p>Như lật trang một tạp chí thời trang dày giấy: chữ có chân thanh lịch, ảnh lớn thở rộng, câu chữ ít mà chọn lọc. Người xem thấy tinh tế, hiếm, đáng giữ lại, nên hợp mỹ phẩm, trang sức, khách sạn nơi cảm giác sang quan trọng hơn lời chào hàng.</p>
+    <div class="meta"><span class="chips"><i style="background:#F6F1E9" title="#F6F1E9"></i><i style="background:#EBE3D6" title="#EBE3D6"></i><i style="background:#1C1917" title="#1C1917"></i><i style="background:#7F5C33" title="#7F5C33"></i></span><span class="f">Cormorant Garamond (400, 500, nghiêng) + Epilogue (400)</span></div>
+    <a href="03_tap-chi-sang.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="pop khối màu neo-brutalism app, đồ ăn vặt, startup, công cụ cho nhà sáng tạo, sự kiện trẻ neo-brutalism, flat color blocks, hard shadow">
+  <div class="img"><img src="preview/04_pop-khoi-mau.webp" alt="Ảnh xem trước style Pop khối màu neo-brutalism" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">04</div>
+    <h2>Pop khối màu neo-brutalism</h2>
+    <p class="ng">app, đồ ăn vặt, startup, công cụ cho nhà sáng tạo, sự kiện trẻ</p>
+    <p>Như một tấm sticker khổ lớn dán lên trang: màu phẳng chói, viền đen dày, bóng đổ cứng không nhòe, mọi thứ như đang la lên &quot;nhìn tôi&quot;. Người xem thấy vui, thẳng thắn, trẻ, nên hợp app, đồ ăn vặt, startup cần nổi bật ngay giây đầu.</p>
+    <div class="meta"><span class="chips"><i style="background:#FFF4D6" title="#FFF4D6"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#111111" title="#111111"></i><i style="background:#FF4F81" title="#FF4F81"></i></span><span class="f">Bricolage Grotesque (800) + Space Grotesk (400, 500)</span></div>
+    <a href="04_pop-khoi-mau.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="poster retro thập niên 70 bia thủ công, cà phê, nước giải khát, thời trang đường phố, quán nhậu, đĩa nhạc 70s retro poster, warm earth tones, groovy serif">
+  <div class="img"><img src="preview/05_poster-retro-70.webp" alt="Ảnh xem trước style Poster retro thập niên 70" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">05</div>
+    <h2>Poster retro thập niên 70</h2>
+    <p class="ng">bia thủ công, cà phê, nước giải khát, thời trang đường phố, quán nhậu, đĩa nhạc</p>
+    <p>Như tấm poster hòa nhạc hay bao bì soda thập niên 70 vẫn còn thơm mùi giấy cũ: màu cam cháy, mù tạt, nâu đất, chữ có chân tròn mập, họa tiết sóng và vòng cung. Người xem thấy ấm, vui, hoài niệm, nên hợp bia, cà phê, thời trang đường phố nơi thương hiệu muốn có &quot;chất riêng&quot;.</p>
+    <div class="meta"><span class="chips"><i style="background:#F3E2C3" title="#F3E2C3"></i><i style="background:#E8CFA0" title="#E8CFA0"></i><i style="background:#3B2314" title="#3B2314"></i><i style="background:#9E3D0B" title="#9E3D0B"></i><i style="background:#E0A526" title="#E0A526"></i></span><span class="f">Fraunces (700, 900; bật trục SOFT 100 cho nét mềm kiểu Cooper) + Chivo (400)</span></div>
+    <a href="05_poster-retro-70.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="hữu cơ tự nhiên nông sản, trà, mỹ phẩm thiên nhiên, thực phẩm sạch, nến và tinh dầu organic natural, earthy botanical, soft handmade">
+  <div class="img"><img src="preview/06_huu-co-tu-nhien.webp" alt="Ảnh xem trước style Hữu cơ tự nhiên" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">06</div>
+    <h2>Hữu cơ tự nhiên</h2>
+    <p class="ng">nông sản, trà, mỹ phẩm thiên nhiên, thực phẩm sạch, nến và tinh dầu</p>
+    <p>Như bước vào vườn lúc sáng sớm: màu rêu, đất, kem; chất liệu giấy, vải, lá; hình khối mềm không góc cạnh. Người xem thấy yên, thật, thuộc về đất, nên hợp nông sản, trà, mỹ phẩm thiên nhiên nơi câu chuyện nguồn gốc là điểm bán.</p>
+    <div class="meta"><span class="chips"><i style="background:#F2EEE3" title="#F2EEE3"></i><i style="background:#E6E0CF" title="#E6E0CF"></i><i style="background:#25301F" title="#25301F"></i><i style="background:#4F6B3A" title="#4F6B3A"></i></span><span class="f">Alegreya (500, 700) + Nunito (400)</span></div>
+    <a href="06_huu-co-tu-nhien.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="lưới bento công nghệ saas, thiết bị điện tử, phụ kiện công nghệ, app di động, đồ thông minh bento grid, tech product tiles, modular cards">
+  <div class="img"><img src="preview/07_bento-cong-nghe.webp" alt="Ảnh xem trước style Lưới bento công nghệ" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">07</div>
+    <h2>Lưới bento công nghệ</h2>
+    <p class="ng">SaaS, thiết bị điện tử, phụ kiện công nghệ, app di động, đồ thông minh</p>
+    <p>Như hộp cơm bento: mỗi ngăn một món, ngăn to ngăn nhỏ xếp khít nhau thành một bức tranh gọn. Người xem quét một lượt là nắm được tính năng, thấy hiện đại, ngăn nắp, nên hợp SaaS, thiết bị điện tử nơi cần giới thiệu nhiều điểm mạnh mà không rối.</p>
+    <div class="meta"><span class="chips"><i style="background:#0B0D12" title="#0B0D12"></i><i style="background:#151922" title="#151922"></i><i style="background:#EDF0F7" title="#EDF0F7"></i><i style="background:#6C8CFF" title="#6C8CFF"></i></span><span class="f">Geist (600) + JetBrains Mono (400) cho nhãn, số</span></div>
+    <a href="07_bento-cong-nghe.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="vẽ tay vui nhộn đồ trẻ em, mẹ và bé, ăn vặt, đồ uống thân thiện hand-drawn illustration, playful kids brand, doodle">
+  <div class="img"><img src="preview/08_ve-tay-vui-nhon.webp" alt="Ảnh xem trước style Vẽ tay vui nhộn" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">08</div>
+    <h2>Vẽ tay vui nhộn</h2>
+    <p class="ng">Đồ trẻ em, mẹ và bé, ăn vặt, đồ uống thân thiện</p>
+    <p>Như mở hộp bút màu của con: nét vẽ lệch nhẹ, màu kẹo, mọi thứ hơi nghiêng và biết nhún nhảy. Người xem (bố mẹ lẫn bé) thấy an toàn và muốn chạm vào. Hợp đồ trẻ em, mẹ và bé, ăn vặt vì hình vẽ tay làm sản phẩm bớt &quot;công nghiệp&quot;.</p>
+    <div class="meta"><span class="chips"><i style="background:#FFF6E5" title="#FFF6E5"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#2B2A33" title="#2B2A33"></i><i style="background:#FF6B35" title="#FF6B35"></i></span><span class="f">Baloo 2 (700, 800) + Nunito (400, 600)</span></div>
+    <a href="08_ve-tay-vui-nhon.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="y tế sạch, đáng tin phòng khám, dược, bảo hiểm sức khỏe, thiết bị y tế gia đình clean healthcare, trust, calm medical ui">
+  <div class="img"><img src="preview/09_y-te-sach.webp" alt="Ảnh xem trước style Y tế sạch, đáng tin" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">09</div>
+    <h2>Y tế sạch, đáng tin</h2>
+    <p class="ng">Phòng khám, dược, bảo hiểm sức khỏe, thiết bị y tế gia đình</p>
+    <p>Như bước vào phòng khám sạch, sáng, nhân viên nói chậm và rõ. Người xem thấy yên tâm, không bị ép mua. Hợp ngành y tế, dược, bảo hiểm vì tin cậy quan trọng hơn gây choáng.</p>
+    <div class="meta"><span class="chips"><i style="background:#F7FAFC" title="#F7FAFC"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#12263A" title="#12263A"></i><i style="background:#0E7C86" title="#0E7C86"></i></span><span class="f">Lexend (500, 600) + Public Sans (400, 600)</span></div>
+    <a href="09_y-te-sach.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="tài chính vững chãi ngân hàng, đầu tư, quản lý tài sản, fintech, bảo hiểm nhân thọ fintech trust, navy and gold, editorial serif">
+  <div class="img"><img src="preview/10_tai-chinh-vung-chai.webp" alt="Ảnh xem trước style Tài chính vững chãi" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">10</div>
+    <h2>Tài chính vững chãi</h2>
+    <p class="ng">Ngân hàng, đầu tư, quản lý tài sản, fintech, bảo hiểm nhân thọ</p>
+    <p>Như bước vào sảnh ngân hàng lâu đời: tường đá, ánh đèn ấm, giọng nói điềm đạm. Người xem thấy tiền của mình an toàn và người phía sau biết mình đang làm gì. Hợp ngân hàng, đầu tư vì cảm giác kiểm soát và thận trọng là thứ họ mua.</p>
+    <div class="meta"><span class="chips"><i style="background:#0B1F3A" title="#0B1F3A"></i><i style="background:#12305A" title="#12305A"></i><i style="background:#F3F5F8" title="#F3F5F8"></i><i style="background:#C9A24B" title="#C9A24B"></i></span><span class="f">Newsreader (500, 600) + IBM Plex Sans (400, 500)</span></div>
+    <a href="10_tai-chinh-vung-chai.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="kỹ thuật bản vẽ blueprint máy móc, thiết bị gia dụng, phụ tùng, dụng cụ, thiết bị điện tử phần cứng blueprint technical drawing, exploded view, spec sheet">
+  <div class="img"><img src="preview/11_ky-thuat-ban-ve.webp" alt="Ảnh xem trước style Kỹ thuật bản vẽ blueprint" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">11</div>
+    <h2>Kỹ thuật bản vẽ blueprint</h2>
+    <p class="ng">Máy móc, thiết bị gia dụng, phụ tùng, dụng cụ, thiết bị điện tử phần cứng</p>
+    <p>Như mở bản vẽ kỹ sư: nét mảnh chính xác, kích thước ghi rõ, mọi bộ phận đều có tên. Người xem thấy sản phẩm được tính toán kỹ, đáng tiền. Hợp máy móc, thiết bị gia dụng, phụ tùng vì khách muốn biết &quot;bên trong có gì&quot; trước khi mua.</p>
+    <div class="meta"><span class="chips"><i style="background:#0F3A6B" title="#0F3A6B"></i><i style="background:#164A85" title="#164A85"></i><i style="background:#F0F6FF" title="#F0F6FF"></i><i style="background:#FFD23F" title="#FFD23F"></i></span><span class="f">Chakra Petch (600, 700) + IBM Plex Mono (400) cho nhãn, số</span></div>
+    <a href="11_ky-thuat-ban-ve.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="kiến trúc ánh sáng bất động sản, resort, khách sạn, nội thất cao cấp, văn phòng thiết kế architectural light, luxury resort, golden hour">
+  <div class="img"><img src="preview/12_kien-truc-anh-sang.webp" alt="Ảnh xem trước style Kiến trúc ánh sáng" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">12</div>
+    <h2>Kiến trúc ánh sáng</h2>
+    <p class="ng">Bất động sản, resort, khách sạn, nội thất cao cấp, văn phòng thiết kế</p>
+    <p>Như đứng trong một tòa nhà lúc nắng xiên qua khe cửa: ánh sáng, bóng đổ và vật liệu là nhân vật chính, chữ chỉ thì thầm. Người xem hình dung mình đang sống hoặc nghỉ ở đó. Hợp bất động sản, resort vì thứ bán là không gian và cảm giác.</p>
+    <div class="meta"><span class="chips"><i style="background:#F6F1E9" title="#F6F1E9"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#2A2622" title="#2A2622"></i><i style="background:#B8864B" title="#B8864B"></i></span><span class="f">Prata (400) + Manrope (400, 500)</span></div>
+    <a href="12_kien-truc-anh-sang.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="ẩm thực ấm cúng nhà hàng, tiệm bánh, quán cà phê, đặc sản, thực phẩm thủ công warm bakery, rustic restaurant, artisan food">
+  <div class="img"><img src="preview/13_am-thuc-am-cung.webp" alt="Ảnh xem trước style Ẩm thực ấm cúng" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">13</div>
+    <h2>Ẩm thực ấm cúng</h2>
+    <p class="ng">Nhà hàng, tiệm bánh, quán cà phê, đặc sản, thực phẩm thủ công</p>
+    <p>Như mở cửa tiệm bánh lúc sáng sớm: mùi bột nướng, đèn vàng, bàn gỗ, người làm bánh chào bằng nụ cười. Người xem thấy đói và thấy được chào đón. Hợp nhà hàng, tiệm bánh vì thứ bán là cảm giác ngồi xuống và ăn.</p>
+    <div class="meta"><span class="chips"><i style="background:#FBF3E4" title="#FBF3E4"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#3B2418" title="#3B2418"></i><i style="background:#B8341F" title="#B8341F"></i></span><span class="f">Playfair Display (600, 700) + Lora (400)</span></div>
+    <a href="13_am-thuc-am-cung.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="thể thao năng lượng giày thể thao, quần áo tập, phòng gym, nước thể thao, phụ kiện chạy bộ athletic bold typography, speed energy, sportswear">
+  <div class="img"><img src="preview/14_the-thao-nang-luong.webp" alt="Ảnh xem trước style Thể thao năng lượng" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">14</div>
+    <h2>Thể thao năng lượng</h2>
+    <p class="ng">Giày thể thao, quần áo tập, phòng gym, nước thể thao, phụ kiện chạy bộ</p>
+    <p>Như tiếng còi xuất phát: tim đập nhanh, chữ to, hình cắt sát. Người xem thấy muốn đứng dậy và tập ngay. Hợp giày, gym, nước thể thao vì thứ bán là động lực và tốc độ.</p>
+    <div class="meta"><span class="chips"><i style="background:#0A0A0A" title="#0A0A0A"></i><i style="background:#161616" title="#161616"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#C6FF00" title="#C6FF00"></i></span><span class="f">Anton + Archivo (400, 600)</span></div>
+    <a href="14_the-thao-nang-luong.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="thời trang thể nghiệm thời trang, nghệ thuật, phụ kiện thiết kế, bộ sưu tập giới hạn, galerie, nhà thiết kế độc lập experimental fashion typography, anti-design brutal editorial, kinetic type fashion">
+  <div class="img"><img src="preview/15_thoi-trang-the-nghiem.webp" alt="Ảnh xem trước style Thời trang thể nghiệm" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">15</div>
+    <h2>Thời trang thể nghiệm</h2>
+    <p class="ng">thời trang, nghệ thuật, phụ kiện thiết kế, bộ sưu tập giới hạn, galerie, nhà thiết kế độc lập</p>
+    <p>Người xem thấy như lật một tạp chí nghệ thuật in lỗi có chủ ý: chữ rất to, chồng lên ảnh, cắt ngang sản phẩm, lúc thì thầm lúc thì hét. Hợp thời trang và nghệ thuật vì chính chữ cũng là một món đồ thiết kế, không chỉ là chú thích.</p>
+    <div class="meta"><span class="chips"><i style="background:#EDEAE2" title="#EDEAE2"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#111111" title="#111111"></i><i style="background:#C9240E" title="#C9240E"></i></span><span class="f">Darker Grotesque (900, chữ hẹp cao) + Space Mono</span></div>
+    <a href="15_thoi-trang-the-nghiem.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="di sản á đông, văn hóa việt trà, gốm sứ, sơn mài, quà tặng, đặc sản, du lịch văn hóa, nghề thủ công vietnamese heritage design, lacquer ceramic craft website, oriental minimal editorial">
+  <div class="img"><img src="preview/16_di-san-a-dong.webp" alt="Ảnh xem trước style Di sản Á Đông, văn hóa Việt" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">16</div>
+    <h2>Di sản Á Đông, văn hóa Việt</h2>
+    <p class="ng">trà, gốm sứ, sơn mài, quà tặng, đặc sản, du lịch văn hóa, nghề thủ công</p>
+    <p>Người xem thấy chậm lại, trang nghiêm mà ấm: như bước vào một gian trưng bày nhỏ có mùi trà và gỗ cũ. Hợp hàng thủ công và quà tặng vì kể được câu chuyện nghề, người làm, chất liệu, chứ không chỉ khoe món đồ.</p>
+    <div class="meta"><span class="chips"><i style="background:#1B1410" title="#1B1410"></i><i style="background:#2A1D16" title="#2A1D16"></i><i style="background:#F1E6D0" title="#F1E6D0"></i><i style="background:#D9A84A" title="#D9A84A"></i></span><span class="f">Noto Serif Display + Be Vietnam Pro</span></div>
+    <a href="16_di-san-a-dong.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="tương lai y2k, ánh chrome âm nhạc, sự kiện, lễ hội, đồ công nghệ giới trẻ, tai nghe, phụ kiện, game y2k futurism chrome, liquid metal 3d web, retro future bubble ui">
+  <div class="img"><img src="preview/17_tuong-lai-y2k.webp" alt="Ảnh xem trước style Tương lai Y2K, ánh chrome" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">17</div>
+    <h2>Tương lai Y2K, ánh chrome</h2>
+    <p class="ng">âm nhạc, sự kiện, lễ hội, đồ công nghệ giới trẻ, tai nghe, phụ kiện, game</p>
+    <p>Người xem thấy như đầu những năm 2000 tưởng tượng về tương lai: kim loại bóng, bong bóng, ngôi sao bốn cánh, giao diện trong suốt. Hợp âm nhạc, sự kiện, đồ công nghệ giới trẻ vì vừa hoài niệm vừa sáng, và chrome phản chiếu rất ăn với 3D.</p>
+    <div class="meta"><span class="chips"><i style="background:#0B0D17" title="#0B0D17"></i><i style="background:#171B2E" title="#171B2E"></i><i style="background:#EEF1FF" title="#EEF1FF"></i><i style="background:#7DF9FF" title="#7DF9FF"></i></span><span class="f">Unbounded (bo tròn, rộng) + Space Grotesk</span></div>
+    <a href="17_tuong-lai-y2k.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="xanh bền vững năng lượng sạch, xe điện, pin, điện mặt trời, thiết bị tiết kiệm điện, sản phẩm thân thiện môi trường sustainable tech, clean energy website, electric vehicle landing">
+  <div class="img"><img src="preview/18_xanh-ben-vung.webp" alt="Ảnh xem trước style Xanh bền vững" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">18</div>
+    <h2>Xanh bền vững</h2>
+    <p class="ng">năng lượng sạch, xe điện, pin, điện mặt trời, thiết bị tiết kiệm điện, sản phẩm thân thiện môi trường</p>
+    <p>Người xem thấy sạch, nhẹ, có hy vọng và đáng tin: công nghệ đứng cạnh thiên nhiên chứ không đè lên nó. Hợp xe điện và năng lượng sạch vì cần vừa hiện đại vừa chứng minh được con số, không chỉ nói đẹp.</p>
+    <div class="meta"><span class="chips"><i style="background:#F3F8F1" title="#F3F8F1"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#0F2A1D" title="#0F2A1D"></i><i style="background:#0E7A43" title="#0E7A43"></i></span><span class="f">Plus Jakarta Sans (đậm 700 tới 800) + Hanken Grotesk</span></div>
+    <a href="18_xanh-ben-vung.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="phiêu lưu, bản đồ địa hình tour du lịch, đồ dã ngoại, leo núi, cắm trại, túi balo, áo khoác outdoor, xe đạp, ứng dụng bản đồ topographic map web design, outdoor adventure website, expedition field guide">
+  <div class="img"><img src="preview/19_phieu-luu-dia-hinh.webp" alt="Ảnh xem trước style Phiêu lưu, bản đồ địa hình" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">19</div>
+    <h2>Phiêu lưu, bản đồ địa hình</h2>
+    <p class="ng">tour du lịch, đồ dã ngoại, leo núi, cắm trại, túi balo, áo khoác outdoor, xe đạp, ứng dụng bản đồ</p>
+    <p>Người xem thấy như cầm cuốn sổ tay thám hiểm và tấm bản đồ giấy sắp đi đâu đó: háo hức, bụi đường, đáng tin. Hợp tour và đồ dã ngoại vì sản phẩm gắn với địa điểm, độ cao, thời tiết; đường đồng mức và tọa độ kể điều đó rất tự nhiên.</p>
+    <div class="meta"><span class="chips"><i style="background:#EFE4CC" title="#EFE4CC"></i><i style="background:#F8F0DD" title="#F8F0DD"></i><i style="background:#2B2A1F" title="#2B2A1F"></i><i style="background:#B3410F" title="#B3410F"></i></span><span class="f">Saira Extra Condensed (800, viết hoa) + Roboto Mono</span></div>
+    <a href="19_phieu-luu-dia-hinh.md">Mở thẻ</a>
+  </div>
+</article>
+<article data-k="học tập thân thiện khóa học, đào tạo, edtech, trung tâm ngoại ngữ, sách và dụng cụ học tập, ứng dụng học friendly edtech landing page, playful learning illustration, gamified course website">
+  <div class="img"><img src="preview/20_hoc-tap-than-thien.webp" alt="Ảnh xem trước style Học tập thân thiện" loading="lazy"></div>
+  <div class="txt">
+    <div class="no">20</div>
+    <h2>Học tập thân thiện</h2>
+    <p class="ng">khóa học, đào tạo, edtech, trung tâm ngoại ngữ, sách và dụng cụ học tập, ứng dụng học</p>
+    <p>Người xem thấy được chào đón, không bị phán xét, và tin là mình học được. Hợp khóa học và edtech vì phụ huynh, người đi làm cần cảm giác an toàn, dễ bắt đầu; lộ trình, tiến độ, người thật cần hiện ra rõ.</p>
+    <div class="meta"><span class="chips"><i style="background:#FFF8E7" title="#FFF8E7"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#1F2340" title="#1F2340"></i><i style="background:#4F46E5" title="#4F46E5"></i></span><span class="f">Paytone One (đậm, tròn, vững) + Nunito Sans</span></div>
+    <a href="20_hoc-tap-than-thien.md">Mở thẻ</a>
+  </div>
+</article></main>
+<script>
+document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();
+document.querySelectorAll('article').forEach(a=>a.classList.toggle('hide',q&&!a.dataset.k.includes(q)));});
+</script></body></html>

@@ -1,0 +1,12 @@
+{
+  "name": "webmotion",
+  "owner": { "name": "andyluu98" },
+  "description": "Plugin Claude Code dựng website giới thiệu sản phẩm có 3D, cuộn mượt và hình minh họa AI.",
+  "plugins": [
+    {
+      "name": "webmotion",
+      "source": "./",
+      "description": "Dựng website giới thiệu sản phẩm có 3D (Three.js), cuộn mượt (GSAP + Lenis), hình minh họa AI, 20 style gợi ý theo ngành."
+    }
+  ]
+}

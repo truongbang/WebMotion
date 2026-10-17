@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Web sản phẩm 3D | 20 style gợi ý cho trang giới thiệu sản phẩm</title>
+<title>WebMotion | Web sản phẩm biết chuyển động</title>
 <meta name="description" content="Plugin Claude Code dựng trang giới thiệu sản phẩm có 3D, cuộn mượt và hình minh họa AI. Thư viện 20 style gợi ý theo ngành để biến tấu cho từng sản phẩm.">
 <meta name="theme-color" content="#0b0b0c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Web sản phẩm 3D: 20 style gợi ý">
+<meta property="og:title" content="WebMotion: web sản phẩm biết chuyển động">
 <meta property="og:description" content="Dựng trang giới thiệu sản phẩm có 3D, cuộn mượt, hình minh họa AI. 20 hướng thẩm mỹ theo ngành.">
-<meta property="og:image" content="https://andyluu98.github.io/web-san-pham-3d-site/assets/og.jpg">
+<meta property="og:image" content="https://andyluu98.github.io/WebMotion/site/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff5b2e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,9 +116,9 @@ section.block{padding:clamp(96px,14vh,170px) var(--gutter)}
 .chip:hover{color:var(--text)}
 .count{margin-left:auto;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
-.card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
 .card:hover{border-color:rgba(242,238,230,.3);transform:translateY(-4px)}
-.card .ph{aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
+.card .ph{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover .ph img{transform:scale(1.05)}
 .card .tx{padding:18px 20px 20px;display:grid;gap:8px}
@@ -129,6 +129,18 @@ section.block{padding:clamp(96px,14vh,170px) var(--gutter)}
 .sw i{width:18px;height:18px;border-radius:50%;border:2px solid var(--surface);margin-left:-5px}
 .sw i:first-child{margin-left:0}
 .card[hidden]{display:none}
+.card .open{display:block;width:100%;text-align:left}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.act button,.act a{font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--text);transition:background .2s,color .2s,border-color .2s}
+.act button:hover,.act a:hover{border-color:rgba(242,238,230,.4)}
+.act .p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.how div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.how b{color:var(--text)}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--text);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 .empty{color:var(--muted);padding:40px 0}
 
 /* ---------- Hộp chi tiết style ---------- */
@@ -177,6 +189,7 @@ dialog::backdrop{background:rgba(5,5,6,.72);-webkit-backdrop-filter:blur(6px);ba
 .cmd pre{font-family:var(--f-mono);font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--text)}
 .copy{font-family:var(--f-mono);font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .copy:hover{color:var(--text)}
+.note code{font-family:var(--f-mono);font-size:13px;color:var(--text);background:rgba(242,238,230,.07);padding:2px 6px;border-radius:6px}
 .note{border-left:2px solid var(--accent);padding:4px 0 4px 16px;color:var(--muted);font-size:15px;margin-top:22px}
 @media (max-width:860px){.install{grid-template-columns:1fr}}
 
@@ -193,12 +206,13 @@ footer p{max-width:70ch}
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__ok)document.documentElement.classList.add("fail")},4000);</script>
 
 <nav id="nav" aria-label="Điều hướng chính">
-  <a class="logo" href="#top"><i aria-hidden="true"></i>web-san-pham-3d</a>
+  <a class="logo" href="#top"><i aria-hidden="true"></i>WebMotion</a>
   <ul>
     <li><a href="#cach-lam">Cách làm</a></li>
     <li><a href="#thu-vien">Thư viện style</a></li>
     <li><a href="#ben-trong">Bên trong</a></li>
     <li><a href="#cai-dat">Cài đặt</a></li>
+    <li><a href="https://github.com/andyluu98/WebMotion" target="_blank" rel="noopener">GitHub ↗</a></li>
   </ul>
   <a class="btn pri" href="#thu-vien">Xem 20 style</a>
 </nav>
@@ -207,7 +221,7 @@ footer p{max-width:70ch}
   <section class="hero" aria-labelledby="h1">
     <div class="wall-wrap" aria-hidden="true"><div class="wall" id="wall"></div></div>
     <div class="hero-in">
-      <span class="mono kicker hero-k">Plugin cho Claude Code</span>
+      <span class="mono kicker hero-k">WebMotion · Plugin cho Claude Code</span>
       <h1 id="h1"><span class="ln"><span>Một sản phẩm.</span></span><span class="ln"><span>Hai mươi cách</span></span><span class="ln"><span><em>kể chuyện.</em></span></span></h1>
       <p class="lead hero-p">Dựng trang giới thiệu sản phẩm có khối 3D xoay được, cuộn mượt và hình minh họa AI. Chọn hướng thẩm mỹ từ thư viện 20 style theo ngành, rồi biến tấu cho đúng chất của sản phẩm.</p>
       <div class="cta hero-c">
@@ -254,6 +268,7 @@ footer p{max-width:70ch}
       <div class="chips" id="chips" role="group" aria-label="Lọc nhanh theo ngành"></div>
       <span class="count mono" id="count" aria-live="polite"></span>
     </div>
+    <div class="how rv"><div><b>Chép lệnh</b>: câu lệnh dán thẳng vào Claude Code đã cài WebMotion, thay tên sản phẩm là xong.</div><div><b>Chép thẻ</b>: nguyên thẻ style kèm lời dặn, dán vào AI nào cũng được, kể cả chưa cài plugin.</div><div><b>Thẻ ↗</b>: đọc thẻ style trên GitHub. Bấm vào ảnh để xem chi tiết màu, font, điều nên tránh.</div></div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>Chưa có style khớp từ khóa này. Thử một ngành gần nghĩa hoặc xóa ô tìm.</p>
   </section>
@@ -283,13 +298,13 @@ footer p{max-width:70ch}
         <span class="mono kicker">Cài đặt</span>
         <h2 id="h-ins">Ba lệnh là dùng được</h2>
         <p>Cài qua marketplace của Claude Code, rồi cài các gói Python cho bước tách nền. Sau đó chỉ cần nói với Claude: "Làm web giới thiệu sản phẩm X", kèm ảnh nếu có.</p>
-        <p class="note">Repo plugin hiện để riêng tư. Máy cài cần đăng nhập GitHub bằng tài khoản đã được chủ repo cấp quyền đọc.</p>
+        <p class="note">Đang trong phiên Claude Code thì gõ <code>/plugin marketplace add andyluu98/WebMotion</code> rồi <code>/plugin install webmotion@webmotion</code>. Chưa muốn cài? Bấm "Chép thẻ" ở thư viện, dán vào AI bất kỳ.</p>
       </div>
       <div class="cmds rv">
-        <div class="cmd"><div class="top"><span class="mono">1. Thêm marketplace</span><button class="copy" type="button">Chép</button></div><pre>claude plugin marketplace add andyluu98/web-san-pham-3d</pre></div>
-        <div class="cmd"><div class="top"><span class="mono">2. Cài plugin</span><button class="copy" type="button">Chép</button></div><pre>claude plugin install web-san-pham-3d@andyluu98-plugins</pre></div>
+        <div class="cmd"><div class="top"><span class="mono">1. Thêm marketplace</span><button class="copy" type="button">Chép</button></div><pre>claude plugin marketplace add andyluu98/WebMotion</pre></div>
+        <div class="cmd"><div class="top"><span class="mono">2. Cài plugin</span><button class="copy" type="button">Chép</button></div><pre>claude plugin install webmotion@webmotion</pre></div>
         <div class="cmd"><div class="top"><span class="mono">3. Gói Python (3.10 trở lên)</span><button class="copy" type="button">Chép</button></div><pre>pip install rembg numpy opencv-python-headless Pillow</pre></div>
-        <div class="cmd"><div class="top"><span class="mono">4. Dùng trong Claude Code</span><button class="copy" type="button">Chép</button></div><pre>Làm web giới thiệu sản phẩm [tên sản phẩm], style tùy chọn</pre></div>
+        <div class="cmd"><div class="top"><span class="mono">4. Dùng trong Claude Code</span><button class="copy" type="button">Chép</button></div><pre>Dùng skill webmotion làm web giới thiệu sản phẩm [tên sản phẩm], style tùy chọn</pre></div>
       </div>
     </div>
   </section>
@@ -297,7 +312,7 @@ footer p{max-width:70ch}
 
 <footer>
   <p>Ảnh xem trước tạo bằng AI, dùng thương hiệu hư cấu. Website trong mục tham khảo thuộc chủ sở hữu tương ứng, chỉ dẫn link để học cách làm; nguồn tra ngày 17/10/2026, nhiều dòng còn ghi "cần xác nhận lại".</p>
-  <span class="mono">web-san-pham-3d · 2026</span>
+  <span class="mono"><a href="https://github.com/andyluu98/WebMotion" target="_blank" rel="noopener">github.com/andyluu98/WebMotion</a> · MIT · 2026</span>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dName">
@@ -311,7 +326,7 @@ footer p{max-width:70ch}
   <div class="dl">
     <div class="ph"><img id="dImg" alt=""></div>
     <div class="tx">
-      <div class="wide"><h3 id="dName"></h3><p id="dNg" style="margin-top:8px"></p></div>
+      <div class="wide"><h3 id="dName"></h3><p id="dNg" style="margin-top:8px"></p><div class="act" id="dAct" style="margin-top:14px"><button type="button" class="p" data-a="cmd">Chép lệnh</button><button type="button" data-a="card">Chép thẻ</button><a id="dGh" href="#" target="_blank" rel="noopener">Thẻ ↗</a></div></div>
       <div class="wide"><div class="mono lab">Tinh thần</div><p id="dSpirit"></p></div>
       <div><div class="mono lab">Bảng màu gợi ý</div><div class="pal" id="dPal"></div></div>
       <div><div class="mono lab">Cặp font (có tiếng Việt)</div><ul class="fonts" id="dFont"></ul></div>
@@ -320,6 +335,7 @@ footer p{max-width:70ch}
     </div>
   </div>
 </dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
@@ -335,8 +351,9 @@ const hasGsap = typeof gsap !== "undefined";
 if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-const S = await fetch("data/styles.json").then(r => r.json()).catch(() => []);
-const img = s => `assets/styles/${s.slug}.webp`;
+const S = await fetch("site/data/styles.json").then(r => r.json()).catch(() => []);
+const img = s => `skills/webmotion/styles/preview/${s.slug}.webp`;
+const CARD = s => `skills/webmotion/styles/${s.slug}.md`, GH = "https://github.com/andyluu98/WebMotion/blob/main/";
 const fontName = f => f.replace(/\s+,/g, ",");
 
 /* ---------- Bức tường ảnh hero ---------- */
@@ -356,14 +373,17 @@ $("#track").innerHTML = [0, 1].map(() => nganh.map(n => `<span>${n}</span>`).joi
 /* ---------- Thư viện ---------- */
 $("#nSrc").dataset.n = S.reduce((a, s) => a + s.nguon.length, 0);
 $("#grid").innerHTML = S.map((s, i) => `
-  <button class="card rv" type="button" data-i="${i}" data-k="${esc((s.ten + " " + s.nganh + " " + s.tu_khoa).toLowerCase())}" aria-label="Xem chi tiết style ${esc(s.ten)}">
-    <div class="ph"><img src="${img(s)}" alt="Ảnh xem trước style ${esc(s.ten)}" decoding="async"></div>
+  <article class="card rv" data-i="${i}" data-k="${esc((s.ten + " " + s.nganh + " " + s.tu_khoa).toLowerCase())}">
+    <button class="open" type="button" aria-label="Xem chi tiết style ${esc(s.ten)}">
+      <span class="ph"><img src="${img(s)}" alt="Ảnh xem trước style ${esc(s.ten)}" decoding="async"></span>
+    </button>
     <div class="tx">
       <div class="row"><span class="mono kicker">${s.so}</span><span class="sw">${(s.mau[0]?.hex || []).map(h => `<i style="background:${h}"></i>`).join("")}</span></div>
       <h3>${esc(s.ten)}</h3>
       <p class="ng">${esc(s.nganh)}</p>
+      <div class="act"><button type="button" class="p" data-a="cmd">Chép lệnh</button><button type="button" data-a="card">Chép thẻ</button><a href="${GH + CARD(s)}" target="_blank" rel="noopener" title="Đọc thẻ style trên GitHub">Thẻ ↗</a></div>
     </div>
-  </button>`).join("");
+  </article>`).join("");
 const CHIPS = ["Tất cả", "đồ uống", "mỹ phẩm", "thiết bị", "thời trang", "nhà hàng", "bất động sản", "công nghệ", "y tế", "giáo dục", "du lịch"];
 const cards = $$(".card");
 const match = q => cards.filter(c => !q || c.dataset.k.includes(q));
@@ -387,23 +407,52 @@ function show(i){
   cur = (i + S.length) % S.length; const s = S[cur];
   $("#dNo").textContent = `Style ${s.so} / ${S.length}`;
   $("#dImg").src = img(s); $("#dImg").alt = `Ảnh xem trước style ${s.ten}`;
-  $("#dName").textContent = s.ten; $("#dNg").textContent = s.nganh; $("#dSpirit").textContent = s.tinh_than;
+  $("#dName").textContent = s.ten; $("#dGh").href = GH + CARD(s); $("#dNg").textContent = s.nganh; $("#dSpirit").textContent = s.tinh_than;
   $("#dPal").innerHTML = s.mau.map(m => `<div><span class="sw">${m.hex.map(h => `<i style="background:${h}" title="${h}"></i>`).join("")}</span><span>${esc(m.ten)}<br><small>${esc(m.hop)}</small></span></div>`).join("");
   $("#dFont").innerHTML = s.font.map(f => `<li>${esc(fontName(f.tieu_de))} <span style="color:var(--muted)">+</span> ${esc(fontName(f.noi_dung))}</li>`).join("");
   $("#dAvoid").innerHTML = s.tranh.map(t => `<li>${esc(t)}</li>`).join("");
   $("#dSrc").innerHTML = s.nguon.map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.ten)}</a></li>`).join("");
   dlg.scrollTop = 0;
 }
-$("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (!c) return; show(+c.dataset.i); dlg.showModal(); lenis?.stop(); });
+$("#grid").addEventListener("click", e => {
+  const c = e.target.closest(".card"); if (!c) return;
+  const b = e.target.closest("button[data-a]");
+  if (b) { act(S[+c.dataset.i], b); return; }
+  if (e.target.closest(".open")) { show(+c.dataset.i); dlg.showModal(); lenis?.stop(); }
+});
+$("#dAct").addEventListener("click", e => { const b = e.target.closest("button[data-a]"); if (b) act(S[cur], b); });
 $("#dPrev").onclick = () => show(cur - 1); $("#dNext").onclick = () => show(cur + 1); $("#dClose").onclick = () => dlg.close();
 dlg.addEventListener("close", () => lenis?.start());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
 
-/* ---------- Nút chép lệnh ---------- */
+/* ---------- Chép lệnh, chép thẻ ---------- */
+const toast = $("#toast"); let tt;
+const say = m => { toast.textContent = m; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 2600); };
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch { const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch {} a.remove(); return ok; }
+}
+async function act(st, b){
+  if (b.dataset.a === "cmd") {
+    const ok = await copyText(`Dùng skill webmotion làm web giới thiệu sản phẩm [tên sản phẩm của bạn], style ${st.so} ${st.ten}.`);
+    say(ok ? `Đã chép lệnh style ${st.ten}. Dán vào Claude Code, thay phần trong ngoặc vuông.` : "Trình duyệt chặn chép, hãy mở thẻ để chép tay.");
+    return;
+  }
+  const old = b.textContent; b.textContent = "Đang lấy…";
+  try {
+    const md = await (await fetch(CARD(st))).text();
+    const ok = await copyText(`Làm website giới thiệu sản phẩm [tên sản phẩm của bạn] theo thẻ style dưới đây. Thẻ là gợi ý định hướng, không phải khuôn: giữ tinh thần, màu, font và nhịp chuyển động; bố cục tự thiết kế và biến tấu theo chính sản phẩm. Có khối 3D cho sản phẩm, cuộn mượt, 4 tới 6 hình minh họa; thông số sản phẩm phải có nguồn.\n\n${md}`);
+    say(ok ? `Đã chép thẻ style ${st.ten}. Dán vào AI bất kỳ.` : "Trình duyệt chặn chép, hãy mở thẻ để chép tay.");
+  } catch { say("Không tải được thẻ, hãy mở thẻ trên GitHub."); }
+  b.textContent = old;
+}
+
+/* ---------- Nút chép lệnh cài đặt ---------- */
 $$(".copy").forEach(b => b.addEventListener("click", async () => {
   const t = b.closest(".cmd").querySelector("pre").textContent;
-  try { await navigator.clipboard.writeText(t); b.textContent = "Đã chép"; } catch { b.textContent = "Chọn và chép tay"; }
+  const ok = await copyText(t); b.textContent = ok ? "Đã chép" : "Chọn và chép tay";
   setTimeout(() => b.textContent = "Chép", 1600);
 }));
 

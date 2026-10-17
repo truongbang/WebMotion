@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>[TÊN SẢN PHẨM] | [THƯƠNG HIỆU]</title>
+<meta name="description" content="[Một câu giới thiệu sản phẩm]">
+<!-- KHUNG KỸ THUẬT, KHÔNG PHẢI KHUÔN THẨM MỸ.
+     Phần nên giữ: thứ tự tải thư viện, cuộn mượt Lenis + scrub có trễ, đường thoát preloader, chống tràn ngang,
+     vòng render trong gsap.ticker, nhánh reduced motion.
+     Phần PHẢI đổi theo style đã chọn: token màu, font, bố cục từng section, kiểu chuyển động, ánh sáng 3D.
+     Section dưới đây chỉ là chỗ trống ví dụ; thêm, bớt, đổi thứ tự theo câu chuyện của sản phẩm. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=[FONT+TIEU+DE]:wght@400;700&family=[FONT+NOI+DUNG]:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* token lấy từ thẻ style, chỉnh theo màu thương hiệu */
+  --bg:#111; --surface:#1b1b1b; --text:#f4f1ea; --muted:rgba(244,241,234,.66); --accent:#e9072c; --line:rgba(244,241,234,.14);
+  --f-head:"[Font tiêu đề]", system-ui, sans-serif; --f-body:"[Font nội dung]", system-ui, sans-serif;
+  --gutter:clamp(16px,4vw,56px); --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);overflow-x:clip}               /* chặn mọi phần tử trang trí tràn ngang trên điện thoại */
+body{background:var(--bg);color:var(--text);font:400 clamp(16px,1.05vw,18px)/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.loading{overflow:hidden}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+h1,h2,h3{font-family:var(--f-head);font-weight:700;line-height:1.1;text-wrap:balance}   /* line-height >= 1.1: chừa chỗ dấu tiếng Việt */
+p{text-wrap:pretty;max-width:60ch}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(14px + env(safe-area-inset-top)) var(--gutter) 14px;transition:background .3s}
+nav.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* Xếp lớp: nền section (ảnh, khối màu) thấp nhất, canvas 3D z 1, mọi chữ cần đọc z 2.
+   Section có nền màu mà muốn sản phẩm 3D bay NỔI trên nền: bỏ z-index của main (để main không tạo stacking context),
+   nền section z auto, khối chữ bên trong .in{position:relative;z-index:2}. Lưu ý position:sticky cũng tạo
+   stacking context: đoạn ghim cần nền thấp hơn canvas thì tách thành hai lớp sticky (một lớp nền, một lớp chữ). */
+main{position:relative;z-index:2}
+footer,.in{position:relative;z-index:2}
+section{position:relative;padding:clamp(80px,12vh,160px) var(--gutter)}
+.hero{min-height:100dvh;display:grid;align-content:center}
+.hero h1{font-size:clamp(44px,min(8vw,12vh),132px);max-width:12ch}
+.hero h1 .ln{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em}   /* khung trượt chữ chừa chỗ dấu */
+.hero h1 .ln>span{display:block}
+.story{height:300vh;padding:0}                         /* đoạn ghim: sản phẩm xoay, chú thích lần lượt */
+.story .sticky{position:sticky;top:0;height:100dvh}
+.reveal{opacity:0;transform:translateY(28px)}
+.rm .reveal{opacity:1;transform:none}
+
+#pre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);font:700 14px/1 var(--f-body);letter-spacing:.2em}
+.fail #stage{display:none}                              /* thư viện lỗi: vẫn đọc được nội dung */
+.fail .reveal{opacity:1;transform:none}
+@media (max-width:900px){ /* điện thoại: khối chữ đè lên sản phẩm thì cho nền mờ */
+  .over-3d{padding:22px;border-radius:var(--radius);background:color-mix(in srgb,var(--bg) 95%,transparent);border:1px solid var(--line)}   /* gần đặc: lon xuyên qua chữ là khó đọc */
+}
+</style>
+</head>
+<body class="loading">
+<div id="pre" aria-hidden="true"><span><span id="preN">0</span>%</span></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<nav><a href="#top">[THƯƠNG HIỆU]</a><a href="#cta">[Lời kêu gọi]</a></nav>
+<main id="top">
+  <section class="hero">
+    <h1><span class="ln"><span>[Dòng 1]</span></span><span class="ln"><span>[Dòng 2]</span></span></h1>
+    <p class="reveal">[Một câu lợi ích chính]</p>
+  </section>
+  <section class="story" id="story" aria-label="[Sản phẩm xoay 360 độ]"><div class="sticky"></div></section>
+  <section id="detail"><h2 class="reveal">[Chi tiết, thông số, thành phần]</h2></section>
+  <section id="cta"><h2 class="reveal">[Kêu gọi hành động]</h2></section>
+</main>
+
+<script>
+/* đường thoát: thư viện hay ảnh lỗi thì sau 5 giây vẫn mở trang */
+setTimeout(function(){var p=document.getElementById('pre');if(p&&!window.__opened){document.documentElement.classList.add('fail');p.remove();document.body.classList.remove('loading');}},5000);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import * as P3 from "./san-pham-3d.js";
+gsap.registerPlugin(ScrollTrigger);
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce) document.documentElement.classList.add("rm");
+
+/* ---------- 3D ---------- */
+const {renderer, scene} = P3.setupRenderer(THREE, $("#stage"), {}, RoomEnvironment);
+const camera = new THREE.PerspectiveCamera(30, 1, .1, 100); camera.position.set(0, 0, 14);
+const root = new THREE.Group(); scene.add(root);
+// ánh sáng mẫu: "studio" | "am" | "lanh" | "hoang-hon" | "toi" (điện ảnh); chỉnh tiếp theo thẻ style
+P3.lights(THREE, scene, "studio");
+
+const manager = new THREE.LoadingManager();
+manager.onProgress = (_, d, t) => { const n = $("#preN"); if (n) n.textContent = Math.round(d / t * 100); };
+// CHỌN MỘT: P3.lathe(...) cho lon, chai; P3.puffy(...) cho đồ ăn, vật dẹt; P3.box(...) cho hộp.
+// Khối thử để khung chạy được khi chưa có ảnh:
+const product = P3.box(THREE, renderer, manager, [2.4, 3.4, 1.2], ["#444", "#444", "#555", "#333", "#e9072c", "#444"]);
+root.add(product);
+const shadow = P3.softShadow(THREE, 4, 3, .5); shadow.position.y = -1.75; root.add(shadow);
+const spin = P3.dragSpin(document.querySelectorAll(".hero, #story"));
+
+/* Vị trí sản phẩm theo từng chặng cuộn: st.pos chạy 0 -> 1 -> 2..., mỗi chặng một điểm {x, y, s}.
+   Desktop và điện thoại khác nhau. Đơn vị 3D: chiều cao khung nhìn = 2 * z * tan(fov / 2)
+   (z 14, fov 30 => khoảng 7.5 đơn vị). Muốn đặt theo ô trong trang thì dùng P3.followSlot(). */
+const VIEWS = {
+  desk:[{x:2.6, y:-.2, s:1}, {x:0, y:0, s:1.1}, {x:-2.8, y:0, s:1}],
+  mob: [{x:0, y:-2.6, s:.6}, {x:0, y:.4, s:.8}, {x:0, y:1.9, s:.62}],
+};
+let view = VIEWS.desk;
+function resize(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.position.z = w < 900 ? 17 : 14;   // điện thoại: lùi máy quay để sản phẩm không đè chữ
+  view = w < 900 ? VIEWS.mob : VIEWS.desk;
+  camera.updateProjectionMatrix();
+}
+const at = p => { const i = Math.min(Math.floor(p), view.length - 2), f = Math.min(p - i, 1), a = view[i], b = view[i + 1];
+  return {x:a.x + (b.x - a.x) * f, y:a.y + (b.y - a.y) * f, s:a.s + (b.s - a.s) * f}; };
+addEventListener("resize", () => { resize(); ScrollTrigger.refresh(); }); resize();
+
+/* Trạng thái: CHỈ tween lên st, không tween thẳng root.position, root.rotation, root.scale
+   (ticker ghi đè mỗi khung hình nên tween trực tiếp sẽ không thấy gì). */
+const st = {pos:0, spin:0, introY:0, exit:0, flip:0};
+let visible = true; document.addEventListener("visibilitychange", () => visible = !document.hidden);
+const clock = new THREE.Clock();
+gsap.ticker.add(() => {
+  if (!visible) return;
+  const t = clock.getElapsedTime(); spin.step();
+  const v = at(st.pos);
+  root.position.set(v.x, v.y + st.introY + st.exit * 9 + (reduce ? 0 : Math.sin(t * 1.1) * .08), 0);
+  root.scale.setScalar(v.s);
+  root.rotation.y = (st.spin + st.flip) * Math.PI * 2 + spin.yaw;
+  renderer.render(scene, camera);
+});
+
+/* ---------- Cuộn mượt: Lenis + scrub có trễ (không dùng scrub:true) ---------- */
+let lenis = null;
+if (!reduce){ lenis = new Lenis({lerp:.1, smoothWheel:true}); lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); lenis.stop(); }
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const el = $(a.getAttribute("href")); if (!el) return; e.preventDefault(); lenis ? lenis.scrollTo(el, {duration:1.4}) : el.scrollIntoView(); }));
+const SC = reduce ? true : .7;
+gsap.to(st, {pos:1, ease:"none", scrollTrigger:{trigger:"#story", start:"top bottom", end:"top top", scrub:SC}});
+gsap.to(st, {spin:1, ease:"none", scrollTrigger:{trigger:"#story", start:"top top", end:"bottom bottom", scrub:SC}});
+gsap.to(st, {pos:2, ease:"none", scrollTrigger:{trigger:"#detail", start:"top bottom", end:"top 20%", scrub:SC}});
+/* Đổi phiên bản (nhiều màu, nhiều vị): tạo mỗi bản một nhóm 3D, chỉ hiện một.
+   Khi đổi: gsap.to(st, {flip:st.flip + 1, duration:1.1, ease:"power3.inOut"}) và
+   gsap.delayedCall(.45, () => đổi bản hiển thị) để đổi đúng lúc sản phẩm quay nghiêng. */
+// nav đặc khi đã cuộn quá nửa màn hình (không dùng ScrollTrigger end:"max": tới cuối trang isActive tắt, nav mất nền)
+const navSolid = () => $("nav").classList.toggle("solid", scrollY > innerHeight * .5); addEventListener("scroll", navSolid, {passive:true}); navSolid();
+if (!reduce) gsap.utils.toArray(".reveal").forEach(el => gsap.to(el, {opacity:1, y:0, duration:1, ease:"expo.out", scrollTrigger:{trigger:el, start:"top 88%"}}));
+
+/* ---------- Mở màn ---------- */
+const intro = gsap.timeline({paused:true, defaults:{ease:"expo.out"}})
+  .from(".hero h1 .ln>span", {yPercent:110, duration:1.2, stagger:.1})
+  .from(st, {introY:-6, duration:1.6}, 0);
+function openPage(){
+  if (window.__opened) return; window.__opened = true;
+  const pre = $("#pre"); document.body.classList.remove("loading"); lenis?.start(); ScrollTrigger.refresh();
+  if (pre) gsap.to(pre, {opacity:0, duration:reduce ? 0 : .6, onComplete:() => pre.remove()});
+  reduce ? intro.progress(1) : intro.play();
+}
+manager.onLoad = () => setTimeout(openPage, reduce ? 0 : 200);
+manager.onError = () => openPage();
+let anyLoad = false; manager.onStart = () => anyLoad = true;
+setTimeout(() => { if (!anyLoad) openPage(); }, 600);   // khối thử không tải ảnh nào thì mở luôn
+</script>
+</body>
+</html>

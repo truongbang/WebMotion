@@ -1,0 +1,8 @@
+{
+  "name": "webmotion",
+  "version": "1.0.0",
+  "description": "WebMotion: web sản phẩm biết chuyển động. Dựng website giới thiệu sản phẩm có khối 3D xoay được (Three.js), cuộn mượt (GSAP ScrollTrigger + Lenis), hình minh họa AI, chọn hướng thẩm mỹ từ 20 style gợi ý theo ngành, tự chấm trước khi giao.",
+  "author": { "name": "andyluu98" },
+  "license": "MIT",
+  "keywords": ["landing page", "trang sản phẩm", "tiếng Việt", "Three.js", "GSAP", "Lenis", "3D"]
+}

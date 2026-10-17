@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Khung kiểm</title>
+<!-- Chấm trang ở đúng khổ màn hình khi khung trình duyệt trong app quá nhỏ.
+     Trang được nhúng vào iframe đúng kích thước rồi thu nhỏ cho vừa, nên ảnh chụp đọc được.
+     Tham số:
+       u   đường dẫn trang cần kiểm (tương đối với file này hoặc tuyệt đối cùng server)
+       w,h kích thước giả lập, mặc định 1280x720; điện thoại dùng w=375&h=812
+       s   tỉ lệ thu, bỏ trống thì tự vừa khung
+       rm=1 ép prefers-reduced-motion để kiểm nhánh giảm chuyển động
+     Ví dụ: khung-kiem.html?u=../01_ten-trang.html&w=375&h=812
+     Cuộn trong trang: document.getElementById("f").contentWindow.scrollTo(0, 2000) -->
+<style>html,body{margin:0;background:#777;overflow:hidden}iframe{border:0;transform-origin:0 0;background:#fff;display:block}</style>
+</head><body>
+<iframe id="f" title="Trang cần kiểm"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const u = new URL(q.get("u") || "../index.html", location.href);
+const w = +q.get("w") || 1280, h = +q.get("h") || 720;
+const f = document.getElementById("f");
+f.style.width = w + "px"; f.style.height = h + "px";
+const fit = () => { const s = +q.get("s") || Math.min(innerWidth / w, innerHeight / h); f.style.transform = `scale(${s})`; };
+addEventListener("resize", fit); fit();
+if (q.get("rm")) {
+  // srcdoc + base: trang chạy như thật nhưng matchMedia reduced-motion luôn trả true
+  fetch(u).then(r => r.text()).then(t => {
+    const base = `<base href="${new URL(".", u).href}">`;
+    const patch = `<script>const _mm=window.matchMedia.bind(window);window.matchMedia=q=>q.includes("prefers-reduced-motion")?{matches:true,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:_mm(q);<\/script>`;
+    f.srcdoc = t.replace(/<head>/i, "<head>" + base + patch);
+  });
+} else f.src = u.href;
+</script>
+</body></html>
