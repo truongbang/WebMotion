@@ -138,6 +138,19 @@ section.block{padding:clamp(96px,14vh,170px) var(--gutter)}
 .how div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted)}
 .how b{color:var(--text)}
 @media (max-width:760px){.how{grid-template-columns:1fr}}
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.demo{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;transition:border-color .25s,transform .25s}
+.demo:hover{border-color:rgba(242,238,230,.3);transform:translateY(-4px)}
+.demo .ph{aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
+.demo .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.demo:hover .ph img{transform:scale(1.04)}
+.demo .tx{padding:22px 24px 26px;display:grid;gap:10px}
+.demo h3{font-size:var(--s3)}
+.demo p{color:var(--muted);font-size:16px}
+.demo .tg{display:flex;flex-wrap:wrap;gap:6px}
+.demo .tg span{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.demo .go{color:var(--accent);font-weight:600;font-size:15px}
+@media (max-width:860px){.demos{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;
   background:var(--text);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -210,6 +223,7 @@ footer p{max-width:70ch}
   <ul>
     <li><a href="#cach-lam">Cách làm</a></li>
     <li><a href="#thu-vien">Thư viện style</a></li>
+    <li><a href="#demo">Demo</a></li>
     <li><a href="#ben-trong">Bên trong</a></li>
     <li><a href="#cai-dat">Cài đặt</a></li>
     <li><a href="https://github.com/andyluu98/WebMotion" target="_blank" rel="noopener">GitHub ↗</a></li>
@@ -271,6 +285,36 @@ footer p{max-width:70ch}
     <div class="how rv"><div><b>Chép lệnh</b>: câu lệnh dán thẳng vào Claude Code đã cài WebMotion, thay tên sản phẩm là xong.</div><div><b>Chép thẻ</b>: nguyên thẻ style kèm lời dặn, dán vào AI nào cũng được, kể cả chưa cài plugin.</div><div><b>Thẻ ↗</b>: đọc thẻ style trên GitHub. Bấm vào ảnh để xem chi tiết màu, font, điều nên tránh.</div></div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>Chưa có style khớp từ khóa này. Thử một ngành gần nghĩa hoặc xóa ô tìm.</p>
+  </section>
+
+  <section class="block" id="demo" aria-labelledby="h-demo">
+    <div class="head rv">
+      <span class="mono kicker">Demo</span>
+      <h2 id="h-demo">Xem tận mắt, cuộn thử luôn</h2>
+      <p>Hai trang dựng bằng chính quy trình này. Mở ra, cuộn chậm và kéo chuột để xoay. Thương hiệu, giá và số liệu trong demo đều là giả định.</p>
+    </div>
+    <div class="demos">
+      <a class="demo rv" href="demo/banh-mi-tach-lop/" target="_blank" rel="noopener">
+        <span class="ph"><img src="site/demo/banh-mi-tach-lop.webp" alt="Demo bánh mì tách lớp: ổ bánh mì 3D trên nền tối" decoding="async"></span>
+        <span class="tx">
+          <span class="mono kicker">Đồ ăn · tách lớp</span>
+          <h3>Bánh mì, tách từng lớp một</h3>
+          <p>Ổ bánh phồng 3D dựng từ ảnh AI. Cuộn thì xoay một vòng, tách 7 lớp có nhãn tên, nghiêng khoe độ dày rồi ráp lại. Kéo chuột để xoay 360 độ.</p>
+          <span class="tg"><span>khối puffy</span><span>tách nền rembg</span><span>Ẩm thực ấm cúng + Điện ảnh tối</span></span>
+          <span class="go">Mở demo ↗</span>
+        </span>
+      </a>
+      <a class="demo rv" href="demo/dieu-khac-anh-sang/" target="_blank" rel="noopener">
+        <span class="ph"><img src="site/demo/dieu-khac-anh-sang.webp" alt="Demo điêu khắc ánh sáng: khối nút thắt bóng như thủy tinh trên nền xanh tím" decoding="async"></span>
+        <span class="tx">
+          <span class="mono kicker">Nghệ thuật · khối dựng bằng code</span>
+          <h3>Ánh sáng cũng có hình khối</h3>
+          <p>Khối nút thắt bóng như thủy tinh, dựng hoàn toàn bằng code, không cần ảnh. Di chuột để uốn khối sáng, cuộn để xem tác phẩm và quy trình.</p>
+          <span class="tg"><span>Three.js</span><span>vật liệu kính</span><span>Tạp chí sang + Điện ảnh tối</span></span>
+          <span class="go">Mở demo ↗</span>
+        </span>
+      </a>
+    </div>
   </section>
 
   <section class="block" id="ben-trong" aria-labelledby="h-in">

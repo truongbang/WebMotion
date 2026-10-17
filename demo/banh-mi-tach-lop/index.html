@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bánh Mì Than Hồng | Tách từng lớp</title>
+<meta name="description" content="Demo landing page tách lớp sản phẩm: ổ bánh mì tách thành 7 lớp khi cuộn, dựng bằng Three.js, GSAP và Lenis.">
+<!-- Demo minh họa kỹ thuật. Thương hiệu, giá là giả định; ảnh tạo bằng AI (ChatGPT), tách nền bằng rembg. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Bricolage+Grotesque:wght@400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/01_banh-mi-nguyen-o.webp">
+<style>
+:root{
+  --bg:#0c0805; --bg2:#17100a; --ink:#f7efe4; --mute:#bba892; --line:rgba(247,239,228,.13);
+  --accent:#ff8a3d;                                   /* màu vỏ bánh nướng than */
+  --gut:clamp(20px,4.2vw,64px);
+  --z-canvas:0; --z-content:1; --z-label:5; --z-nav:30; --z-pre:100; --z-cursor:110;
+  --f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- Nền ấm + canvas 3D ---------- */
+.glow{position:fixed;inset:0;z-index:var(--z-canvas);pointer-events:none;
+  background:radial-gradient(60% 55% at 62% 48%,rgba(255,138,61,.16),transparent 70%),radial-gradient(40% 40% at 20% 90%,rgba(255,80,40,.07),transparent 70%)}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:var(--z-canvas);display:block}
+.bigword{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);z-index:var(--z-canvas);text-align:right;padding-right:var(--gut);pointer-events:none;font-family:var(--f-display);font-weight:800;font-size:clamp(120px,26vw,420px);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(255,138,61,.28)}
+@media (max-width:1099px){.bigword{text-align:center;top:auto;bottom:4vh;transform:none;padding:0}}
+html.dragging,html.dragging *{cursor:grabbing!important;user-select:none}
+.grain{position:fixed;inset:-50%;z-index:var(--z-label);pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- Preloader ---------- */
+#pre{position:fixed;inset:0;z-index:var(--z-pre);background:var(--bg);display:flex;align-items:flex-end;justify-content:space-between;padding:32px var(--gut)}
+#pre .brand{font-family:var(--f-display);font-size:clamp(22px,3vw,34px);font-weight:600}
+#pre .n{font-family:var(--f-display);font-size:clamp(80px,15vw,220px);font-weight:700;line-height:.8;font-variant-numeric:tabular-nums;color:var(--accent)}
+
+/* ---------- Con trỏ ---------- */
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--ink);border-radius:50%;pointer-events:none;z-index:var(--z-cursor);mix-blend-mode:difference;display:none;transition:transform .2s ease-out}
+.cursor.big{transform:scale(2.1)}
+@media (hover:hover){html.has-cursor .cursor{display:block}}
+
+/* ---------- Nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:var(--z-nav);display:flex;align-items:center;justify-content:space-between;padding:20px var(--gut)}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(12,8,5,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .2s ease-out}
+nav.solid::before{opacity:1}
+nav .brand{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:-.02em}
+nav .brand i{font-style:normal;color:var(--accent)}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--mute)}
+nav ul a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:99px;background:var(--accent);color:#1b0d03;font-weight:600;font-size:15px;transition:transform .2s ease-out}
+.pill:hover{transform:translateY(-2px)}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media (max-width:860px){nav ul{display:none}}
+
+/* ---------- Hero ---------- */
+main{position:relative;z-index:var(--z-content)}
+.hero{min-height:100dvh;display:flex;align-items:center;padding:120px var(--gut) 80px}
+.hero .col{max-width:540px}
+.hero .kicker{display:inline-block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+.hero h1{font-size:clamp(52px,min(8vw,12vh),124px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block}
+.hero p{margin:26px 0 34px;color:var(--mute);font-size:clamp(17px,1.4vw,19px);max-width:440px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:1099px){.hero{align-items:flex-start;padding-top:110px}.hero .col{max-width:620px}}
+.hint{position:absolute;left:var(--gut);bottom:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- Câu chuyện tách lớp (cuộn dài, cảnh 3D ghim) ---------- */
+#story{position:relative;height:620vh}
+.story-sticky{position:sticky;top:0;height:100dvh;pointer-events:none}
+.story-head{position:absolute;left:var(--gut);top:110px;max-width:360px;opacity:0}
+.story-head .step{font-family:var(--f-display);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-variant-numeric:tabular-nums}
+.story-head h2{font-size:clamp(34px,4vw,56px);margin-top:10px}
+.labels{position:absolute;inset:0;z-index:var(--z-label)}
+.label{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;opacity:0;white-space:nowrap}
+.label .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,138,61,.18)}
+.label .bar{width:46px;height:1px;background:rgba(247,239,228,.45)}
+.label .txt b{display:block;font-family:var(--f-display);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.label .txt span{display:block;font-size:13px;color:var(--mute);max-width:230px;white-space:normal;line-height:1.45;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s var(--ease),opacity .3s}
+.label.active .txt span{max-height:80px;opacity:1}
+.label.left{flex-direction:row-reverse;text-align:right}
+.mcap{display:none}
+@media (max-width:760px){
+  .labels{display:none}
+  .story-head{top:84px;right:var(--gut)}
+  .mcap{display:block;position:absolute;left:var(--gut);right:var(--gut);bottom:28px;padding:18px 20px;border-radius:20px;background:rgba(23,16,10,.8);border:1px solid var(--line);opacity:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .mcap b{display:block;font-family:var(--f-display);font-size:20px}
+  .mcap span{font-size:14px;color:var(--mute)}
+}
+
+/* ---------- Thực đơn: thẻ nghiêng theo chuột ---------- */
+section.block{padding:clamp(90px,14vh,160px) var(--gut);position:relative;background:var(--bg)}
+.block .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.block h2{font-size:clamp(40px,5.4vw,80px);max-width:12ch}
+.block .head p{max-width:380px;color:var(--mute)}
+.menu{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.tilt{position:relative;border-radius:26px;padding:26px;background:linear-gradient(160deg,#21160d,#130d08);border:1px solid var(--line);overflow:hidden;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end}
+.tilt img{position:absolute;left:-6%;right:-6%;top:6%;width:112%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55));transform:translateZ(40px)}
+.tilt .glare{position:absolute;inset:0;background:radial-gradient(380px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.08),transparent 60%);opacity:0;transition:opacity .2s}
+.tilt:hover .glare{opacity:1}
+.tilt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,rgba(12,8,5,.92) 70%);pointer-events:none}
+.tilt h3,.tilt .row{z-index:1}
+.tilt h3{font-size:28px;position:relative}
+.tilt .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;position:relative;margin-top:6px;color:var(--mute);font-size:15px}
+.tilt .row b{color:var(--accent);font-family:var(--f-display);font-size:22px;font-variant-numeric:tabular-nums}
+.tilt.big h3{font-size:36px}
+@media (max-width:900px){.menu{grid-template-columns:1fr}.tilt{min-height:340px}.tilt img{left:6%;width:88%;top:4%}}
+
+/* ---------- Quy trình ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.steps li{list-style:none;border-top:1px solid var(--line);padding-top:22px}
+.steps li b{display:block;font-family:var(--f-display);font-size:13px;letter-spacing:.14em;color:var(--accent);font-variant-numeric:tabular-nums}
+.steps h3{font-size:24px;margin:10px 0 8px}
+.steps p{color:var(--mute);font-size:15px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* ---------- Đặt bánh + footer ---------- */
+.order{text-align:center}
+.order h2{margin:0 auto 20px;max-width:14ch}
+.order p{color:var(--mute);margin:0 auto 34px;max-width:460px}
+.order img{width:min(720px,92%);margin:0 auto 10px;display:block;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6))}
+footer{padding:40px var(--gut) 50px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:13px;background:var(--bg);position:relative;z-index:var(--z-content)}
+.reveal{opacity:0;transform:translateY(28px)}
+html.rm .reveal,html.fail .reveal{opacity:1;transform:none}
+html.fail .story-head{opacity:1}
+</style>
+</head>
+<body class="loading">
+<div id="pre" aria-hidden="true"><div class="brand">Bánh Mì Than Hồng</div><div class="n"><span id="preN">0</span></div></div>
+<div class="glow" aria-hidden="true"></div>
+<div class="bigword" id="bigword" aria-hidden="true">GIÒN</div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<nav>
+  <a class="brand" href="#top">Bánh Mì <i>Than Hồng</i></a>
+  <ul><li><a href="#story">Bảy lớp</a></li><li><a href="#menu">Thực đơn</a></li><li><a href="#steps">Quy trình</a></li></ul>
+  <a class="pill" href="#order">Đặt bánh</a>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="col">
+      <span class="kicker">Nướng than mỗi sáng</span>
+      <h1><span class="ln"><span>Bánh mì,</span></span><span class="ln"><span>tách từng</span></span><span class="ln"><span>lớp một.</span></span></h1>
+      <p>Bảy lớp trong một ổ: vỏ giòn nướng than, pa tê béo, xá xíu, chả lụa, đồ chua và rau thơm. Cuộn xuống để xem từng lớp.</p>
+      <div class="cta"><a class="pill" href="#order">Đặt bánh</a><a class="pill ghost" href="#story">Xem bên trong</a></div>
+    </div>
+    <div class="hint">Kéo để xoay 360° · Cuộn để tách lớp</div>
+  </section>
+
+  <section id="story" aria-label="Bảy lớp trong một ổ bánh mì">
+    <div class="story-sticky">
+      <div class="story-head" id="storyHead"><div class="step" id="stepN">Lớp 1 / 7</div><h2 id="stepT">Bảy lớp, một ổ</h2></div>
+      <div class="labels" id="labels"></div>
+      <div class="mcap" id="mcap"><b id="mcapT"></b><span id="mcapD"></span></div>
+    </div>
+  </section>
+
+  <section class="block" id="menu">
+    <div class="head reveal"><h2>Ba ổ bán chạy</h2><p>Cùng một ổ bánh nướng than, khác nhau ở phần nhân. Giá dưới đây là giá minh họa.</p></div>
+    <div class="menu">
+      <article class="tilt big reveal"><img src="assets/01_banh-mi-nguyen-o.webp" alt="Bánh mì thập cẩm" loading="lazy"><div class="glare"></div><h3>Thập cẩm</h3><div class="row"><span>Đủ bảy lớp</span><b>35.000₫</b></div></article>
+      <article class="tilt reveal"><img src="assets/06_xa-xiu.webp" alt="Xá xíu" loading="lazy"><div class="glare"></div><h3>Xá xíu</h3><div class="row"><span>Xá xíu, pa tê, đồ chua</span><b>30.000₫</b></div></article>
+      <article class="tilt reveal"><img src="assets/05_cha-lua.webp" alt="Chả lụa" loading="lazy"><div class="glare"></div><h3>Chả lụa</h3><div class="row"><span>Chả lụa, rau, ớt</span><b>25.000₫</b></div></article>
+    </div>
+  </section>
+
+  <section class="block" id="steps">
+    <div class="head reveal"><h2>Từ lò than tới tay</h2><p>Bốn bước, gói gọn trong khoảng ba phút cho mỗi ổ.</p></div>
+    <ol class="steps">
+      <li class="reveal"><b>01</b><h3>Nướng vỏ</h3><p>Ổ bánh được hâm trên lò than tới khi vỏ giòn, ruột còn mềm.</p></li>
+      <li class="reveal"><b>02</b><h3>Phết pa tê</h3><p>Một lớp pa tê gan mỏng đều, làm nền béo cho cả ổ.</p></li>
+      <li class="reveal"><b>03</b><h3>Xếp nhân</h3><p>Xá xíu, chả lụa xếp so le để miếng cắn nào cũng đủ vị.</p></li>
+      <li class="reveal"><b>04</b><h3>Rau và nước sốt</h3><p>Đồ chua, dưa leo, ngò, ớt, rưới nước sốt rồi gói giấy.</p></li>
+    </ol>
+  </section>
+
+  <section class="block order" id="order">
+    <img class="reveal" src="assets/01_banh-mi-nguyen-o.webp" alt="Ổ bánh mì hoàn chỉnh" loading="lazy">
+    <h2 class="reveal">Ổ của anh chị đang chờ trên lò</h2>
+    <p class="reveal">Đặt trước để lấy ngay khi tới quầy, không phải xếp hàng buổi sáng.</p>
+    <a class="pill reveal" href="#top">Đặt bánh ngay</a>
+  </section>
+</main>
+<footer><span>© 2026 Bánh Mì Than Hồng</span><span>Trang demo minh họa kỹ thuật, thương hiệu và giá là giả định; ảnh tạo bằng AI.</span></footer>
+
+<script>
+/* đường thoát: dù thư viện hay ảnh lỗi, sau 5 giây vẫn mở trang */
+setTimeout(function(){var p=document.getElementById('pre');if(p&&!window.__opened){document.documentElement.classList.add('fail');p.remove();document.body.classList.remove('loading');}},5000);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+gsap.registerPlugin(ScrollTrigger);
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover:hover)").matches;
+const mobile = () => innerWidth < 760;
+if (reduce) document.documentElement.classList.add("rm");
+
+/* ---------- Dữ liệu 7 lớp, từ trên xuống ---------- */
+const LAYERS = [
+  {f:"02_vo-tren",        t:"Vỏ trên",          d:"Vỏ mỏng, nướng trên than tới khi giòn rụm, gõ nghe tiếng." },
+  {f:"03_rau-ngo-ot",     t:"Ngò, hành, ớt",     d:"Rau thơm hái trong ngày, ớt tươi cắt lát mỏng." },
+  {f:"04_do-chua-dua-leo",t:"Đồ chua, dưa leo",  d:"Cà rốt, củ cải ngâm chua ngọt cùng dưa leo giòn mát." },
+  {f:"05_cha-lua",        t:"Chả lụa",          d:"Chả lụa gói lá chuối, thái lát dày vừa miệng." },
+  {f:"06_xa-xiu",         t:"Xá xíu",           d:"Thịt nướng mật ong, mép cháy cạnh thơm mùi than." },
+  {f:"07_pa-te",          t:"Pa tê gan",        d:"Pa tê nhà làm, phết một lớp mỏng làm nền béo." },
+  {f:"08_vo-duoi",        t:"Vỏ dưới",          d:"Ruột bánh xốp mềm, giữ nước sốt mà không bị nhão." },
+];
+const N = LAYERS.length;
+
+/* ---------- Three.js: cảnh, camera, renderer ---------- */
+const canvas = $("#stage");
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:"high-performance"});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+const root = new THREE.Group(); scene.add(root);          // nhóm chính: di chuyển, xoay theo cuộn và chuột
+const stack = new THREE.Group(); root.add(stack);         // các lớp
+
+const manager = new THREE.LoadingManager();
+const loader = new THREE.TextureLoader(manager);
+const preN = $("#preN");
+manager.onProgress = (_, done, total) => { if (preN) gsap.to(preN, {textContent: Math.round(done / total * 100), duration:.3, snap:{textContent:1}}); };
+
+const BASE_W = 6;   // chiều rộng ổ bánh trong không gian 3D
+const SEG = innerWidth < 760 ? 110 : 190;   // độ mịn lưới bề mặt
+
+/* Khối phồng: ảnh tách nền + bản đồ độ sâu -> mặt trước nhô ra, mặt sau nhô ngược lại, mép khép kín.
+   Nhờ có khối thật nên ánh đèn đổ sáng tối đúng khi xoay; nhìn từ sau thấy ảnh soi gương. */
+function puffy(file, thick, renderOrder){
+  const g = new THREE.Group();
+  const mats = [THREE.FrontSide, THREE.BackSide].map(side => new THREE.MeshStandardMaterial({
+    transparent:true, alphaTest:.45, roughness:.6, metalness:0, side}));
+  let tex = null, dimg = null;
+  const build = () => {
+    if (!tex || !dimg) return;
+    const sx = BASE_W * tex.image.width / 1600, sy = sx * tex.image.height / tex.image.width;
+    const c = document.createElement("canvas"); c.width = dimg.width; c.height = dimg.height;
+    const ctx = c.getContext("2d", {willReadFrequently:true}); ctx.drawImage(dimg, 0, 0);
+    const px = ctx.getImageData(0, 0, c.width, c.height).data;
+    const at = (x, y) => px[(Math.min(c.height - 1, y) * c.width + Math.min(c.width - 1, x)) * 4] / 255;
+    const depth = (u, v) => {                     // nội suy song tuyến để sườn khối mịn, không răng cưa
+      const fx = Math.max(0, u * (c.width - 1)), fy = Math.max(0, (1 - v) * (c.height - 1));
+      const x = Math.floor(fx), y = Math.floor(fy), dx = fx - x, dy = fy - y;
+      return (at(x, y) * (1 - dx) + at(x + 1, y) * dx) * (1 - dy) + (at(x, y + 1) * (1 - dx) + at(x + 1, y + 1) * dx) * dy;
+    };
+    const segY = Math.max(24, Math.round(SEG * sy / sx));
+    [1, -1].forEach((dir, k) => {
+      const geo = new THREE.PlaneGeometry(sx, sy, SEG, segY);
+      const pos = geo.attributes.position, uv = geo.attributes.uv;
+      for (let i = 0; i < pos.count; i++) pos.setZ(i, dir * depth(uv.getX(i), uv.getY(i)) * thick);
+      geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, mats[k]); m.renderOrder = renderOrder; g.add(m);
+    });
+    g.userData.w = sx;
+  };
+  loader.load(`assets/${file}.webp`, t => {
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    mats.forEach(m => { m.map = t; m.needsUpdate = true; }); tex = t; build();
+  });
+  loader.load(`assets/_depth/${file}.png`, t => { dimg = t.image; build(); });
+  g.userData.mats = mats; g.userData.w = BASE_W;
+  return g;
+}
+const setOpacity = (g, o) => g.userData.mats.forEach(m => { m.opacity = o; m.visible = o > .01; });
+
+// ánh sáng: đèn chính ấm phía trước trái, đèn viền cam phía sau phải, đèn trời dịu
+scene.add(new THREE.HemisphereLight(0xfff3e6, 0x3a1c0a, 1.5));
+const key = new THREE.DirectionalLight(0xfff1de, 2.4); key.position.set(-4, 5, 9); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff8a3d, 3.2); rim.position.set(7, 2, -7); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0xffc89a, 1.4); rim2.position.set(-7, -1, -5); scene.add(rim2);
+
+// ổ nguyên: hiện ở đầu và cuối, mờ dần khi tách lớp
+const whole = puffy("01_banh-mi-nguyen-o", .95, 20); root.add(whole);
+// độ phồng từng lớp (đơn vị 3D), từ trên xuống
+const THICK = [.55, .16, .2, .22, .22, .14, .5];
+const meshes = LAYERS.map((L, i) => { const m = puffy(L.f, THICK[i], 10 + (N - i)); setOpacity(m, 0); stack.add(m); return m; });
+// vị trí khi ráp (gần nhau) và khi tách (giãn đều), tính theo đơn vị 3D
+const packed = [ .62, .34, .2, .06, -.08, -.2, -.46 ];
+const spread = i => ((N - 1) / 2 - i) * view.gap;
+
+// bóng mềm dưới ổ bánh
+const shadowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  const r = g.createRadialGradient(128,128,0,128,128,128); r.addColorStop(0,"rgba(0,0,0,.55)"); r.addColorStop(1,"rgba(0,0,0,0)");
+  g.fillStyle = r; g.fillRect(0,0,256,256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(7, 1.2), new THREE.MeshBasicMaterial({map:shadowTex, transparent:true, depthWrite:false}));
+shadow.position.set(0, -1.75, -.2); shadow.renderOrder = 1; root.add(shadow);
+
+// vụn bánh, mè, tàn than: hạt nhỏ trôi lơ lửng
+const CRUMBS = innerWidth < 760 ? 140 : 360;
+const cg = new THREE.BufferGeometry();
+const cp = new Float32Array(CRUMBS * 3), cs = new Float32Array(CRUMBS), cc = new Float32Array(CRUMBS * 3);
+const palette = [[1,.62,.3],[.96,.83,.6],[1,.45,.2],[.85,.7,.5]];
+for (let i = 0; i < CRUMBS; i++){
+  cp[i*3] = (Math.random() - .5) * 16; cp[i*3+1] = (Math.random() - .5) * 10; cp[i*3+2] = (Math.random() - .5) * 6 - 1;
+  cs[i] = Math.random(); const c = palette[i % 4]; cc.set(c, i*3);
+}
+cg.setAttribute("position", new THREE.BufferAttribute(cp, 3));
+cg.setAttribute("seed", new THREE.BufferAttribute(cs, 1));
+cg.setAttribute("color", new THREE.BufferAttribute(cc, 3));
+const crumbMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  uniforms:{uTime:{value:0}, uSpread:{value:0}, uPx:{value:renderer.getPixelRatio()}},
+  vertexShader:`
+    attribute float seed; varying vec3 vColor; varying float vA;
+    uniform float uTime, uSpread, uPx;
+    void main(){
+      vec3 p = position;
+      p.y += mod(uTime * (.12 + seed * .25) + seed * 10.0, 10.0) - 5.0;   // trôi lên chậm, lặp vòng
+      p.x += sin(uTime * .4 + seed * 6.28) * .25;
+      p *= 1.0 + uSpread * .35;                                           // tách lớp thì hạt bung ra
+      vColor = color; vA = .35 + .65 * fract(seed * 7.13);
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_PointSize = (2.0 + seed * 5.0) * uPx * (8.0 / -mv.z);
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader:`
+    varying vec3 vColor; varying float vA;
+    void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard; gl_FragColor = vec4(vColor, smoothstep(.5, .0, d) * vA * .8); }`,
+  vertexColors:true
+});
+const crumbs = new THREE.Points(cg, crumbMat); crumbs.renderOrder = 0; scene.add(crumbs);
+
+/* ---------- Kích thước, bố cục theo màn hình ---------- */
+const view = {heroX:0, heroY:0, heroS:1, camZ:16, gap:1.18, storyY:0};
+function resize(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  // màn hẹp: lùi camera để ổ bánh vừa chiều ngang; màn rộng: đặt ổ lệch phải ở hero
+  const fitZ = (BASE_W * 1.25) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
+  view.camZ = Math.max(16, fitZ);
+  const visH = 2 * view.camZ * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));   // chiều cao khung nhìn (đơn vị 3D)
+  const narrow = w < 1100;                       // màn vừa và nhỏ: ổ bánh nằm dưới phần chữ
+  view.heroX = narrow ? 0 : 2.6; view.heroY = narrow ? -visH * .37 : 0; view.heroS = narrow ? .78 : 1;
+  // khoảng cách giữa các lớp khi tách: vừa khít 72% chiều cao khung, chừa chỗ cho tiêu đề phía trên
+  view.gap = Math.min(1.18, visH * (mobile() ? .5 : narrow ? .6 : .72) / (N - 1));
+  view.storyY = mobile() ? visH * .02 : -visH * .06;
+  camera.position.z = view.camZ; camera.updateProjectionMatrix();
+}
+addEventListener("resize", () => { resize(); labelW = []; ScrollTrigger.refresh(); });
+resize();
+
+/* ---------- Nhãn HTML bám theo từng lớp ---------- */
+const labelsEl = $("#labels");
+const labels = LAYERS.map((L, i) => {
+  const el = document.createElement("div");
+  el.className = "label" + (i % 2 ? " left" : "");
+  el.innerHTML = `<i class="dot"></i><i class="bar"></i><div class="txt"><b>${L.t}</b><span>${L.d}</span></div>`;
+  labelsEl.appendChild(el); return el;
+});
+const v3 = new THREE.Vector3();
+let labelW = [];
+const measureLabels = () => { labelW = labels.map(el => el.offsetWidth); };
+function placeLabels(alpha){
+  if (!labelW.length) measureLabels();
+  labels.forEach((el, i) => {
+    const m = meshes[i]; const side = i % 2 ? -1 : 1;
+    v3.set(side * m.userData.w * .5 * .92, 0, 0).applyMatrix4(m.matrixWorld).project(camera);   // mép phải hoặc trái của lớp
+    const x = (v3.x * .5 + .5) * innerWidth, y = (-v3.y * .5 + .5) * innerHeight;
+    gsap.set(el, {x: side > 0 ? x + 10 : x - 10 - labelW[i], y: y - 14, opacity: alpha * state.labelA[i]});
+  });
+}
+
+/* ---------- Trạng thái điều khiển bởi cuộn ---------- */
+const state = {split:0, mix:0, center:0, yaw:0, spin:0, active:-1, labelA:new Array(N).fill(0), exit:0};
+// kéo chuột hoặc vuốt ngang để xoay ổ bánh, buông tay thì quay chậm dần theo quán tính
+const drag = {on:false, x:0, yaw:0, vel:0};
+document.querySelectorAll(".hero, #story").forEach(sec => {
+  sec.style.touchAction = "pan-y";
+  sec.addEventListener("pointerdown", e => { if (e.target.closest("a,button")) return; drag.on = true; drag.x = e.clientX; drag.vel = 0; document.documentElement.classList.add("dragging"); });
+});
+addEventListener("pointermove", e => { if (!drag.on) return; const dx = e.clientX - drag.x; drag.x = e.clientX; drag.vel = dx * .012; drag.yaw += drag.vel; });
+addEventListener("pointerup", () => { drag.on = false; document.documentElement.classList.remove("dragging"); });
+let mx = 0, my = 0, tmx = 0, tmy = 0;
+if (fine && !reduce){
+  document.documentElement.classList.add("has-cursor");
+  addEventListener("pointermove", e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; });
+}
+
+function applyState(t){
+  // tâm ổ: hero lệch phải, vào phần tách lớp thì về giữa
+  root.position.x = view.heroX * (1 - state.center);
+  root.position.y = view.heroY * (1 - state.center) + view.storyY * state.center + (reduce ? 0 : Math.sin(t * 1.2) * .06) + state.exit * 6;
+  if (!drag.on){
+    drag.yaw += drag.vel; drag.vel *= .95;
+    // buông tay và hết đà: tự quay về mặt chính gần nhất (bội số 360 độ); vào phần tách lớp thì về nhanh hơn
+    if (Math.abs(drag.vel) < .004){ const home = Math.round(drag.yaw / (Math.PI * 2)) * Math.PI * 2; drag.yaw += (home - drag.yaw) * (.02 + state.center * .08); }
+  }
+  const idle = reduce ? 0 : Math.sin(t * .45) * .38 * (1 - state.center);   // ở hero tự lắc nhẹ cho thấy khối
+  root.rotation.y = state.yaw + state.spin * Math.PI * 2 + drag.yaw + idle + mx * .15;
+  root.rotation.x = .1 + my * .08 + state.split * .12;
+  root.rotation.z = -.04 * (1 - state.center);
+  root.scale.setScalar(view.heroS + (1 - view.heroS) * state.center);
+  setOpacity(whole, 1 - state.mix);
+  rim.intensity = 3.2 + state.split * 1.5;
+  shadow.material.opacity = (1 - state.split * .7) * (1 - state.exit);
+  shadow.position.y = -1.75 - state.split * (view.gap * 3 - .6);
+  meshes.forEach((m, i) => {
+    const y = gsap.utils.interpolate(packed[i], spread(i), state.split);
+    m.position.set(0, y, (N - i) * .02 + state.split * Math.sin(i * 1.7) * .25);
+    m.rotation.z = state.split * Math.sin(i * 2.3) * .03;
+    setOpacity(m, state.mix);
+    const on = state.active < 0 || state.active === i ? 1 : .3;    // lớp đang xem sáng, lớp khác tối đi
+    m.userData.mats.forEach(mt => { const c = mt.color.r + (on - mt.color.r) * .15; mt.color.setScalar(c); });
+    const s = state.active === i ? 1.05 : 1; m.userData.s = (m.userData.s || 1) + (s - (m.userData.s || 1)) * .15;
+    m.position.z += (m.userData.s - 1) * 2;     // lớp đang xem nhích lại gần camera
+  });
+  crumbMat.uniforms.uSpread.value = state.split;
+}
+
+/* ---------- Vòng lặp khung hình chung (GSAP ticker) ---------- */
+let visible = true;
+document.addEventListener("visibilitychange", () => visible = !document.hidden);
+const clock = new THREE.Clock();
+gsap.ticker.add(() => {
+  if (!visible || state.exit >= 1) return;
+  const t = clock.getElapsedTime();
+  mx += (tmx - mx) * .06; my += (tmy - my) * .06;
+  crumbMat.uniforms.uTime.value = reduce ? 0 : t;
+  crumbs.position.x = -mx * .6; crumbs.position.y = my * .4;
+  applyState(t);
+  scene.updateMatrixWorld();
+  if (!mobile()) placeLabels(state.mix * (1 - state.exit));
+  renderer.render(scene, camera);
+});
+
+/* ---------- Cuộn mượt ---------- */
+let lenis = null;
+if (!reduce){
+  lenis = new Lenis({lerp:.1, smoothWheel:true});
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  const el = document.querySelector(a.getAttribute("href")); if (!el) return;
+  e.preventDefault(); lenis ? lenis.scrollTo(el, {duration:1.6}) : el.scrollIntoView();
+}));
+
+/* ---------- Kịch bản cuộn của phần tách lớp ---------- */
+const head = $("#storyHead"), stepN = $("#stepN"), stepT = $("#stepT"), mcap = $("#mcap");
+const tl = gsap.timeline({defaults:{ease:"none"}, scrollTrigger:{trigger:"#story", start:"top bottom", end:"bottom bottom", scrub:reduce ? true : .8}});
+tl.to(state, {center:1, duration:1}, 0)                                    // ổ về giữa
+  .to(state, {spin:1, duration:1.7, ease:"power2.inOut"}, 0)                 // xoay trọn một vòng 360 độ
+  .to(state, {mix:1, duration:.5}, 1.4)                                      // ổ nguyên nhường chỗ cho các lớp
+  .to(state, {split:1, yaw:-.5, duration:1.4, ease:"power2.inOut"}, 1.8)     // tách lớp, nghiêng để thấy độ dày
+  .to(state, {yaw:.5, duration:4, ease:"sine.inOut"}, 3.2)                   // lia chậm sang phải trong lúc đọc từng lớp
+  .to(state, {split:0, yaw:0, duration:1.2, ease:"power2.inOut"}, 7.4)       // ráp lại
+  .to(state, {mix:0, duration:.5}, 8.5)                                      // về ổ nguyên
+  .to(state, {spin:2, duration:1.1, ease:"power2.inOut"}, 8.9);              // xoay thêm một vòng kết
+// nhãn hiện lần lượt khi đã tách
+LAYERS.forEach((_, i) => tl.to(state.labelA, {[i]:1, duration:.25}, 2.8 + i * .1));
+LAYERS.forEach((_, i) => tl.to(state.labelA, {[i]:0, duration:.25}, 7.2));
+tl.to(head, {opacity:1, duration:.4}, 1.8).to(head, {opacity:0, duration:.4}, 8.2);
+if (mobile()) tl.to(mcap, {opacity:1, duration:.3}, 3.2).to(mcap, {opacity:0, duration:.3}, 7.2);
+tl.set({}, {}, 10);
+
+// lớp đang xem: chia đoạn 3.2 tới 7.2 thành 7 phần
+const ACT_START = 3.2 / 10, ACT_END = 7.2 / 10;
+ScrollTrigger.create({trigger:"#story", start:"top bottom", end:"bottom bottom", onUpdate:s => {
+  const p = (s.progress - ACT_START) / (ACT_END - ACT_START);
+  const i = p < 0 || p >= 1 ? -1 : Math.floor(p * N);
+  if (i === state.active) return;
+  state.active = i;
+  labels.forEach((el, k) => el.classList.toggle("active", k === i));
+  setTimeout(measureLabels, 460);
+  if (i >= 0){ stepN.textContent = `Lớp ${i + 1} / ${N}`; stepT.textContent = LAYERS[i].t; $("#mcapT").textContent = LAYERS[i].t; $("#mcapD").textContent = LAYERS[i].d; }
+  else { stepN.textContent = `${N} lớp`; stepT.textContent = "Bảy lớp, một ổ"; }
+}});
+ScrollTrigger.create({start:() => innerHeight * .6, end:"max", onToggle:s => document.querySelector("nav").classList.toggle("solid", s.isActive)});
+gsap.to("#bigword", {opacity:0, yPercent:-30, ease:"none", scrollTrigger:{trigger:"#story", start:"top bottom", end:"top 30%", scrub:.6}});
+// rời phần tách lớp: ổ bánh bay lên, nhường chỗ cho nội dung
+gsap.to(state, {exit:1, ease:"none", scrollTrigger:{trigger:"#menu", start:"top bottom", end:"top 20%", scrub:reduce ? true : .6}});
+
+/* ---------- Hero, khối nội dung, thẻ nghiêng ---------- */
+const intro = gsap.timeline({paused:true, defaults:{ease:"expo.out"}})
+  .from(".hero h1 .ln>span", {yPercent:110, duration:1.2, stagger:.1})
+  .from(".hero .kicker, .hero p, .hero .cta, .hint, nav", {opacity:0, y:18, duration:1, stagger:.08}, .3)
+  .from(root.position, {y:-4, duration:1.6}, 0)
+  .from(root.rotation, {z:.25, duration:1.6}, 0);
+if (!reduce) gsap.utils.toArray(".reveal").forEach(el => gsap.to(el, {opacity:1, y:0, duration:1, ease:"expo.out", scrollTrigger:{trigger:el, start:"top 88%"}}));
+
+if (fine && !reduce){
+  const cur = $("#cursor");
+  const cx = gsap.quickTo(cur, "x", {duration:.35, ease:"power3"}), cy = gsap.quickTo(cur, "y", {duration:.35, ease:"power3"});
+  addEventListener("pointermove", e => { cx(e.clientX); cy(e.clientY); });
+  document.querySelectorAll("a,.tilt").forEach(a => { a.addEventListener("mouseenter", () => cur.classList.add("big")); a.addEventListener("mouseleave", () => cur.classList.remove("big")); });
+  document.querySelectorAll(".tilt").forEach(card => {
+    gsap.set(card, {transformPerspective:900, transformStyle:"preserve-3d"});
+    const rx = gsap.quickTo(card, "rotationX", {duration:.5, ease:"power3"}), ry = gsap.quickTo(card, "rotationY", {duration:.5, ease:"power3"});
+    card.addEventListener("pointermove", e => { const r = card.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      ry((px - .5) * 14); rx((.5 - py) * 12); card.style.setProperty("--gx", px * 100 + "%"); card.style.setProperty("--gy", py * 100 + "%"); });
+    card.addEventListener("pointerleave", () => { rx(0); ry(0); });
+  });
+}
+
+/* ---------- Mở trang khi ảnh tải xong ---------- */
+function openPage(){
+  if (window.__opened) return; window.__opened = true;
+  const pre = $("#pre");
+  document.body.classList.remove("loading"); lenis?.start(); ScrollTrigger.refresh();
+  if (pre) gsap.to(pre, {yPercent:-100, duration:reduce ? 0 : 1, ease:"power4.inOut", onComplete:() => pre.remove()});
+  reduce ? intro.progress(1) : intro.play();
+}
+manager.onLoad = () => setTimeout(openPage, reduce ? 0 : 350);
+manager.onError = () => openPage();
+</script>
+</body>
+</html>

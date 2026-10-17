@@ -8,6 +8,17 @@ Plugin Claude Code dựng website giới thiệu một sản phẩm: khối 3D x
 Dùng skill webmotion làm web giới thiệu sản phẩm [tên sản phẩm], style tùy chọn
 ```
 
+## Demo
+
+| Demo | Kỹ thuật |
+|---|---|
+| [Bánh mì, tách từng lớp một](https://andyluu98.github.io/WebMotion/demo/banh-mi-tach-lop/) | Ổ bánh phồng 3D từ ảnh AI, cuộn thì xoay, tách 7 lớp có nhãn rồi ráp lại, kéo để xoay |
+| [Ánh sáng cũng có hình khối](https://andyluu98.github.io/WebMotion/demo/dieu-khac-anh-sang/) | Khối nút thắt bóng như thủy tinh dựng bằng code, di chuột để uốn |
+
+[![Demo bánh mì tách lớp](site/demo/banh-mi-tach-lop.webp)](https://andyluu98.github.io/WebMotion/demo/banh-mi-tach-lop/)
+
+Thương hiệu, giá và số liệu trong demo đều là giả định.
+
 ## Cài đặt
 
 ```bash

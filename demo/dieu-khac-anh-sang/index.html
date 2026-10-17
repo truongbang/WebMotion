@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumen Atelier | Xưởng điêu khắc ánh sáng</title>
+<meta name="description" content="Lumen Atelier, xưởng điêu khắc ánh sáng. Trang demo minh họa kỹ thuật 3D với Three.js, GSAP và Lenis.">
+<meta name="theme-color" content="#07070a">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+:root{
+  --bg:#07070a;
+  --fg:#f2eee7;
+  --mut:rgba(242,238,231,.62);
+  --line:rgba(242,238,231,.16);
+  --gold:#e9d3a8;
+  --gut:clamp(20px,5vw,72px);
+  --serif:'Cormorant Garamond','Times New Roman',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:var(--sans);font-weight:400;line-height:1.5;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+::selection{background:#e9d3a8;color:#07070a}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* Canvas 3D cố định */
+#stage{
+  position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;
+  z-index:0;display:block;
+}
+html.no-webgl #stage{display:none}
+html.no-webgl body{
+  background:
+    radial-gradient(60vmax 60vmax at 75% 20%,rgba(90,110,255,.22),transparent 60%),
+    radial-gradient(50vmax 50vmax at 15% 80%,rgba(255,80,160,.16),transparent 60%),
+    var(--bg);
+}
+.vignette{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(0,0,0,.6) 100%);
+}
+.grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+main,footer{position:relative;z-index:2}
+
+/* Preloader */
+.preloader{
+  position:fixed;inset:0;z-index:200;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .9s cubic-bezier(.6,0,.2,1),visibility 0s linear .9s;
+}
+.is-ready .preloader{opacity:0;visibility:hidden;pointer-events:none}
+.pl-inner{width:min(360px,72vw)}
+.pl-brand{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,6vw,3rem);letter-spacing:.01em;margin-bottom:1.6rem}
+.pl-brand em{color:var(--gold)}
+.pl-line{height:1px;background:var(--line);overflow:hidden}
+.pl-bar{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.pl-meta{display:flex;justify-content:space-between;margin-top:.9rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.pl-num{font-variant-numeric:tabular-nums}
+
+/* Thanh điều hướng */
+.nav::before{content:"";position:absolute;left:0;right:0;top:0;height:140%;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(7,7,10,.82),rgba(7,7,10,0))}
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px var(--gut);
+}
+.brand{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.45rem;font-weight:400;letter-spacing:.01em}
+.brand i{
+  width:14px;height:14px;border-radius:50%;
+  background:conic-gradient(from 0deg,#6f8bff,#ff5fa2,#ffd37a,#27e0c4,#6f8bff);
+  box-shadow:0 0 18px rgba(255,150,200,.55);
+}
+.nav-links{display:flex;gap:2.2rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-links a{position:relative;padding:.4rem 0;opacity:.78}
+.nav-links a:hover{opacity:1}
+.pill{
+  position:relative;display:inline-flex;align-items:center;gap:.8rem;
+  padding:.85rem 1.5rem;border:1px solid rgba(242,238,231,.38);border-radius:999px;
+  font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;isolation:isolate;overflow:hidden;
+}
+.pill::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(242,238,231,.14);opacity:0;transition:opacity .4s ease}
+.pill:hover::before{opacity:1}
+.pill .arr{display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pill:hover .arr{transform:translateX(5px)}
+.pill.solid{background:var(--fg);color:#0a0a0d;border-color:var(--fg)}
+.pill.solid::before{background:rgba(233,211,168,.9)}
+.nav .pill{padding:.65rem 1.2rem}
+
+/* Thanh tiến trình, chương */
+.progress{position:fixed;left:0;top:0;right:0;height:2px;z-index:60;pointer-events:none}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#6f8bff,#ff5fa2,#ffd37a);transform:scaleX(0);transform-origin:left}
+.chapter{
+  position:fixed;left:var(--gut);bottom:26px;z-index:40;display:flex;gap:1rem;align-items:baseline;
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);pointer-events:none;
+}
+.chapter b{font-family:var(--serif);font-weight:400;font-size:1.2rem;letter-spacing:.04em;color:var(--fg)}
+
+/* Con trỏ */
+.cursor{position:fixed;left:0;top:0;z-index:150;pointer-events:none;display:none;mix-blend-mode:difference}
+.cursor i{
+  display:block;width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid #fff;border-radius:50%;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.cursor.is-hover i{transform:scale(1.9)}
+html.has-cursor .cursor{display:block}
+
+/* Chữ */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.18em .07em .14em;margin:-.18em -.07em -.14em}
+.wi{display:inline-block;will-change:transform}
+.label{
+  display:flex;align-items:center;gap:1rem;color:var(--gold);
+  font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+}
+.label b{font-family:var(--serif);font-weight:400;font-size:1.25rem;letter-spacing:.04em}
+.label::after{content:"";width:54px;height:1px;background:var(--gold);opacity:.6}
+.h1,.h2,.h3{font-family:var(--serif);font-weight:300;margin:0;letter-spacing:-.015em}
+.h1{font-size:clamp(3.4rem,11.4vw,11.5rem);line-height:.92;letter-spacing:-.025em}
+.h2{font-size:clamp(2.5rem,5.4vw,5.2rem);line-height:1.02}
+.h3{font-size:clamp(3rem,6.4vw,6rem);line-height:.95}
+.h1 em,.h2 em,.h3 em,.pl-brand em{font-style:italic;font-weight:300;color:var(--gold)}
+.p{margin:0;color:var(--mut);font-size:clamp(.95rem,1.1vw,1.08rem);line-height:1.8;max-width:33rem}
+.p strong{color:var(--fg);font-weight:500}
+
+/* Khung section */
+.sec{
+  position:relative;min-height:100vh;min-height:100svh;
+  padding:clamp(96px,16vh,170px) var(--gut) clamp(72px,12vh,130px);
+  display:flex;align-items:center;
+}
+.col{max-width:34rem;display:flex;flex-direction:column;gap:1.7rem;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.col.wide{max-width:42rem}
+.sec.r .col{margin-left:auto}
+
+/* Hero */
+.hero{flex-direction:column;justify-content:flex-end;align-items:stretch;gap:2.4rem;padding-top:clamp(110px,18vh,200px)}
+.hero-meta{display:flex;justify-content:space-between;gap:1rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.hero-meta span:first-child{color:var(--gold)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.hero-foot .p{max-width:27rem}
+.cta{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
+.scroll-hint{display:flex;align-items:center;gap:.9rem;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.scroll-hint i{display:block;width:1px;height:46px;background:var(--line);position:relative;overflow:hidden}
+.scroll-hint i::after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:var(--gold);transform:translateY(-100%);animation:drip 2.2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes drip{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+.mouse-hint{position:absolute;right:var(--gut);bottom:9.5rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);max-width:13rem;text-align:right;line-height:1.7}
+
+/* Giới thiệu */
+.facts{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:0}
+.facts li{position:relative;padding:1.05rem 0;display:grid;grid-template-columns:11rem 1fr;gap:1rem;font-size:.92rem;color:var(--mut)}
+.facts li b{color:var(--fg);font-weight:500}
+.line{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:left}
+
+/* Marquee */
+.marq{position:relative;z-index:2;padding:clamp(60px,14vh,160px) 0;overflow:hidden}
+.marq-row{overflow:hidden;white-space:nowrap}
+.marq-track{display:inline-flex;will-change:transform}
+.marq-track span{
+  font-family:var(--serif);font-weight:300;font-size:clamp(4.5rem,15vw,14rem);line-height:1.05;
+  padding-right:.5em;text-transform:uppercase;letter-spacing:-.01em;
+  color:transparent;-webkit-text-stroke:1px rgba(242,238,231,.4);
+}
+.marq-row.alt .marq-track span{font-style:italic;text-transform:none;-webkit-text-stroke:0;color:rgba(233,211,168,.82);font-size:clamp(3.4rem,11vw,10rem)}
+
+/* Tác phẩm */
+.work-num{
+  font-family:var(--serif);font-weight:300;font-size:clamp(5rem,12vw,11rem);line-height:.8;
+  color:transparent;-webkit-text-stroke:1px rgba(242,238,231,.38);margin:0;
+}
+.specs{margin:.4rem 0 0;display:grid;gap:0}
+.specs div{position:relative;display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.85rem 0;font-size:.88rem}
+.specs dt{color:var(--mut);letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;padding-top:.15rem}
+.specs dd{margin:0}
+
+/* Quy trình */
+.steps{list-style:none;margin:.6rem 0 0;padding:0}
+.steps li{position:relative;display:grid;grid-template-columns:3.6rem 1fr;gap:1rem;padding:1.5rem 0}
+.steps .n{font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--gold);line-height:1}
+.steps h4{margin:0 0 .35rem;font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.1}
+.steps p{margin:0;color:var(--mut);font-size:.95rem;line-height:1.7}
+
+/* Số liệu */
+.numbers{flex-direction:column;justify-content:space-between;align-items:stretch;gap:3rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,3rem)}
+.stat{position:relative;padding-top:1.4rem}
+.stat .num{font-family:var(--serif);font-weight:300;font-size:clamp(4rem,9vw,8.5rem);line-height:.9;font-variant-numeric:lining-nums;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.stat .num small{font-size:.45em;color:var(--gold);margin-left:.1em}
+.stat p{margin:.8rem 0 0;color:var(--mut);font-size:.92rem;max-width:15rem}
+.tag{display:inline-block;margin-top:.7rem;padding:.25rem .6rem;border:1px solid var(--line);border-radius:999px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+
+/* Liên hệ */
+.contact{flex-direction:column;justify-content:space-between;align-items:stretch;min-height:125vh;min-height:125svh;gap:6rem;text-align:center}
+.contact .head{display:flex;flex-direction:column;align-items:center;gap:1.6rem;text-shadow:0 2px 28px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.5)}
+.contact .h2{font-size:clamp(2.6rem,6.6vw,6.6rem);max-width:16ch}
+.contact .p{margin:0 auto;text-align:center}
+.contact .foot{display:flex;flex-direction:column;align-items:center;gap:1.6rem}
+.big-btn{
+  display:inline-flex;align-items:center;gap:1.2rem;padding:1.5rem 2.8rem;border-radius:999px;
+  background:var(--fg);color:#0a0a0d;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:400;
+  isolation:isolate;position:relative;overflow:hidden;
+}
+.big-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#a9b8ff,#ffb3d4,#ffe2a8);opacity:0;transition:opacity .5s ease}
+.big-btn:hover::before{opacity:1}
+.big-btn .arr{display:inline-block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.big-btn:hover .arr{transform:translateX(8px)}
+.mail{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+
+/* Footer */
+footer{padding:clamp(60px,10vh,110px) var(--gut) 40px;border-top:1px solid var(--line);background:linear-gradient(to bottom,rgba(7,7,10,.55),rgba(7,7,10,.92))}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem}
+.f-brand{font-family:var(--serif);font-size:2.4rem;font-weight:300;line-height:1}
+.f-brand em{color:var(--gold)}
+.f-grid h5{margin:0 0 1rem;font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;font-size:.92rem;color:var(--mut)}
+.f-grid a:hover{color:var(--fg)}
+.f-note{margin-top:clamp(40px,8vh,90px);padding-top:1.6rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;color:var(--mut)}
+
+/* Màn hình nhỏ */
+@media (max-width:1000px){
+  .nav-links{display:none}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:767px){
+  .chapter,.mouse-hint{display:none}
+  .sec{align-items:flex-end;padding-top:46vh}
+  .hero,.numbers,.contact{align-items:stretch}
+  .hero{padding-top:44vh;gap:1.6rem}
+  .hero-meta span:last-child{display:none}
+  .hero-foot{flex-direction:column;align-items:flex-start;gap:1.4rem}
+  .scroll-hint{display:none}
+  .col,.col.wide{max-width:100%}
+  .sec.r .col{margin-left:0}
+  .work-num{display:none}
+  .facts li{grid-template-columns:1fr;gap:.2rem}
+  .specs div{grid-template-columns:7rem 1fr}
+  .stats{grid-template-columns:1fr;gap:1.2rem}
+  .numbers{padding-top:44vh}
+  .stat{display:grid;grid-template-columns:auto 1fr;column-gap:1.2rem;align-items:end}
+  .stat .num{font-size:3.6rem}
+  .stat p{margin:0 0 .4rem}
+  .stat .tag{display:none}
+  .contact{gap:3rem;min-height:110svh;padding-top:18vh}
+  .f-grid{grid-template-columns:1fr}
+  .nav .pill{padding:.55rem 1rem}
+  .big-btn{padding:1.2rem 2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .scroll-hint i::after{animation:none;transform:none;opacity:.5}
+  .pill::before,.pill .arr,.big-btn::before,.big-btn .arr,.cursor i{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" aria-hidden="true">
+  <div class="pl-inner">
+    <div class="pl-brand">Lumen <em>Atelier</em></div>
+    <div class="pl-line"><i class="pl-bar"></i></div>
+    <div class="pl-meta"><span>Đang thắp sáng</span><span class="pl-num">0</span></div>
+  </div>
+</div>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="cursor" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a class="brand" href="#mo-dau" aria-label="Lumen Atelier, về đầu trang"><i></i>Lumen Atelier</a>
+  <nav class="nav-links" aria-label="Điều hướng chính">
+    <a href="#gioi-thieu">Giới thiệu</a>
+    <a href="#tac-pham">Tác phẩm</a>
+    <a href="#quy-trinh">Quy trình</a>
+    <a href="#lien-he">Liên hệ</a>
+  </nav>
+  <a class="pill" href="#lien-he">Trao đổi <span class="arr">&rarr;</span></a>
+</header>
+
+<div class="chapter" aria-hidden="true"><b class="ch-n">01</b><span class="ch-t">Mở đầu</span></div>
+
+<main>
+
+  <!-- 1. Hero -->
+  <section class="sec hero" id="mo-dau" data-stage data-label="Mở đầu">
+    <div class="mouse-hint" data-reveal data-intro>Di chuột để uốn khối sáng</div>
+    <div class="hero-meta" data-reveal data-intro>
+      <span>Xưởng điêu khắc ánh sáng</span>
+      <span>Mùa trưng bày 2026, giả định</span>
+    </div>
+    <h1 class="h1" data-split data-intro>Ánh sáng<br>cũng có<br><em>hình khối.</em></h1>
+    <div class="hero-foot">
+      <p class="p" data-reveal data-intro>Chúng tôi uốn thủy tinh, kim loại và tia sáng thành những tác phẩm biết thở: đổi màu theo giờ trong ngày, đổi dáng theo người đứng trước nó.</p>
+      <div class="cta" data-reveal data-intro>
+        <a class="pill solid" href="#tac-pham">Khám phá tác phẩm <span class="arr">&rarr;</span></a>
+        <a class="pill" href="#lien-he">Trao đổi dự án</a>
+      </div>
+      <div class="scroll-hint" data-reveal data-intro><i></i>Cuộn xuống</div>
+    </div>
+  </section>
+
+  <!-- 2. Giới thiệu -->
+  <section class="sec" id="gioi-thieu" data-stage data-label="Giới thiệu">
+    <div class="col">
+      <div class="label" data-reveal><b>02</b>Giới thiệu</div>
+      <h2 class="h2" data-split>Ánh sáng là <em>chất liệu</em>, không chỉ là thứ để bật tắt.</h2>
+      <p class="p" data-reveal>Lumen Atelier là xưởng nhỏ kết hợp nghề thủ công với thiết kế tính toán. Mỗi tác phẩm bắt đầu bằng một câu hỏi: ánh sáng sẽ đi qua vật thể này theo cách nào, và người xem sẽ cảm thấy gì khi nó đi qua?</p>
+      <ul class="facts" data-reveal>
+        <li><span class="line" data-line></span><b>Thủy tinh thổi tay</b><span>Mỗi khối là duy nhất, không có hai bản giống hệt nhau.</span></li>
+        <li><span class="line" data-line></span><b>Mô phỏng quang học</b><span>Thử hàng trăm lần trên màn hình trước khi chạm vào lửa.</span></li>
+        <li><span class="line" data-line></span><b>Đo theo không gian</b><span>Tác phẩm được hiệu chỉnh ngay tại nơi lắp đặt.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Dải chữ chạy theo cuộn -->
+  <section class="marq" aria-hidden="true">
+    <div class="marq-row"><div class="marq-track"><span>Ánh sáng / Hình khối / Không gian / </span><span>Ánh sáng / Hình khối / Không gian / </span><span>Ánh sáng / Hình khối / Không gian / </span></div></div>
+    <div class="marq-row alt"><div class="marq-track"><span>ánh sáng đi qua, hình khối ở lại, </span><span>ánh sáng đi qua, hình khối ở lại, </span><span>ánh sáng đi qua, hình khối ở lại, </span></div></div>
+  </section>
+
+  <!-- 3. Tác phẩm I -->
+  <section class="sec r" id="tac-pham" data-stage data-label="Aurora">
+    <div class="col">
+      <div class="label" data-reveal><b>03</b>Tác phẩm chọn lọc</div>
+      <p class="work-num" data-reveal aria-hidden="true">I</p>
+      <h3 class="h3" data-split>Aurora</h3>
+      <p class="p" data-reveal>Một dải băng thủy tinh xoắn trọn một vòng quanh chính nó. Khi bạn đi quanh tượng, màu chuyển từ lam sang hồng như bình minh nhìn qua ống kính.</p>
+      <dl class="specs" data-reveal>
+        <div><span class="line" data-line></span><dt>Chất liệu</dt><dd>Thủy tinh borosilicate, lõi LED (giả định)</dd></div>
+        <div><span class="line" data-line></span><dt>Kích thước</dt><dd>180 × 120 cm (giả định)</dd></div>
+        <div><span class="line" data-line></span><dt>Hoàn thành</dt><dd>2026 (giả định)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Tác phẩm II -->
+  <section class="sec" data-stage data-label="Halcyon">
+    <div class="col">
+      <div class="label" data-reveal><b>04</b>Tác phẩm chọn lọc</div>
+      <p class="work-num" data-reveal aria-hidden="true">II</p>
+      <h3 class="h3" data-split>Halcyon</h3>
+      <p class="p" data-reveal>Một nút thắt bốn nhịp, ba vòng. Đường sáng không đầu không cuối, gợi sự bình yên tĩnh lặng giữa phố thị ồn ào.</p>
+      <dl class="specs" data-reveal>
+        <div><span class="line" data-line></span><dt>Chất liệu</dt><dd>Ống thủy tinh, khung đồng thau đánh bóng (giả định)</dd></div>
+        <div><span class="line" data-line></span><dt>Kích thước</dt><dd>140 × 140 cm (giả định)</dd></div>
+        <div><span class="line" data-line></span><dt>Hoàn thành</dt><dd>2026 (giả định)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 3. Tác phẩm III -->
+  <section class="sec r" data-stage data-label="Meridian">
+    <div class="col">
+      <div class="label" data-reveal><b>05</b>Tác phẩm chọn lọc</div>
+      <p class="work-num" data-reveal aria-hidden="true">III</p>
+      <h3 class="h3" data-split>Meridian</h3>
+      <p class="p" data-reveal>Khối cầu bị gió thổi méo, như một hành tinh đang tan thành sương. Ánh sáng bên trong nhịp theo hơi thở của căn phòng.</p>
+      <dl class="specs" data-reveal>
+        <div><span class="line" data-line></span><dt>Chất liệu</dt><dd>Thủy tinh mờ, sợi quang (giả định)</dd></div>
+        <div><span class="line" data-line></span><dt>Kích thước</dt><dd>Đường kính 110 cm (giả định)</dd></div>
+        <div><span class="line" data-line></span><dt>Hoàn thành</dt><dd>2026 (giả định)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 4. Quy trình -->
+  <section class="sec" id="quy-trinh" data-stage data-label="Quy trình">
+    <div class="col wide">
+      <div class="label" data-reveal><b>06</b>Quy trình</div>
+      <h2 class="h2" data-split>Từ một tia sáng đến <em>một khối</em> đứng yên.</h2>
+      <ol class="steps">
+        <li data-reveal><span class="line" data-line></span><span class="n">01</span><div><h4>Lắng nghe không gian</h4><p>Chúng tôi đến xem ánh sáng tự nhiên của căn phòng vào các giờ khác nhau trong ngày.</p></div></li>
+        <li data-reveal><span class="line" data-line></span><span class="n">02</span><div><h4>Phác thảo bằng ánh sáng</h4><p>Mô phỏng quang học trên máy tính để chọn hình dáng, độ trong và dải màu.</p></div></li>
+        <li data-reveal><span class="line" data-line></span><span class="n">03</span><div><h4>Chế tác thủ công</h4><p>Thổi, uốn, mài và đánh bóng từng chi tiết ngay trong xưởng.</p></div></li>
+        <li data-reveal><span class="line" data-line></span><span class="n">04</span><div><h4>Lắp đặt và hiệu chỉnh</h4><p>Tinh chỉnh độ sáng và góc nhìn tại chỗ cho tới khi vừa mắt người ở.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Số liệu minh họa -->
+  <section class="sec numbers" data-stage data-label="Con số">
+    <div class="col">
+      <div class="label" data-reveal><b>07</b>Con số</div>
+      <h2 class="h2" data-split>Vài con số <em>minh họa</em>.</h2>
+      <p class="p" data-reveal>Các số liệu dưới đây chỉ nhằm minh họa bố cục trang, không phản ánh hoạt động thật của bất kỳ đơn vị nào.</p>
+    </div>
+    <div class="stats">
+      <div class="stat" data-reveal><span class="line" data-line></span><div class="num"><span data-count="128">128</span></div><div><p>tác phẩm đã hoàn thiện</p><span class="tag">Số liệu minh họa</span></div></div>
+      <div class="stat" data-reveal><span class="line" data-line></span><div class="num"><span data-count="36">36</span></div><div><p>không gian đã lắp đặt</p><span class="tag">Số liệu minh họa</span></div></div>
+      <div class="stat" data-reveal><span class="line" data-line></span><div class="num"><span data-count="12">12</span><small>năm</small></div><div><p>bề dày nghề, tính từ ngày mở xưởng</p><span class="tag">Số liệu minh họa</span></div></div>
+    </div>
+  </section>
+
+  <!-- 6. Liên hệ -->
+  <section class="sec contact" id="lien-he" data-stage data-label="Liên hệ">
+    <div class="head">
+      <div class="label" data-reveal><b>08</b>Liên hệ</div>
+      <h2 class="h2" data-split>Cùng nghĩ về <em>một khối sáng</em> cho không gian của bạn.</h2>
+      <p class="p" data-reveal>Hãy kể cho chúng tôi nghe về căn phòng, về thời điểm trong ngày bạn yêu nhất. Phần còn lại là việc của ánh sáng.</p>
+    </div>
+    <div class="foot" data-reveal>
+      <a class="big-btn" href="mailto:xinchao@lumen-atelier.example">Gửi lời chào <span class="arr">&rarr;</span></a>
+      <span class="mail">xinchao@lumen-atelier.example (địa chỉ giả định)</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="f-grid">
+    <div>
+      <div class="f-brand">Lumen <em>Atelier</em></div>
+      <p class="p" style="margin-top:1rem">Điêu khắc ánh sáng, từng khối một.</p>
+    </div>
+    <div>
+      <h5>Khám phá</h5>
+      <ul>
+        <li><a href="#gioi-thieu">Giới thiệu</a></li>
+        <li><a href="#tac-pham">Tác phẩm</a></li>
+        <li><a href="#quy-trinh">Quy trình</a></li>
+        <li><a href="#lien-he">Liên hệ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Xưởng</h5>
+      <ul>
+        <li>Địa chỉ giả định</li>
+        <li>Mở cửa theo lịch hẹn</li>
+        <li>xinchao@lumen-atelier.example</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Theo dõi</h5>
+      <ul>
+        <li><a href="#mo-dau">Nhật ký xưởng (giả định)</a></li>
+        <li><a href="#mo-dau">Bản tin (giả định)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-note">
+    <span>&copy; 2026 Lumen Atelier, thương hiệu giả định.</span>
+    <span>Trang demo minh họa kỹ thuật, thương hiệu và số liệu là giả định.</span>
+  </div>
+</footer>
+
+<!-- Khởi động độc lập: đếm preloader và đường thoát sau 5 giây -->
+<script>
+(function(){
+  var root = document.documentElement;
+  var num = document.querySelector('.pl-num');
+  var bar = document.querySelector('.pl-bar');
+  var p = 0, done = false;
+  function paint(){
+    if (num) num.textContent = String(Math.round(p));
+    if (bar) bar.style.transform = 'scaleX(' + (p / 100) + ')';
+  }
+  var iv = setInterval(function(){ p += (92 - p) * 0.06; paint(); }, 50);
+  window.lumenOpen = function(){
+    if (done) return;
+    done = true; clearInterval(iv); p = 100; paint();
+    setTimeout(function(){ root.classList.add('is-ready'); }, 380);
+  };
+  // Đường thoát: quá 5 giây vẫn mở trang
+  setTimeout(function(){ done = true; clearInterval(iv); root.classList.add('is-ready'); }, 5000);
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const root = document.documentElement;
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mqMobile = matchMedia('(max-width: 767px)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* Trạng thái dùng chung: m là chỉ số stage liên tục do cuộn điều khiển */
+const state = { m: 0, intro: RM ? 1 : 0 };
+let dirty = true;
+let lenis = null;
+
+/* Mỗi stage tương ứng một section có data-stage */
+const STAGE_DEFS = [
+  { shape: 0, x:  0.2, y: 0.10, s: 1.00, amp: 0.06, freq: 1.0, spin: 1.0, c1: '#3f63ff', c2: '#ff3f93', c3: '#1fdcc0', att: '#aebfff', irMax: 620 },
+  { shape: 1, x:  0.5, y: 0.00, s: 1.00, amp: 0.20, freq: 0.9, spin: 0.7, c1: '#7c5cff', c2: '#ffad5c', c3: '#ff5f8c', att: '#d2c0ff', irMax: 520 },
+  { shape: 2, x: -0.5, y: 0.00, s: 1.00, amp: 0.04, freq: 1.2, spin: 0.9, c1: '#16d6ff', c2: '#ff3fc8', c3: '#5878ff', att: '#a6efff', irMax: 760 },
+  { shape: 3, x:  0.5, y: 0.00, s: 1.00, amp: 0.05, freq: 1.2, spin: 1.1, c1: '#ffb035', c2: '#ff6a3d', c3: '#ffe3a0', att: '#ffd9a0', irMax: 480 },
+  { shape: 1, x: -0.5, y: 0.00, s: 0.88, amp: 0.38, freq: 0.8, spin: 0.6, c1: '#8a3dff', c2: '#18e6a0', c3: '#3d6bff', att: '#c9a8ff', irMax: 700 },
+  { shape: 2, x:  0.5, y: 0.00, s: 0.85, amp: 0.05, freq: 1.1, spin: 0.8, c1: '#18d1b4', c2: '#f6c46a', c3: '#7b61ff', att: '#b8ffe9', irMax: 560 },
+  { shape: 0, x:  0.0, y: 0.10, s: 0.80, amp: 0.12, freq: 1.0, spin: 1.0, c1: '#4b6bff', c2: '#ff7ab8', c3: '#7ef0ff', att: '#c0ccff', irMax: 640 },
+  { shape: 1, x:  0.0, y: -0.16, s: 1.1, amp: 0.2, freq: 0.85, spin: 0.8, c1: '#ffc27a', c2: '#ff5fa2', c3: '#7a6bff', att: '#ffe0c0', irMax: 600 },
+];
+
+/* ---------- Phần 3D ---------- */
+function initThree() {
+  const canvas = $('#stage');
+  const isMobile = () => mqMobile.matches;
+  const low = isMobile();
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1.5 : 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 0, 7);
+
+  // Môi trường phản chiếu RoomEnvironment
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+  scene.environment = envRT.texture;
+  scene.environmentIntensity = 0.95;
+  pmrem.dispose();
+
+  // Uniform dùng chung cho vertex shader biến dạng
+  const U = {
+    uTime:   { value: 0 },
+    uShapeA: { value: 0 },
+    uShapeB: { value: 0 },
+    uMix:    { value: 0 },
+    uAmp:    { value: 0.1 },
+    uFreq:   { value: 1.0 },
+    uMouse:  { value: new THREE.Vector2() },
+    uPush:   { value: 0 },
+  };
+
+  const VERT_HEAD = /* glsl */`
+    uniform float uTime, uShapeA, uShapeB, uMix, uAmp, uFreq, uPush;
+    uniform vec2 uMouse;
+    #define LM_TAU 6.28318530718
+
+    vec3 lmMod289(vec3 x){ return x - floor(x * (1.0/289.0)) * 289.0; }
+    vec4 lmMod289(vec4 x){ return x - floor(x * (1.0/289.0)) * 289.0; }
+    vec4 lmPermute(vec4 x){ return lmMod289(((x*34.0)+1.0)*x); }
+    vec4 lmTaylor(vec4 r){ return 1.79284291400159 - 0.85373472095314 * r; }
+    // Simplex noise 3D (Ashima Arts, MIT)
+    float lmNoise(vec3 v){
+      const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+      const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+      vec3 i  = floor(v + dot(v, C.yyy));
+      vec3 x0 = v - i + dot(i, C.xxx);
+      vec3 g = step(x0.yzx, x0.xyz);
+      vec3 l = 1.0 - g;
+      vec3 i1 = min(g.xyz, l.zxy);
+      vec3 i2 = max(g.xyz, l.zxy);
+      vec3 x1 = x0 - i1 + C.xxx;
+      vec3 x2 = x0 - i2 + C.yyy;
+      vec3 x3 = x0 - D.yyy;
+      i = lmMod289(i);
+      vec4 p = lmPermute(lmPermute(lmPermute(
+                i.z + vec4(0.0, i1.z, i2.z, 1.0))
+              + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+              + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+      float n_ = 0.142857142857;
+      vec3 ns = n_ * D.wyz - D.xzx;
+      vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+      vec4 x_ = floor(j * ns.z);
+      vec4 y_ = floor(j - 7.0 * x_);
+      vec4 x = x_ * ns.x + ns.yyyy;
+      vec4 y = y_ * ns.x + ns.yyyy;
+      vec4 h = 1.0 - abs(x) - abs(y);
+      vec4 b0 = vec4(x.xy, y.xy);
+      vec4 b1 = vec4(x.zw, y.zw);
+      vec4 s0 = floor(b0) * 2.0 + 1.0;
+      vec4 s1 = floor(b1) * 2.0 + 1.0;
+      vec4 sh = -step(h, vec4(0.0));
+      vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+      vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+      vec3 p0 = vec3(a0.xy, h.x);
+      vec3 p1 = vec3(a0.zw, h.y);
+      vec3 p2 = vec3(a1.xy, h.z);
+      vec3 p3 = vec3(a1.zw, h.w);
+      vec4 norm = lmTaylor(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+      p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+      vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+      m = m * m;
+      return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+    }
+
+    // Đường cong nút thắt (p, q)
+    vec3 lmKnotC(float a, float p, float q){
+      float r = cos(q * a) + 2.0;
+      return vec3(r * cos(p * a), r * sin(p * a), -sin(q * a));
+    }
+    // Ống bao quanh đường cong nút thắt, khung Frenet kiểu TorusKnotGeometry
+    vec3 lmKnot(vec2 q, float p, float qq, float s, float rad){
+      float a = q.x * LM_TAU;
+      float b = q.y * LM_TAU;
+      vec3 P1 = lmKnotC(a, p, qq) * s;
+      vec3 P2 = lmKnotC(a + 0.01, p, qq) * s;
+      vec3 T = P2 - P1;
+      vec3 Nn = P2 + P1;
+      vec3 B = normalize(cross(T, Nn));
+      vec3 N = normalize(cross(B, T));
+      return P1 + rad * (cos(b) * N - sin(b) * B);
+    }
+    // Hình cầu
+    vec3 lmSphere(vec2 q){
+      float ph = q.x * LM_TAU;
+      float th = q.y * 3.14159265;
+      return 1.3 * vec3(sin(th) * cos(ph), cos(th), sin(th) * sin(ph));
+    }
+    // Vòng xuyến dẹt xoắn một vòng
+    vec3 lmRibbon(vec2 q){
+      float a = q.x * LM_TAU;
+      float b = q.y * LM_TAU;
+      vec3 N = vec3(cos(a), sin(a), 0.0);
+      vec3 B = vec3(0.0, 0.0, 1.0);
+      vec2 e = vec2(0.56 * cos(b), 0.21 * sin(b));
+      vec2 r = vec2(e.x * cos(a) - e.y * sin(a), e.x * sin(a) + e.y * cos(a));
+      return 0.95 * N + r.x * N + r.y * B;
+    }
+    vec3 lmShape(float id, vec2 q){
+      if (id < 0.5) return lmKnot(q, 2.0, 3.0, 0.40, 0.30);
+      if (id < 1.5) return lmSphere(q);
+      if (id < 2.5) return lmRibbon(q);
+      return lmKnot(q, 3.0, 4.0, 0.38, 0.19);
+    }
+    // Bề mặt = trộn hai hình + nhiễu đẩy theo hướng tỏa tâm
+    vec3 lmSurf(vec2 q){
+      vec3 p = mix(lmShape(uShapeA, q), lmShape(uShapeB, q), uMix);
+      vec3 dir = normalize(p + vec3(1e-4));
+      float n  = lmNoise(p * uFreq + vec3(uMouse * 0.9, uTime * 0.25));
+      float n2 = lmNoise(p * uFreq * 2.1 - vec3(uTime * 0.18, uMouse.yx * 0.6)) * 0.35;
+      return p + dir * (n + n2) * uAmp * (1.0 + uPush * 1.6);
+    }
+    // Vị trí và pháp tuyến bằng sai phân hữu hạn
+    void lmSculpt(vec2 q, out vec3 P, out vec3 N){
+      float e = 0.0015;
+      vec2 qc = vec2(q.x, clamp(q.y, e * 2.0, 1.0 - e * 2.0));
+      vec3 Pc = lmSurf(qc);
+      vec3 Pu = lmSurf(qc + vec2(e, 0.0));
+      vec3 Pv = lmSurf(qc + vec2(0.0, e));
+      N = normalize(cross(Pu - Pc, Pv - Pc));
+      P = lmSurf(q);
+    }
+  `;
+
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    metalness: 0,
+    roughness: 0.06,
+    transmission: 1,
+    thickness: 1.6,
+    ior: 1.45,
+    iridescence: 1,
+    iridescenceIOR: 1.35,
+    iridescenceThicknessRange: [180, 600],
+    clearcoat: 1,
+    clearcoatRoughness: 0.04,
+    envMapIntensity: 1.4,
+    attenuationColor: new THREE.Color('#aebfff'),
+    attenuationDistance: 2.4,
+    side: THREE.DoubleSide,
+  });
+  if (!low) mat.dispersion = 0.6;
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\n' + VERT_HEAD)
+      .replace('#include <beginnormal_vertex>', `
+        vec3 lmP; vec3 lmN;
+        lmSculpt(uv, lmP, lmN);
+        vec3 objectNormal = lmN;
+        #ifdef USE_TANGENT
+          vec3 objectTangent = vec3( tangent.xyz );
+        #endif
+      `)
+      .replace('#include <begin_vertex>', 'vec3 transformed = lmP;');
+  };
+  mat.customProgramCacheKey = () => 'lumen-sculpt-v1';
+
+  // Lưới tham số u,v: chỉ dùng thuộc tính uv, vị trí tính trong shader
+  const segU = low ? 170 : 380;
+  const segV = low ? 64 : 180;
+  const geo = new THREE.PlaneGeometry(1, 1, segU, segV);
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.frustumCulled = false;
+  const pivot = new THREE.Group();
+  pivot.add(mesh);
+  scene.add(pivot);
+
+  // Nền: mặt cầu úp ngược có các vệt sáng màu, thủy tinh sẽ khúc xạ nó
+  const bgU = {
+    uTime: { value: 0 },
+    uBase: { value: new THREE.Color('#05050a') },
+    uC1: { value: new THREE.Color() },
+    uC2: { value: new THREE.Color() },
+    uC3: { value: new THREE.Color() },
+  };
+  const bg = new THREE.Mesh(
+    new THREE.SphereGeometry(40, 32, 16),
+    new THREE.ShaderMaterial({
+      uniforms: bgU,
+      side: THREE.BackSide,
+      depthWrite: false,
+      vertexShader: `
+        varying vec3 vDir;
+        void main(){
+          vDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform vec3 uC1, uC2, uC3, uBase;
+        uniform float uTime;
+        varying vec3 vDir;
+        void main(){
+          vec3 d = normalize(vDir);
+          float t = uTime * 0.12;
+          vec3 col = uBase;
+          vec3 a = normalize(vec3(-0.55 + 0.12 * sin(t * 1.3), 0.35 + 0.10 * cos(t), -1.0));
+          vec3 b = normalize(vec3( 0.60 + 0.10 * cos(t * 1.1), -0.30 + 0.12 * sin(t * 0.9), -1.0));
+          vec3 c = normalize(vec3(0.05 * sin(t), 0.85, -0.65));
+          col += uC1 * pow(max(dot(d, a), 0.0), 30.0) * 0.5;
+          col += uC2 * pow(max(dot(d, b), 0.0), 26.0) * 0.45;
+          col += uC3 * pow(max(dot(d, c), 0.0), 34.0) * 0.35;
+          float band = pow(1.0 - abs(sin((d.x * 0.8 - d.y * 0.6) * 14.0 + t * 3.0)), 60.0);
+          float mask = smoothstep(0.3, 0.95, -d.z);
+          col += mix(uC1, uC3, 0.5) * band * mask * 0.5;
+          gl_FragColor = vec4(col, 1.0);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+    })
+  );
+  bg.renderOrder = -10;
+  bg.frustumCulled = false;
+  scene.add(bg);
+
+  // Hạt bụi sáng
+  const count = low ? 420 : 1400;
+  const pPos = new Float32Array(count * 3);
+  const pData = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    pPos[i * 3]     = (Math.random() - 0.5) * 16;
+    pPos[i * 3 + 1] = (Math.random() - 0.5) * 12;
+    pPos[i * 3 + 2] = -8 + Math.random() * 10;
+    pData[i * 4]     = 0.6 + Math.random() * 1.8;
+    pData[i * 4 + 1] = Math.random();
+    pData[i * 4 + 2] = 0.3 + Math.random() * 1.2;
+    pData[i * 4 + 3] = Math.random();
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  pGeo.setAttribute('aData', new THREE.BufferAttribute(pData, 4));
+  const pU = {
+    uTime: { value: 0 },
+    uScroll: { value: 0 },
+    uPR: { value: renderer.getPixelRatio() },
+    uC1: { value: new THREE.Color() },
+    uC2: { value: new THREE.Color() },
+  };
+  const points = new THREE.Points(pGeo, new THREE.ShaderMaterial({
+    uniforms: pU,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute vec4 aData;
+      uniform float uTime, uScroll, uPR;
+      varying float vA;
+      varying float vMix;
+      void main(){
+        vec3 p = position;
+        p.y = mod(p.y + uTime * aData.z * 0.15 + uScroll * aData.z * 0.6 + 6.0, 12.0) - 6.0;
+        p.x += sin(uTime * 0.2 * aData.z + aData.y * 6.2831) * 0.3;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = aData.x * uPR * (60.0 / -mv.z);
+        vA = 0.25 + 0.75 * (0.5 + 0.5 * sin(uTime * 0.8 * aData.z + aData.y * 20.0));
+        vMix = aData.w;
+      }`,
+    fragmentShader: `
+      uniform vec3 uC1, uC2;
+      varying float vA;
+      varying float vMix;
+      void main(){
+        float d = length(gl_PointCoord - 0.5);
+        float a = smoothstep(0.5, 0.0, d);
+        a *= a;
+        vec3 col = mix(uC1, uC2, vMix) * 1.6 + 0.25;
+        gl_FragColor = vec4(col, a * vA * 0.7);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  }));
+  points.frustumCulled = false;
+  scene.add(points);
+
+  // Hai đèn điểm màu
+  const L1 = new THREE.PointLight(0xffffff, 40, 20, 2);
+  const L2 = new THREE.PointLight(0xffffff, 40, 20, 2);
+  L1.position.set(-4, 2.5, 4);
+  L2.position.set(4, -2, 3);
+  scene.add(L1, L2);
+
+  // Chuyển hex sang Color cho các stage
+  const ST = STAGE_DEFS.map(d => ({
+    ...d,
+    c1: new THREE.Color(d.c1), c2: new THREE.Color(d.c2),
+    c3: new THREE.Color(d.c3), att: new THREE.Color(d.att),
+  }));
+  const N = ST.length;
+
+  // Bố cục theo kích thước màn hình
+  const lay = { halfW: 3, halfH: 2, mobile: false, sfSide: 1, sfCenter: 1, w: 0, h: 0 };
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h || (w === lay.w && h === lay.h)) return;
+    lay.w = w; lay.h = h;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    lay.mobile = isMobile();
+    lay.halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+    lay.halfW = lay.halfH * camera.aspect;
+    if (lay.mobile) {
+      lay.sfSide = lay.sfCenter = Math.min(1, (lay.halfW * 0.82) / 1.5);
+    } else {
+      lay.sfSide = Math.min(1, (lay.halfW * 0.46) / 1.5);
+      lay.sfCenter = Math.min(1, (lay.halfW * 0.8) / 1.5);
+    }
+    dirty = true;
+  }
+  new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Chuột (chỉ máy có chuột, màn hình đủ rộng)
+  const pointerOn = !RM && finePointer;
+  let tx = 0, ty = 0, mx = 0, my = 0, push = 0, prevTx = 0, prevTy = 0;
+  if (pointerOn) {
+    window.addEventListener('pointermove', (e) => {
+      tx = (e.clientX / window.innerWidth) * 2 - 1;
+      ty = -((e.clientY / window.innerHeight) * 2 - 1);
+    }, { passive: true });
+  }
+
+  // Dừng render khi canvas khuất hoặc tab ẩn
+  let visible = true;
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) dirty = true; }).observe(canvas);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) dirty = true; });
+
+  const tmpC = new THREE.Color();
+  let autoRot = 0, spinExtra = 0, scrollY = 0;
+  const lerp = THREE.MathUtils.lerp;
+
+  function render(time, deltaMS) {
+    if (!visible || document.hidden) return;
+    if (RM && !dirty) return;
+    dirty = false;
+    const dt = Math.min(deltaMS / 1000, 0.05);
+    const t = RM ? 0 : time;
+
+    // Nội suy giữa hai stage theo m
+    const m = THREE.MathUtils.clamp(state.m, 0, N - 1);
+    const i0 = Math.min(Math.floor(m), N - 2);
+    const f = m - i0;
+    const e = f * f * (3 - 2 * f);
+    const A = ST[i0], B = ST[i0 + 1];
+
+    U.uShapeA.value = A.shape;
+    U.uShapeB.value = B.shape;
+    U.uMix.value = A.shape === B.shape ? 0 : e;
+    U.uTime.value = t;
+    U.uAmp.value = lerp(A.amp, B.amp, e) * (0.4 + 0.6 * state.intro);
+    U.uFreq.value = lerp(A.freq, B.freq, e);
+
+    // Chuột: xoay và làm khối biến dạng
+    if (pointerOn) {
+      const k = 1 - Math.exp(-dt * 4);
+      mx += (tx - mx) * k;
+      my += (ty - my) * k;
+      const speed = Math.hypot(tx - prevTx, ty - prevTy) / Math.max(dt, 0.001);
+      prevTx = tx; prevTy = ty;
+      const target = Math.min(speed * 0.12, 1);
+      push += (target - push) * (1 - Math.exp(-dt * 3));
+    }
+    U.uMouse.value.set(mx, my);
+    U.uPush.value = push;
+
+    // Vị trí, kích thước: trái/phải theo stage
+    const xs = lerp(A.x, B.x, e);
+    const ys = lerp(A.y, B.y, e);
+    const ss = lerp(A.s, B.s, e);
+    const sideAmt = Math.min(Math.abs(xs) * 2, 1);
+    const sf = lay.mobile ? lay.sfSide : lerp(lay.sfCenter, lay.sfSide, sideAmt);
+    const introScale = lerp(0.25, 1, 1 - Math.pow(1 - state.intro, 3));
+    if (lay.mobile) {
+      pivot.position.set(xs * lay.halfW * 0.12, lay.halfH * 0.43, 0);
+      pivot.scale.setScalar(ss * sf * 0.76 * introScale);
+    } else {
+      pivot.position.set(xs * lay.halfW, ys * lay.halfH, 0);
+      pivot.scale.setScalar(ss * sf * introScale);
+    }
+
+    // Xoay: tự xoay + theo cuộn + theo chuột
+    const spin = lerp(A.spin, B.spin, e);
+    if (!RM) autoRot += dt * 0.14 * spin;
+    if (lenis) spinExtra += lenis.velocity * 0.0009;
+    pivot.rotation.y = autoRot + m * 0.7 + mx * 0.55 + (1 - state.intro) * 3.2 + spinExtra;
+    pivot.rotation.x = 0.22 * Math.sin(m * 1.3) + my * 0.32;
+    pivot.rotation.z = 0.14 * Math.sin(m * 0.9);
+
+    // Màu: nội suy theo stage
+    tmpC.copy(A.c1).lerp(B.c1, e); bgU.uC1.value.copy(tmpC); pU.uC1.value.copy(tmpC); L1.color.copy(tmpC);
+    tmpC.copy(A.c2).lerp(B.c2, e); bgU.uC2.value.copy(tmpC); pU.uC2.value.copy(tmpC); L2.color.copy(tmpC);
+    tmpC.copy(A.c3).lerp(B.c3, e); bgU.uC3.value.copy(tmpC);
+    mat.attenuationColor.copy(A.att).lerp(B.att, e);
+    mat.iridescenceThicknessRange[1] = lerp(A.irMax, B.irMax, e);
+    bgU.uTime.value = t;
+    pU.uTime.value = t;
+    pU.uScroll.value = scrollY / Math.max(window.innerHeight, 1);
+
+    bg.position.copy(camera.position);
+    renderer.render(scene, camera);
+  }
+
+  return { render, setScroll: (y) => { scrollY = y; }, markDirty: () => { dirty = true; } };
+}
+
+/* ---------- Tách chữ thành từ để hiện dần ---------- */
+function splitWords(el) {
+  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  const walk = (node) => {
+    const out = document.createDocumentFragment();
+    node.childNodes.forEach((ch) => {
+      if (ch.nodeType === 3) {
+        ch.textContent.split(/(\s+)/).forEach((tok) => {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) { out.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+          const wi = document.createElement('span'); wi.className = 'wi'; wi.textContent = tok;
+          w.appendChild(wi); out.appendChild(w);
+        });
+      } else if (ch.nodeType === 1) {
+        if (ch.tagName === 'BR') out.appendChild(ch.cloneNode());
+        else { const c = ch.cloneNode(false); c.appendChild(walk(ch)); out.appendChild(c); }
+      }
+    });
+    return out;
+  };
+  const frag = walk(el);
+  el.textContent = '';
+  el.appendChild(frag);
+  return $$('.wi', el);
+}
+
+/* ---------- Khởi tạo ---------- */
+let three = null;
+try {
+  three = initThree();
+} catch (err) {
+  console.warn('Không khởi tạo được WebGL, dùng nền dự phòng.', err);
+  root.classList.add('no-webgl');
+}
+
+const { gsap, ScrollTrigger, Lenis } = window;
+
+function openSite() {
+  if (window.lumenOpen) window.lumenOpen();
+  if (lenis) lenis.start();
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}
+
+if (!gsap || !ScrollTrigger) {
+  // Thư viện không tải được: vẫn hiển thị nội dung tĩnh và khối 3D
+  state.intro = 1;
+  if (three) { requestAnimationFrame(function loop(t) { three.render(t / 1000, 16); requestAnimationFrame(loop); }); }
+  openSite();
+} else {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  // Cuộn mượt Lenis nối với ScrollTrigger và gsap.ticker
+  if (!RM && Lenis) {
+    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    lenis.on('scroll', (e) => { if (three) three.setScroll(e.scroll); });
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    lenis.stop();
+  } else {
+    window.addEventListener('scroll', () => { if (three) { three.setScroll(window.scrollY); three.markDirty(); } }, { passive: true });
+  }
+  gsap.ticker.lagSmoothing(0);
+
+  // Một vòng lặp khung hình chung cho cả Three.js
+  if (three) gsap.ticker.add((time, deltaMS) => three.render(time, deltaMS));
+
+  /* Stage: cuộn điều khiển hình, màu, vị trí khối */
+  const stageEls = $$('[data-stage]');
+  stageEls.forEach((el, i) => {
+    if (i === 0) return;
+    if (RM) {
+      ScrollTrigger.create({
+        trigger: el, start: 'top 60%',
+        onEnter: () => { state.m = i; dirty = true; },
+        onLeaveBack: () => { state.m = i - 1; dirty = true; },
+      });
+    } else {
+      gsap.fromTo(state, { m: i - 1 }, {
+        m: i, ease: 'none', immediateRender: false,
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 25%', scrub: 0.8 },
+      });
+    }
+  });
+
+  /* Nhãn chương ở góc dưới */
+  const chN = $('.ch-n'), chT = $('.ch-t');
+  stageEls.forEach((el, i) => {
+    ScrollTrigger.create({
+      trigger: el, start: 'top 50%', end: 'bottom 50%',
+      onToggle: (self) => {
+        if (!self.isActive) return;
+        chN.textContent = String(i + 1).padStart(2, '0');
+        chT.textContent = el.dataset.label || '';
+      },
+    });
+  });
+
+  /* Thanh tiến trình cuộn */
+  gsap.to('.progress i', {
+    scaleX: 1, ease: 'none',
+    scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
+  });
+
+  /* Chữ hiện dần theo từ, khối hiện dần theo lớp */
+  const introWords = [], introItems = [];
+  $$('[data-split]').forEach((el) => {
+    const words = splitWords(el);
+    if (RM) return;
+    gsap.set(words, { yPercent: 118 });
+    if (el.hasAttribute('data-intro')) { introWords.push(...words); return; }
+    ScrollTrigger.create({
+      trigger: el, start: 'top 86%', once: true,
+      onEnter: () => gsap.to(words, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.05 }),
+    });
+  });
+
+  $$('[data-line]').forEach((l) => { if (!RM) gsap.set(l, { scaleX: 0, transformOrigin: 'left center' }); });
+
+  $$('[data-reveal]').forEach((el) => {
+    if (RM) return;
+    gsap.set(el, { opacity: 0, y: 34 });
+    if (el.hasAttribute('data-intro')) { introItems.push(el); return; }
+    const lines = $$('[data-line]', el);
+    ScrollTrigger.create({
+      trigger: el, start: 'top 88%', once: true,
+      onEnter: () => {
+        gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' });
+        if (lines.length) gsap.to(lines, { scaleX: 1, duration: 1.4, ease: 'expo.out', stagger: 0.12, delay: 0.15 });
+      },
+    });
+  });
+  // Đường kẻ nằm trong phần tử không có data-reveal
+  $$('[data-line]').forEach((l) => {
+    if (RM || l.closest('[data-reveal]')) return;
+    ScrollTrigger.create({ trigger: l, start: 'top 90%', once: true, onEnter: () => gsap.to(l, { scaleX: 1, duration: 1.4, ease: 'expo.out' }) });
+  });
+
+  /* Đếm số */
+  $$('[data-count]').forEach((el) => {
+    const target = parseInt(el.dataset.count, 10);
+    if (RM) { el.textContent = String(target); return; }
+    el.textContent = '0';
+    const o = { v: 0 };
+    ScrollTrigger.create({
+      trigger: el, start: 'top 90%', once: true,
+      onEnter: () => gsap.to(o, { v: target, duration: 2.2, ease: 'expo.out', onUpdate: () => { el.textContent = String(Math.round(o.v)); } }),
+    });
+  });
+
+  /* Dải chữ chạy ngang theo cuộn */
+  if (!RM) {
+    $$('.marq-track').forEach((tr, k) => {
+      gsap.fromTo(tr, { xPercent: k ? -30 : 0 }, {
+        xPercent: k ? 0 : -30, ease: 'none',
+        scrollTrigger: { trigger: '.marq', start: 'top bottom', end: 'bottom top', scrub: 0.8 },
+      });
+    });
+  }
+
+  /* Con trỏ tùy biến (chỉ máy có chuột) */
+  if (!RM && finePointer && !mqMobile.matches) {
+    root.classList.add('has-cursor');
+    const cur = $('.cursor');
+    const qx = gsap.quickTo(cur, 'x', { duration: 0.45, ease: 'power3' });
+    const qy = gsap.quickTo(cur, 'y', { duration: 0.45, ease: 'power3' });
+    window.addEventListener('pointermove', (e) => { qx(e.clientX); qy(e.clientY); }, { passive: true });
+    $$('a').forEach((a) => {
+      a.addEventListener('pointerenter', () => cur.classList.add('is-hover'));
+      a.addEventListener('pointerleave', () => cur.classList.remove('is-hover'));
+    });
+  }
+
+  /* Liên kết neo cuộn mượt */
+  $$('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      const target = id.length > 1 ? $(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(target, { duration: 1.8, easing: (x) => 1 - Math.pow(1 - x, 4) });
+      else target.scrollIntoView();
+    });
+  });
+
+  /* Mở màn: khối 3D bung ra, chữ hiện dần */
+  const nav = $('.nav');
+  if (!RM) gsap.set(nav, { opacity: 0, y: -20 });
+  const intro = gsap.timeline({ paused: true, delay: 0.3 });
+  if (RM) {
+    intro.set(state, { intro: 1 });
+  } else {
+    intro
+      .to(state, { intro: 1, duration: 2.8, ease: 'expo.out' }, 0)
+      .to(introWords, { yPercent: 0, duration: 1.5, ease: 'expo.out', stagger: 0.07 }, 0.15)
+      .to(introItems, { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out', stagger: 0.1 }, 0.7)
+      .to(nav, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 0.5);
+  }
+
+  const start = () => { openSite(); intro.play(); };
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { ScrollTrigger.refresh(); });
+  }
+  // Khung đầu tiên đã sẵn sàng rồi mới mở
+  requestAnimationFrame(() => requestAnimationFrame(start));
+}
+</script>
+</body>
+</html>
