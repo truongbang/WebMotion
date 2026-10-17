@@ -1,0 +1,1474 @@
+[
+ {
+  "so": "01",
+  "slug": "01_dien-anh-toi",
+  "ten": "Điện ảnh tối",
+  "nganh": "đồ uống, ô tô, game, rượu mạnh, thiết bị âm thanh cao cấp",
+  "tu_khoa": "cinematic dark, spotlight product, moody scroll storytelling",
+  "tinh_than": "Như ngồi trong rạp khi đèn vừa tắt: nền gần đen, một chùm sáng rơi lên sản phẩm, mọi thứ còn lại lùi vào bóng tối. Người xem thấy mạnh, bí ẩn, đáng khao khát, nên hợp đồ uống, ô tô, game, nơi cảm giác quan trọng hơn thông số.",
+  "mau": [
+   {
+    "ten": "Đêm kim loại",
+    "hex": [
+     "#0A0A0C",
+     "#17171B",
+     "#F2F2F0",
+     "#FF4D2E"
+    ],
+    "hop": "Ô tô, xe máy, thiết bị thể thao mạnh"
+   },
+   {
+    "ten": "Hổ phách",
+    "hex": [
+     "#0B0907",
+     "#1A1410",
+     "#F5EBDD",
+     "#D9A441"
+    ],
+    "hop": "Rượu, whisky, cà phê đậm, bia thủ công"
+   },
+   {
+    "ten": "Xanh điện",
+    "hex": [
+     "#05060F",
+     "#0F1228",
+     "#E8ECFF",
+     "#3DF2E0"
+    ],
+    "hop": "Game, tai nghe, đồ uống năng lượng"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Barlow Condensed , viết hoa",
+    "noi_dung": "Inter"
+   },
+   {
+    "tieu_de": "Unbounded",
+    "noi_dung": "Be Vietnam Pro"
+   },
+   {
+    "tieu_de": "Anton , viết hoa",
+    "noi_dung": "Manrope"
+   }
+  ],
+  "tranh": [
+   "Nền đen thuần #000 kèm chữ trắng thuần: chói và phẳng; dùng đen ngả và trắng ngả.",
+   "Rắc quá nhiều màu nhấn (xanh, tím, cam cùng lúc): lẫn sang style công nghệ neon hoặc Y2K.",
+   "Hiệu ứng phát sáng (glow) tràn mọi nơi: trông rẻ và làm chữ nhòe.",
+   "Ép mọi mục vào bóng tối: cần thở bằng khoảng đen trống, đừng nhồi chữ nhỏ."
+  ],
+  "nguon": [
+   {
+    "ten": "Lusion",
+    "url": "https://lusion.co/"
+   },
+   {
+    "ten": "Lamborghini",
+    "url": "https://www.lamborghini.com/en-en"
+   },
+   {
+    "ten": "Artificial Garage",
+    "url": "https://artificial-garage.com/"
+   }
+  ]
+ },
+ {
+  "so": "02",
+  "slug": "02_toi-gian-thuy-si",
+  "ten": "Tối giản Thụy Sĩ, lưới chặt",
+  "nganh": "nội thất, kiến trúc, phần mềm B2B, thiết kế công nghiệp",
+  "tu_khoa": "swiss grid, helvetica minimal, rational layout",
+  "tinh_than": "Như một cuốn catalogue được sắp bằng thước kẻ: mọi thứ thẳng hàng, nền sáng, chữ đậm rõ, ảnh sản phẩm là điểm duy nhất có màu. Người xem thấy thông minh, có trật tự, đáng tin, nên hợp nội thất, kiến trúc, phần mềm B2B nơi sản phẩm tự nói chuyện.",
+  "mau": [
+   {
+    "ten": "Giấy và đỏ Thụy Sĩ",
+    "hex": [
+     "#F5F5F2",
+     "#FFFFFF",
+     "#111111",
+     "#D50011"
+    ],
+    "hop": "Nội thất, thiết kế công nghiệp"
+   },
+   {
+    "ten": "Xám bê tông, xanh cobalt",
+    "hex": [
+     "#EDEEEF",
+     "#FFFFFF",
+     "#0F1115",
+     "#0047FF"
+    ],
+    "hop": "Phần mềm B2B, kiến trúc"
+   },
+   {
+    "ten": "Trắng, đen, vàng",
+    "hex": [
+     "#FFFFFF",
+     "#F0F0F0",
+     "#000000",
+     "#FFD400"
+    ],
+    "hop": "Công cụ, thiết bị kỹ thuật"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Inter Tight",
+    "noi_dung": "IBM Plex Mono cho nhãn, số"
+   },
+   {
+    "tieu_de": "Hanken Grotesk",
+    "noi_dung": "Space Mono"
+   },
+   {
+    "tieu_de": "Familjen Grotesk",
+    "noi_dung": "IBM Plex Sans"
+   }
+  ],
+  "tranh": [
+   "Thêm gradient, bóng đổ lớn, góc bo to: phá sự chính xác, lẫn sang style pop hoặc SaaS đại trà.",
+   "Căn giữa mọi thứ: mất trật tự lưới, trông như mẫu có sẵn.",
+   "Dùng nhiều hơn một màu nhấn: loãng cấu trúc.",
+   "Để cột chữ chạy quá dài (hơn 80 ký tự) chỉ vì \"có nhiều khoảng trắng\"."
+  ],
+  "nguon": [
+   {
+    "ten": "Vitsoe",
+    "url": "https://www.vitsoe.com/rw"
+   },
+   {
+    "ten": "Golden Suisse",
+    "url": "https://www.goldensuisse.com/"
+   },
+   {
+    "ten": "Linear",
+    "url": "https://linear.app/"
+   }
+  ]
+ },
+ {
+  "so": "03",
+  "slug": "03_tap-chi-sang",
+  "ten": "Tạp chí sang, chữ có chân",
+  "nganh": "mỹ phẩm, nước hoa, trang sức, khách sạn, thời trang cao cấp",
+  "tu_khoa": "luxury editorial, serif magazine, quiet luxury",
+  "tinh_than": "Như lật trang một tạp chí thời trang dày giấy: chữ có chân thanh lịch, ảnh lớn thở rộng, câu chữ ít mà chọn lọc. Người xem thấy tinh tế, hiếm, đáng giữ lại, nên hợp mỹ phẩm, trang sức, khách sạn nơi cảm giác sang quan trọng hơn lời chào hàng.",
+  "mau": [
+   {
+    "ten": "Kem và mực",
+    "hex": [
+     "#F6F1E9",
+     "#EBE3D6",
+     "#1C1917",
+     "#7F5C33"
+    ],
+    "hop": "Mỹ phẩm, khách sạn, nước hoa"
+   },
+   {
+    "ten": "Đen ngọc trai",
+    "hex": [
+     "#0F0E0D",
+     "#1B1917",
+     "#F3EEE6",
+     "#C9A66B"
+    ],
+    "hop": "Trang sức, đồng hồ, nước hoa đậm"
+   },
+   {
+    "ten": "Hồng phấn, đỏ rượu",
+    "hex": [
+     "#F3E6E1",
+     "#FFFFFF",
+     "#2A1215",
+     "#6E1423"
+    ],
+    "hop": "Son, skincare, thời trang nữ"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Cormorant Garamond",
+    "noi_dung": "Epilogue"
+   },
+   {
+    "tieu_de": "Noto Serif Display",
+    "noi_dung": "Chivo"
+   },
+   {
+    "tieu_de": "Playfair Display",
+    "noi_dung": "Source Serif 4"
+   }
+  ],
+  "tranh": [
+   "Chữ có chân mảnh cỡ nhỏ dưới 18px làm đoạn văn: khó đọc, nhất là tiếng Việt có dấu.",
+   "Vàng kim loại phủ nền, gradient vàng, họa tiết hoa văn rườm rà: trông rẻ, lẫn sang style khuyến mãi.",
+   "Nút to, đỏ, \"MUA NGAY\" nháy: phá không khí; dùng nút mảnh viền hoặc liên kết có gạch chân.",
+   "Nhồi nhiều sản phẩm một màn hình: sang ở chỗ ít, hãy để một món một mục."
+  ],
+  "nguon": [
+   {
+    "ten": "Aman",
+    "url": "https://www.aman.com/"
+   },
+   {
+    "ten": "Kinfolk",
+    "url": "https://www.kinfolk.com/"
+   },
+   {
+    "ten": "Byredo",
+    "url": "https://www.byredo.com/eu_en"
+   }
+  ]
+ },
+ {
+  "so": "04",
+  "slug": "04_pop-khoi-mau",
+  "ten": "Pop khối màu neo-brutalism",
+  "nganh": "app, đồ ăn vặt, startup, công cụ cho nhà sáng tạo, sự kiện trẻ",
+  "tu_khoa": "neo-brutalism, flat color blocks, hard shadow",
+  "tinh_than": "Như một tấm sticker khổ lớn dán lên trang: màu phẳng chói, viền đen dày, bóng đổ cứng không nhòe, mọi thứ như đang la lên \"nhìn tôi\". Người xem thấy vui, thẳng thắn, trẻ, nên hợp app, đồ ăn vặt, startup cần nổi bật ngay giây đầu.",
+  "mau": [
+   {
+    "ten": "Kem và hồng kẹo",
+    "hex": [
+     "#FFF4D6",
+     "#FFFFFF",
+     "#111111",
+     "#FF4F81"
+    ],
+    "hop": "Đồ ăn vặt, trà sữa, app mua sắm"
+   },
+   {
+    "ten": "Chanh và tím",
+    "hex": [
+     "#E9FF70",
+     "#FFFFFF",
+     "#111111",
+     "#6A3DFF"
+    ],
+    "hop": "App, startup, công cụ sáng tạo"
+   },
+   {
+    "ten": "Xanh trời và cam",
+    "hex": [
+     "#CFE8FF",
+     "#FFFFFF",
+     "#0D0D0D",
+     "#FF6B1A"
+    ],
+    "hop": "Thiết bị, đồ chơi công nghệ, sự kiện"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Bricolage Grotesque",
+    "noi_dung": "Space Grotesk"
+   },
+   {
+    "tieu_de": "Anton , viết hoa",
+    "noi_dung": "Lexend"
+   },
+   {
+    "tieu_de": "Archivo",
+    "noi_dung": "Space Mono cho nhãn"
+   }
+  ],
+  "tranh": [
+   "Bóng nhòe, gradient, kính mờ: phá chất phẳng, lẫn sang style công nghệ.",
+   "Viền mảnh 1px hoặc màu pastel nhạt: trông yếu, không còn là neo-brutalism.",
+   "Tô màu chữ bằng hồng, cam trên nền sáng: không đạt tương phản; để chữ đen, màu cho khối.",
+   "Dùng cho ngân hàng, y tế, tài chính: giọng quá cợt nhả, mất tin cậy."
+  ],
+  "nguon": [
+   {
+    "ten": "Neobrutalism.dev",
+    "url": "https://www.neobrutalism.dev/"
+   },
+   {
+    "ten": "Byooooob",
+    "url": "https://www.byooooob.com/"
+   }
+  ]
+ },
+ {
+  "so": "05",
+  "slug": "05_poster-retro-70",
+  "ten": "Poster retro thập niên 70",
+  "nganh": "bia thủ công, cà phê, nước giải khát, thời trang đường phố, quán nhậu, đĩa nhạc",
+  "tu_khoa": "70s retro poster, warm earth tones, groovy serif",
+  "tinh_than": "Như tấm poster hòa nhạc hay bao bì soda thập niên 70 vẫn còn thơm mùi giấy cũ: màu cam cháy, mù tạt, nâu đất, chữ có chân tròn mập, họa tiết sóng và vòng cung. Người xem thấy ấm, vui, hoài niệm, nên hợp bia, cà phê, thời trang đường phố nơi thương hiệu muốn có \"chất riêng\".",
+  "mau": [
+   {
+    "ten": "Cam cháy, mù tạt",
+    "hex": [
+     "#F3E2C3",
+     "#E8CFA0",
+     "#3B2314",
+     "#9E3D0B"
+    ],
+    "hop": "Cà phê, bia, bao bì thủ công"
+   },
+   {
+    "ten": "Olive, nâu",
+    "hex": [
+     "#EFE3C8",
+     "#D9C9A0",
+     "#2B2A1A",
+     "#4F5E22"
+    ],
+    "hop": "Trà, nước ép, thời trang đất"
+   },
+   {
+    "ten": "Đêm 70s",
+    "hex": [
+     "#2A1810",
+     "#3D2418",
+     "#F6E7C8",
+     "#F2A33A"
+    ],
+    "hop": "Quầy bar, đĩa nhạc, giày sneaker"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Fraunces",
+    "noi_dung": "Chivo"
+   },
+   {
+    "tieu_de": "Yeseva One",
+    "noi_dung": "Epilogue"
+   },
+   {
+    "tieu_de": "Baloo 2 tròn mập",
+    "noi_dung": "Lora"
+   }
+  ],
+  "tranh": [
+   "Neon tím, hồng chói, hiệu ứng chrome: đó là thập niên 80 hoặc Y2K, lẫn sang style 17.",
+   "Màu quá bão hòa hoặc sạch: retro cần màu hơi ngả bụi, có nhiễu hạt; bản số hóa phẳng sẽ mất hồn.",
+   "Chữ hoa văn cầu kỳ khó đọc ở cỡ nhỏ: dùng chữ trang trí cho tiêu đề, nội dung phải rõ.",
+   "Nhồi nhiều họa tiết cùng lúc (sóng, hoa, vòng cung, hình học): chọn một họa tiết chủ đạo."
+  ],
+  "nguon": [
+   {
+    "ten": "Poppi",
+    "url": "https://www.drinkpoppi.com/"
+   },
+   {
+    "ten": "Olipop",
+    "url": "https://drinkolipop.com/"
+   },
+   {
+    "ten": "BrewDistrict24",
+    "url": "https://brewdistrict24.com/nl"
+   }
+  ]
+ },
+ {
+  "so": "06",
+  "slug": "06_huu-co-tu-nhien",
+  "ten": "Hữu cơ tự nhiên",
+  "nganh": "nông sản, trà, mỹ phẩm thiên nhiên, thực phẩm sạch, nến và tinh dầu",
+  "tu_khoa": "organic natural, earthy botanical, soft handmade",
+  "tinh_than": "Như bước vào vườn lúc sáng sớm: màu rêu, đất, kem; chất liệu giấy, vải, lá; hình khối mềm không góc cạnh. Người xem thấy yên, thật, thuộc về đất, nên hợp nông sản, trà, mỹ phẩm thiên nhiên nơi câu chuyện nguồn gốc là điểm bán.",
+  "mau": [
+   {
+    "ten": "Rêu và đất",
+    "hex": [
+     "#F2EEE3",
+     "#E6E0CF",
+     "#25301F",
+     "#4F6B3A"
+    ],
+    "hop": "Nông sản, thực phẩm sạch"
+   },
+   {
+    "ten": "Matcha kem",
+    "hex": [
+     "#E9EDDC",
+     "#FFFFFF",
+     "#1F2A1B",
+     "#4A6A28"
+    ],
+    "hop": "Trà, đồ uống thảo mộc"
+   },
+   {
+    "ten": "Đất nung",
+    "hex": [
+     "#F4EBDD",
+     "#EADBC4",
+     "#3A2A1D",
+     "#9A4F2B"
+    ],
+    "hop": "Gốm, nến, mỹ phẩm thiên nhiên"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Alegreya",
+    "noi_dung": "Nunito"
+   },
+   {
+    "tieu_de": "Spectral",
+    "noi_dung": "Quicksand"
+   },
+   {
+    "tieu_de": "Playpen Sans cho tiêu đề ngắn",
+    "noi_dung": "Literata"
+   }
+  ],
+  "tranh": [
+   "Xanh lá bão hòa, chữ \"ECO\" \"BIO\" kèm biểu tượng lá sáo rỗng: trông như quảng cáo xanh giả (greenwashing).",
+   "Đường nét cứng, góc vuông, đen đậm: mất chất mềm, lẫn sang style tối giản Thụy Sĩ.",
+   "Ảnh stock rau củ bóng loáng tách nền trắng: trái với chất thật, thô mộc.",
+   "Font viết tay cho cả đoạn văn: khó đọc; chỉ dùng cho một tiêu đề hoặc lời ghi chú."
+  ],
+  "nguon": [
+   {
+    "ten": "Truekind Skincare",
+    "url": "https://truekindskincare.com/"
+   },
+   {
+    "ten": "Weleda",
+    "url": "https://www.weleda.com/international"
+   },
+   {
+    "ten": "Herbivore Botanicals",
+    "url": "https://www.herbivorebotanicals.com/"
+   }
+  ]
+ },
+ {
+  "so": "07",
+  "slug": "07_bento-cong-nghe",
+  "ten": "Lưới bento công nghệ",
+  "nganh": "SaaS, thiết bị điện tử, phụ kiện công nghệ, app di động, đồ thông minh",
+  "tu_khoa": "bento grid, tech product tiles, modular cards",
+  "tinh_than": "Như hộp cơm bento: mỗi ngăn một món, ngăn to ngăn nhỏ xếp khít nhau thành một bức tranh gọn. Người xem quét một lượt là nắm được tính năng, thấy hiện đại, ngăn nắp, nên hợp SaaS, thiết bị điện tử nơi cần giới thiệu nhiều điểm mạnh mà không rối.",
+  "mau": [
+   {
+    "ten": "Đêm xanh",
+    "hex": [
+     "#0B0D12",
+     "#151922",
+     "#EDF0F7",
+     "#6C8CFF"
+    ],
+    "hop": "SaaS, công cụ lập trình, thiết bị chơi game"
+   },
+   {
+    "ten": "Trắng bento",
+    "hex": [
+     "#F4F5F7",
+     "#FFFFFF",
+     "#12141A",
+     "#3B5BFF"
+    ],
+    "hop": "Phụ kiện, app tiêu dùng, thiết bị gia đình thông minh"
+   },
+   {
+    "ten": "Tím dịu",
+    "hex": [
+     "#0E0B14",
+     "#1A1424",
+     "#F1ECFA",
+     "#B07CFF"
+    ],
+    "hop": "Âm thanh, AI, sáng tạo nội dung"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Geist",
+    "noi_dung": "JetBrains Mono cho nhãn, số"
+   },
+   {
+    "tieu_de": "Plus Jakarta Sans",
+    "noi_dung": "Onest"
+   },
+   {
+    "tieu_de": "Manrope",
+    "noi_dung": "IBM Plex Mono"
+   }
+  ],
+  "tranh": [
+   "Ô to nhỏ ngẫu nhiên, không thẳng hàng: lưới phải khít, mọi cạnh trùng nhau.",
+   "Nhồi chữ dài trong ô: bento sống bằng câu ngắn và con số lớn.",
+   "Mỗi ô một màu khác nhau, nhiều gradient chói: lẫn sang style pop hoặc Y2K.",
+   "Dùng khi chỉ có một sản phẩm đơn giản, ít tính năng: ô trống sẽ khiến trang rỗng và giả tạo."
+  ],
+  "nguon": [
+   {
+    "ten": "Raycast",
+    "url": "https://www.raycast.com/"
+   },
+   {
+    "ten": "Apple MacBook Pro",
+    "url": "https://www.apple.com/macbook-pro/"
+   },
+   {
+    "ten": "Eddie",
+    "url": "https://www.awwwards.com/sites/eddie"
+   }
+  ]
+ },
+ {
+  "so": "08",
+  "slug": "08_ve-tay-vui-nhon",
+  "ten": "Vẽ tay vui nhộn",
+  "nganh": "Đồ trẻ em, mẹ và bé, ăn vặt, đồ uống thân thiện",
+  "tu_khoa": "hand-drawn illustration, playful kids brand, doodle",
+  "tinh_than": "Như mở hộp bút màu của con: nét vẽ lệch nhẹ, màu kẹo, mọi thứ hơi nghiêng và biết nhún nhảy. Người xem (bố mẹ lẫn bé) thấy an toàn và muốn chạm vào. Hợp đồ trẻ em, mẹ và bé, ăn vặt vì hình vẽ tay làm sản phẩm bớt \"công nghiệp\".",
+  "mau": [
+   {
+    "ten": "Kem bơ và cam",
+    "hex": [
+     "#FFF6E5",
+     "#FFFFFF",
+     "#2B2A33",
+     "#FF6B35"
+    ],
+    "hop": "Ăn vặt, bánh kẹo, đồ chơi"
+   },
+   {
+    "ten": "Mint và hồng kẹo",
+    "hex": [
+     "#E9F7EF",
+     "#FFFFFF",
+     "#1F3A33",
+     "#FF7FA6"
+    ],
+    "hop": "Mẹ và bé, sữa, đồ dùng em bé"
+   },
+   {
+    "ten": "Xanh trời và vàng",
+    "hex": [
+     "#E6F3FF",
+     "#FFFFFF",
+     "#1B2A4A",
+     "#FFC83D"
+    ],
+    "hop": "Đồ học, đồ chơi sáng tạo"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Baloo 2",
+    "noi_dung": "Nunito"
+   },
+   {
+    "tieu_de": "Mali",
+    "noi_dung": "Quicksand"
+   },
+   {
+    "tieu_de": "Pangolin",
+    "noi_dung": "Nunito"
+   }
+  ],
+  "tranh": [
+   "Dùng đúng một bộ clipart vector bóng bẩy: mất hẳn cảm giác vẽ tay, trông như template.",
+   "Viền mảnh, góc vuông, bóng đổ mờ: lẫn sang style công nghệ hoặc tối giản.",
+   "Quá nhiều màu chói cùng lúc không có nền kem để \"thở\": rối và mệt mắt.",
+   "Font tay vẽ cho cả đoạn dài: khó đọc, nhất là chữ có dấu tiếng Việt."
+  ],
+  "nguon": [
+   {
+    "ten": "Sago Mini",
+    "url": "https://sagomini.com"
+   },
+   {
+    "ten": "Tonies",
+    "url": "https://www.tonies.com"
+   },
+   {
+    "ten": "Innocent Drinks",
+    "url": "https://www.innocentdrinks.co.uk"
+   }
+  ]
+ },
+ {
+  "so": "09",
+  "slug": "09_y-te-sach",
+  "ten": "Y tế sạch, đáng tin",
+  "nganh": "Phòng khám, dược, bảo hiểm sức khỏe, thiết bị y tế gia đình",
+  "tu_khoa": "clean healthcare, trust, calm medical ui",
+  "tinh_than": "Như bước vào phòng khám sạch, sáng, nhân viên nói chậm và rõ. Người xem thấy yên tâm, không bị ép mua. Hợp ngành y tế, dược, bảo hiểm vì tin cậy quan trọng hơn gây choáng.",
+  "mau": [
+   {
+    "ten": "Trắng và xanh ngọc",
+    "hex": [
+     "#F7FAFC",
+     "#FFFFFF",
+     "#12263A",
+     "#0E7C86"
+    ],
+    "hop": "Phòng khám, thiết bị y tế"
+   },
+   {
+    "ten": "Xanh lá dịu",
+    "hex": [
+     "#F3F8F4",
+     "#FFFFFF",
+     "#1B3326",
+     "#1F7A4D"
+    ],
+    "hop": "Dược, thực phẩm chức năng"
+   },
+   {
+    "ten": "Xanh dương tin cậy",
+    "hex": [
+     "#EEF4FF",
+     "#FFFFFF",
+     "#0F2342",
+     "#2457D6"
+    ],
+    "hop": "Bảo hiểm, bệnh viện, telehealth"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Lexend",
+    "noi_dung": "Public Sans"
+   },
+   {
+    "tieu_de": "Manrope",
+    "noi_dung": "Source Serif 4 cho trích dẫn bác sĩ"
+   },
+   {
+    "tieu_de": "Be Vietnam Pro",
+    "noi_dung": "Be Vietnam Pro"
+   }
+  ],
+  "tranh": [
+   "Chữ thập đỏ, ống nghe, ảnh stock bác sĩ cười gượng: sáo rỗng, giảm tin cậy.",
+   "Tông xanh neon hoặc gradient rực rỡ: lẫn sang style công nghệ.",
+   "Hứa hẹn tuyệt đối (\"khỏi 100%\") hoặc số liệu không nguồn: vừa mất tin, vừa có rủi ro pháp lý.",
+   "Chữ nhỏ xám nhạt trên nền trắng: người lớn tuổi khó đọc, vi phạm tương phản."
+  ],
+  "nguon": [
+   {
+    "ten": "Alan",
+    "url": "https://alan.com"
+   },
+   {
+    "ten": "Oscar Health",
+    "url": "https://www.hioscar.com"
+   },
+   {
+    "ten": "One Medical",
+    "url": "https://www.onemedical.com"
+   }
+  ]
+ },
+ {
+  "so": "10",
+  "slug": "10_tai-chinh-vung-chai",
+  "ten": "Tài chính vững chãi",
+  "nganh": "Ngân hàng, đầu tư, quản lý tài sản, fintech, bảo hiểm nhân thọ",
+  "tu_khoa": "fintech trust, navy and gold, editorial serif",
+  "tinh_than": "Như bước vào sảnh ngân hàng lâu đời: tường đá, ánh đèn ấm, giọng nói điềm đạm. Người xem thấy tiền của mình an toàn và người phía sau biết mình đang làm gì. Hợp ngân hàng, đầu tư vì cảm giác kiểm soát và thận trọng là thứ họ mua.",
+  "mau": [
+   {
+    "ten": "Navy và vàng đồng",
+    "hex": [
+     "#0B1F3A",
+     "#12305A",
+     "#F3F5F8",
+     "#C9A24B"
+    ],
+    "hop": "Đầu tư, quản lý tài sản cao cấp"
+   },
+   {
+    "ten": "Giấy trắng và xanh rừng",
+    "hex": [
+     "#FAF8F3",
+     "#FFFFFF",
+     "#14202B",
+     "#0F5C4D"
+    ],
+    "hop": "Ngân hàng, tiết kiệm, bảo hiểm"
+   },
+   {
+    "ten": "Than chì và xanh lam",
+    "hex": [
+     "#F2F4F7",
+     "#FFFFFF",
+     "#101828",
+     "#1D4ED8"
+    ],
+    "hop": "Fintech B2C, ví, thanh toán"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Newsreader",
+    "noi_dung": "IBM Plex Sans"
+   },
+   {
+    "tieu_de": "Source Serif 4",
+    "noi_dung": "Manrope"
+   },
+   {
+    "tieu_de": "Roboto Serif",
+    "noi_dung": "Archivo"
+   }
+  ],
+  "tranh": [
+   "Biểu đồ nến xanh đỏ lấp lánh, tiền bay, mũi tên đi lên: trông như sàn cá cược.",
+   "Hứa lãi suất hoặc lợi nhuận tuyệt đối không kèm điều kiện: mất tin và có rủi ro pháp lý.",
+   "Quá nhiều màu nhấn: chỉ một màu nhấn, còn lại là trung tính.",
+   "Hiệu ứng nảy, xoay nhanh: đi ngược cảm giác vững chãi."
+  ],
+  "nguon": [
+   {
+    "ten": "Mercury",
+    "url": "https://mercury.com"
+   },
+   {
+    "ten": "Stripe",
+    "url": "https://stripe.com"
+   },
+   {
+    "ten": "Wealthfront",
+    "url": "https://www.wealthfront.com"
+   }
+  ]
+ },
+ {
+  "so": "11",
+  "slug": "11_ky-thuat-ban-ve",
+  "ten": "Kỹ thuật bản vẽ blueprint",
+  "nganh": "Máy móc, thiết bị gia dụng, phụ tùng, dụng cụ, thiết bị điện tử phần cứng",
+  "tu_khoa": "blueprint technical drawing, exploded view, spec sheet",
+  "tinh_than": "Như mở bản vẽ kỹ sư: nét mảnh chính xác, kích thước ghi rõ, mọi bộ phận đều có tên. Người xem thấy sản phẩm được tính toán kỹ, đáng tiền. Hợp máy móc, thiết bị gia dụng, phụ tùng vì khách muốn biết \"bên trong có gì\" trước khi mua.",
+  "mau": [
+   {
+    "ten": "Xanh bản vẽ",
+    "hex": [
+     "#0F3A6B",
+     "#164A85",
+     "#F0F6FF",
+     "#FFD23F"
+    ],
+    "hop": "Máy móc, phụ tùng, công cụ"
+   },
+   {
+    "ten": "Giấy can",
+    "hex": [
+     "#F4F1E8",
+     "#FFFFFF",
+     "#1A2B3C",
+     "#C23A1B"
+    ],
+    "hop": "Thiết bị gia dụng, nội thất kỹ thuật"
+   },
+   {
+    "ten": "Xám kỹ thuật",
+    "hex": [
+     "#E9ECEF",
+     "#FFFFFF",
+     "#1C2127",
+     "#0A5FB4"
+    ],
+    "hop": "Thiết bị điện, công nghiệp nhẹ"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Chakra Petch",
+    "noi_dung": "IBM Plex Mono cho nhãn, số"
+   },
+   {
+    "tieu_de": "Barlow Condensed",
+    "noi_dung": "JetBrains Mono"
+   },
+   {
+    "tieu_de": "Space Grotesk",
+    "noi_dung": "Space Mono"
+   }
+  ],
+  "tranh": [
+   "Phông xanh với chữ xanh nhạt nhỏ: khó đọc; luôn kiểm tương phản.",
+   "Làm nét bản vẽ giả (nét to, bóng đổ) thay vì nét mảnh đều: mất cảm giác chính xác.",
+   "Đổ đầy chữ tiếng Anh kỹ thuật bịa số liệu: mọi số đo, công suất phải lấy từ tài liệu sản phẩm.",
+   "Lẫn glow neon, chữ phát sáng: trượt sang style tương lai hoặc game."
+  ],
+  "nguon": [
+   {
+    "ten": "Framework",
+    "url": "https://frame.work"
+   },
+   {
+    "ten": "Playdate",
+    "url": "https://play.date"
+   },
+   {
+    "ten": "Teenage Engineering",
+    "url": "https://teenage.engineering"
+   }
+  ]
+ },
+ {
+  "so": "12",
+  "slug": "12_kien-truc-anh-sang",
+  "ten": "Kiến trúc ánh sáng",
+  "nganh": "Bất động sản, resort, khách sạn, nội thất cao cấp, văn phòng thiết kế",
+  "tu_khoa": "architectural light, luxury resort, golden hour",
+  "tinh_than": "Như đứng trong một tòa nhà lúc nắng xiên qua khe cửa: ánh sáng, bóng đổ và vật liệu là nhân vật chính, chữ chỉ thì thầm. Người xem hình dung mình đang sống hoặc nghỉ ở đó. Hợp bất động sản, resort vì thứ bán là không gian và cảm giác.",
+  "mau": [
+   {
+    "ten": "Nắng sớm",
+    "hex": [
+     "#F6F1E9",
+     "#FFFFFF",
+     "#2A2622",
+     "#B8864B"
+    ],
+    "hop": "Biệt thự, căn hộ cao cấp"
+   },
+   {
+    "ten": "Hoàng hôn",
+    "hex": [
+     "#1B1B22",
+     "#26262F",
+     "#F4EFE8",
+     "#E8A55B"
+    ],
+    "hop": "Resort, khách sạn, bar rooftop"
+   },
+   {
+    "ten": "Bê tông và trời",
+    "hex": [
+     "#E8EAEA",
+     "#F8F9F9",
+     "#1F2426",
+     "#2F6B7A"
+    ],
+    "hop": "Văn phòng, kiến trúc hiện đại"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Prata",
+    "noi_dung": "Manrope"
+   },
+   {
+    "tieu_de": "Fraunces",
+    "noi_dung": "Be Vietnam Pro"
+   },
+   {
+    "tieu_de": "Bricolage Grotesque",
+    "noi_dung": "Public Sans"
+   }
+  ],
+  "tranh": [
+   "Ảnh dựng 3D bóng loáng, màu bão hòa quá mức: mất sự sang trọng, giống quảng cáo dự án rẻ tiền.",
+   "Chữ lớn đè lên ảnh sáng không có lớp nền mờ: tương phản thấp.",
+   "Nhồi nhiều nút \"Đăng ký ngay\", đồng hồ đếm ngược: phá không khí yên tĩnh.",
+   "Font đậm to: lẫn sang style tạp chí hay thể thao."
+  ],
+  "nguon": [
+   {
+    "ten": "Aman",
+    "url": "https://www.aman.com"
+   },
+   {
+    "ten": "Bürgenstock Resort",
+    "url": "https://burgenstockresort.com"
+   },
+   {
+    "ten": "Zaha Hadid Architects",
+    "url": "https://www.zha.com"
+   }
+  ]
+ },
+ {
+  "so": "13",
+  "slug": "13_am-thuc-am-cung",
+  "ten": "Ẩm thực ấm cúng",
+  "nganh": "Nhà hàng, tiệm bánh, quán cà phê, đặc sản, thực phẩm thủ công",
+  "tu_khoa": "warm bakery, rustic restaurant, artisan food",
+  "tinh_than": "Như mở cửa tiệm bánh lúc sáng sớm: mùi bột nướng, đèn vàng, bàn gỗ, người làm bánh chào bằng nụ cười. Người xem thấy đói và thấy được chào đón. Hợp nhà hàng, tiệm bánh vì thứ bán là cảm giác ngồi xuống và ăn.",
+  "mau": [
+   {
+    "ten": "Bột mì và cà chua",
+    "hex": [
+     "#FBF3E4",
+     "#FFFFFF",
+     "#3B2418",
+     "#B8341F"
+    ],
+    "hop": "Tiệm bánh, nhà hàng Ý, pizza"
+   },
+   {
+    "ten": "Gỗ nướng",
+    "hex": [
+     "#2A1B14",
+     "#3A261C",
+     "#F7ECDD",
+     "#E0A458"
+    ],
+    "hop": "Nhà hàng buổi tối, quán rượu, cà phê"
+   },
+   {
+    "ten": "Ô liu và kem",
+    "hex": [
+     "#F5EFDD",
+     "#FFFDF6",
+     "#2E2A1A",
+     "#5C6B25"
+    ],
+    "hop": "Món địa trung hải, salad, đồ thủ công"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Playfair Display",
+    "noi_dung": "Lora"
+   },
+   {
+    "tieu_de": "Vollkorn kèm Amatic SC cho nhãn viết tay",
+    "noi_dung": "Nunito"
+   },
+   {
+    "tieu_de": "Gelasio",
+    "noi_dung": "Bitter"
+   }
+  ],
+  "tranh": [
+   "Ảnh stock món ăn sáng bóng như quảng cáo fast food: mất cảm giác thủ công.",
+   "Nền trắng lạnh hoặc xám: món ăn nhìn nhạt, lẫn sang style công nghệ.",
+   "Font viết tay cho cả đoạn: khó đọc, đặc biệt với dấu tiếng Việt.",
+   "Quá nhiều họa tiết rườm rà (nĩa, thìa, mũ đầu bếp): rẻ tiền."
+  ],
+  "nguon": [
+   {
+    "ten": "Tartine",
+    "url": "https://www.tartinebakery.com"
+   },
+   {
+    "ten": "Eataly",
+    "url": "https://www.eataly.com"
+   }
+  ]
+ },
+ {
+  "so": "14",
+  "slug": "14_the-thao-nang-luong",
+  "ten": "Thể thao năng lượng",
+  "nganh": "Giày thể thao, quần áo tập, phòng gym, nước thể thao, phụ kiện chạy bộ",
+  "tu_khoa": "athletic bold typography, speed energy, sportswear",
+  "tinh_than": "Như tiếng còi xuất phát: tim đập nhanh, chữ to, hình cắt sát. Người xem thấy muốn đứng dậy và tập ngay. Hợp giày, gym, nước thể thao vì thứ bán là động lực và tốc độ.",
+  "mau": [
+   {
+    "ten": "Đen và lime",
+    "hex": [
+     "#0A0A0A",
+     "#161616",
+     "#FFFFFF",
+     "#C6FF00"
+    ],
+    "hop": "Giày chạy, gym, nước tăng lực"
+   },
+   {
+    "ten": "Trắng và đỏ cam",
+    "hex": [
+     "#F5F5F2",
+     "#FFFFFF",
+     "#0D0D0D",
+     "#FF3B1F"
+    ],
+    "hop": "Quần áo tập, giày bóng rổ"
+   },
+   {
+    "ten": "Xanh điện và vàng",
+    "hex": [
+     "#1230E8",
+     "#0B20B0",
+     "#FFFFFF",
+     "#FFE600"
+    ],
+    "hop": "Giày đa dụng, sự kiện thể thao"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Anton",
+    "noi_dung": "Archivo"
+   },
+   {
+    "tieu_de": "Big Shoulders Display",
+    "noi_dung": "Kanit"
+   },
+   {
+    "tieu_de": "Oswald",
+    "noi_dung": "Public Sans"
+   }
+  ],
+  "tranh": [
+   "Chữ mảnh, nhạt, khoảng trắng quá nhiều: mất năng lượng, lẫn sang style tối giản.",
+   "Dùng cùng lúc quá nhiều màu nhấn (lime, cam, xanh, hồng): lộn xộn, rẻ tiền.",
+   "Ảnh vận động viên ghép cắt thô, bóng đổ giả: thiếu chuyên nghiệp.",
+   "Hiệu ứng nhanh liên tục không có chỗ nghỉ, chữ chuyển quá nhanh không đọc kịp: gây khó chịu, vi phạm giảm chuyển động."
+  ],
+  "nguon": [
+   {
+    "ten": "Gymshark",
+    "url": "https://www.gymshark.com"
+   },
+   {
+    "ten": "Nike",
+    "url": "https://www.nike.com"
+   },
+   {
+    "ten": "On",
+    "url": "https://www.on.com"
+   }
+  ]
+ },
+ {
+  "so": "15",
+  "slug": "15_thoi-trang-the-nghiem",
+  "ten": "Thời trang thể nghiệm",
+  "nganh": "thời trang, nghệ thuật, phụ kiện thiết kế, bộ sưu tập giới hạn, galerie, nhà thiết kế độc lập",
+  "tu_khoa": "experimental fashion typography, anti-design brutal editorial, kinetic type fashion",
+  "tinh_than": "Người xem thấy như lật một tạp chí nghệ thuật in lỗi có chủ ý: chữ rất to, chồng lên ảnh, cắt ngang sản phẩm, lúc thì thầm lúc thì hét. Hợp thời trang và nghệ thuật vì chính chữ cũng là một món đồ thiết kế, không chỉ là chú thích.",
+  "mau": [
+   {
+    "ten": "Giấy báo, mực đỏ",
+    "hex": [
+     "#EDEAE2",
+     "#FFFFFF",
+     "#111111",
+     "#C9240E"
+    ],
+    "hop": "Streetwear nghệ thuật, tạp chí, bộ sưu tập chữ ký"
+   },
+   {
+    "ten": "Đêm acid",
+    "hex": [
+     "#0C0C0C",
+     "#1A1A1A",
+     "#F2F2F2",
+     "#C6FF00"
+    ],
+    "hop": "Bộ sưu tập giới hạn, drop, giày và phụ kiện"
+   },
+   {
+    "ten": "Xanh điện",
+    "hex": [
+     "#2433FF",
+     "#0F1AA8",
+     "#FFFFFF",
+     "#FFE600"
+    ],
+    "hop": "Thương hiệu trẻ, nghệ sĩ, triển lãm"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Darker Grotesque",
+    "noi_dung": "Space Mono"
+   },
+   {
+    "tieu_de": "Cormorant",
+    "noi_dung": "Archivo"
+   },
+   {
+    "tieu_de": "Anton",
+    "noi_dung": "Familjen Grotesk"
+   }
+  ],
+  "tranh": [
+   "Phá cách cho đẹp mà làm người xem không tìm được nút mua; tên menu và nút mua luôn phải đọc được ở mọi chỗ.",
+   "Dùng quá ba kiểu chữ hoặc quá nhiều hiệu ứng cùng lúc, nhìn ra rối chứ không còn là thể nghiệm.",
+   "Chữ chồng lên ảnh làm tụt tương phản dưới 4.5:1 ở đoạn chữ nhỏ; chỉ cho chữ cỡ lớn che phủ.",
+   "Lẫn sang Pop khối màu (04) khi dùng viền đen dày, bóng cứng; style này thiên về chữ và ảnh, không thiên về nút khối màu."
+  ],
+  "nguon": [
+   {
+    "ten": "MSCHF",
+    "url": "https://mschf.com/"
+   },
+   {
+    "ten": "Vetements",
+    "url": "https://www.vetements.com"
+   },
+   {
+    "ten": "Rick Owens",
+    "url": "https://www.rickowens.eu"
+   }
+  ]
+ },
+ {
+  "so": "16",
+  "slug": "16_di-san-a-dong",
+  "ten": "Di sản Á Đông, văn hóa Việt",
+  "nganh": "trà, gốm sứ, sơn mài, quà tặng, đặc sản, du lịch văn hóa, nghề thủ công",
+  "tu_khoa": "Vietnamese heritage design, lacquer ceramic craft website, oriental minimal editorial",
+  "tinh_than": "Người xem thấy chậm lại, trang nghiêm mà ấm: như bước vào một gian trưng bày nhỏ có mùi trà và gỗ cũ. Hợp hàng thủ công và quà tặng vì kể được câu chuyện nghề, người làm, chất liệu, chứ không chỉ khoe món đồ.",
+  "mau": [
+   {
+    "ten": "Sơn mài",
+    "hex": [
+     "#1B1410",
+     "#2A1D16",
+     "#F1E6D0",
+     "#D9A84A"
+    ],
+    "hop": "Sơn mài, quà tặng cao cấp, trà đặc biệt"
+   },
+   {
+    "ten": "Gốm men chàm",
+    "hex": [
+     "#F5EFE3",
+     "#EADFCB",
+     "#1E2D4F",
+     "#B5452E"
+    ],
+    "hop": "Gốm Bát Tràng, đồ gia dụng thủ công, trà"
+   },
+   {
+    "ten": "Trà sen",
+    "hex": [
+     "#EEF0E3",
+     "#DDE3CC",
+     "#26301F",
+     "#8A5A2B"
+    ],
+    "hop": "Trà, nông sản, du lịch văn hóa nhẹ nhàng"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Noto Serif Display",
+    "noi_dung": "Be Vietnam Pro"
+   },
+   {
+    "tieu_de": "Spectral",
+    "noi_dung": "Hanken Grotesk"
+   },
+   {
+    "tieu_de": "Newsreader",
+    "noi_dung": "Noto Sans"
+   }
+  ],
+  "tranh": [
+   "Nhồi rồng, phượng, chữ thư pháp, chùa cho đủ \"chất Á Đông\": dễ sai nghĩa và sáo rỗng. Chỉ dùng họa tiết hiểu rõ nguồn.",
+   "Dùng đỏ vàng chói kiểu bảng hiệu Tết; nên đỏ gạch hoặc đỏ son trầm, vàng đồng xỉn.",
+   "Dùng font thư pháp giả chữ Hán cho tiếng Việt; làm lệch dấu và mất tôn trọng văn hóa.",
+   "Chuyển động nhanh, nảy: phá không khí tĩnh; lẫn sang Pop (04)."
+  ],
+  "nguon": [
+   {
+    "ten": "Lumen Artspace (phòng tranh sơn mài Việt)",
+    "url": "https://www.awwwards.com/sites/lumen-artspace"
+   },
+   {
+    "ten": "Hanoia (nhà sơn mài Việt)",
+    "url": "https://hanoia.com"
+   },
+   {
+    "ten": "Ippodo Tea (trà Kyoto từ 1717)",
+    "url": "https://www.ippodo-tea.co.jp"
+   }
+  ]
+ },
+ {
+  "so": "17",
+  "slug": "17_tuong-lai-y2k",
+  "ten": "Tương lai Y2K, ánh chrome",
+  "nganh": "âm nhạc, sự kiện, lễ hội, đồ công nghệ giới trẻ, tai nghe, phụ kiện, game",
+  "tu_khoa": "Y2K futurism chrome, liquid metal 3D web, retro future bubble UI",
+  "tinh_than": "Người xem thấy như đầu những năm 2000 tưởng tượng về tương lai: kim loại bóng, bong bóng, ngôi sao bốn cánh, giao diện trong suốt. Hợp âm nhạc, sự kiện, đồ công nghệ giới trẻ vì vừa hoài niệm vừa sáng, và chrome phản chiếu rất ăn với 3D.",
+  "mau": [
+   {
+    "ten": "Chrome đêm",
+    "hex": [
+     "#0B0D17",
+     "#171B2E",
+     "#EEF1FF",
+     "#7DF9FF"
+    ],
+    "hop": "Âm nhạc điện tử, lễ hội đêm, tai nghe"
+   },
+   {
+    "ten": "Bạc kẹo",
+    "hex": [
+     "#E6E9F2",
+     "#FFFFFF",
+     "#14172B",
+     "#3B3BFF"
+    ],
+    "hop": "Đồ công nghệ, app giới trẻ, phụ kiện bạc"
+   },
+   {
+    "ten": "Hồng bong bóng",
+    "hex": [
+     "#FFD6F0",
+     "#FFF0FA",
+     "#2B0A3D",
+     "#5B21E8"
+    ],
+    "hop": "Sự kiện, thời trang trẻ, đồ uống màu sắc"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Unbounded",
+    "noi_dung": "Space Grotesk"
+   },
+   {
+    "tieu_de": "Chakra Petch",
+    "noi_dung": "Lexend"
+   },
+   {
+    "tieu_de": "Tektur",
+    "noi_dung": "Reddit Mono"
+   }
+  ],
+  "tranh": [
+   "Chrome giả bằng gradient phẳng nhìn như bảng điều khiển cũ; nếu không có 3D thật thì giảm lượng chrome.",
+   "Chữ nhỏ đặt trên nền gradient ánh kim làm tụt tương phản dưới 4.5:1.",
+   "Bê nguyên thẩm mỹ Windows 98, pixel, 8-bit: đó là retro máy tính, không phải Y2K bóng loáng.",
+   "Quá nhiều hiệu ứng bloom, blur, bong bóng cùng lúc làm nặng máy và mờ chữ."
+  ],
+  "nguon": [
+   {
+    "ten": "Igloo Inc",
+    "url": "https://www.awwwards.com/sites/igloo-inc"
+   },
+   {
+    "ten": "Lusion v3",
+    "url": "https://www.awwwards.com/sites/lusion-v3"
+   },
+   {
+    "ten": "Nothing",
+    "url": "https://www.nothing.tech"
+   }
+  ]
+ },
+ {
+  "so": "18",
+  "slug": "18_xanh-ben-vung",
+  "ten": "Xanh bền vững",
+  "nganh": "năng lượng sạch, xe điện, pin, điện mặt trời, thiết bị tiết kiệm điện, sản phẩm thân thiện môi trường",
+  "tu_khoa": "sustainable tech, clean energy website, electric vehicle landing",
+  "tinh_than": "Người xem thấy sạch, nhẹ, có hy vọng và đáng tin: công nghệ đứng cạnh thiên nhiên chứ không đè lên nó. Hợp xe điện và năng lượng sạch vì cần vừa hiện đại vừa chứng minh được con số, không chỉ nói đẹp.",
+  "mau": [
+   {
+    "ten": "Lá và trời",
+    "hex": [
+     "#F3F8F1",
+     "#FFFFFF",
+     "#0F2A1D",
+     "#0E7A43"
+    ],
+    "hop": "Xe điện, thiết bị gia đình, điện mặt trời"
+   },
+   {
+    "ten": "Đêm điện",
+    "hex": [
+     "#07130E",
+     "#0F2218",
+     "#E8F5EC",
+     "#5CF2A0"
+    ],
+    "hop": "Pin, trạm sạc, công nghệ cao cấp"
+   },
+   {
+    "ten": "Bình minh gió",
+    "hex": [
+     "#EAF4FA",
+     "#FFFFFF",
+     "#0B2536",
+     "#086A8C"
+    ],
+    "hop": "Điện gió, nước sạch, thiết bị tiết kiệm năng lượng"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Plus Jakarta Sans",
+    "noi_dung": "Hanken Grotesk"
+   },
+   {
+    "tieu_de": "Fraunces",
+    "noi_dung": "Manrope"
+   },
+   {
+    "tieu_de": "Epilogue",
+    "noi_dung": "IBM Plex Mono"
+   }
+  ],
+  "tranh": [
+   "Tô xanh lá nhạt kèm biểu tượng cây, giọt nước, quả địa cầu cho đủ \"xanh\": nhìn như quảng cáo chung chung.",
+   "Tuyên bố môi trường mơ hồ (\"100% thân thiện\", \"không phát thải\") không kèm nguồn; chỉ nêu số khách đưa và ghi cách tính.",
+   "Nền đen và neon xanh quá nhiều làm lẫn sang Điện ảnh tối (01) hoặc Bento công nghệ (07).",
+   "Ảnh stock cánh đồng, tuabin giống mọi trang; thay bằng ảnh sản phẩm trong bối cảnh Việt Nam."
+  ],
+  "nguon": [
+   {
+    "ten": "Rivian",
+    "url": "https://www.rivian.com"
+   },
+   {
+    "ten": "Polestar",
+    "url": "https://www.polestar.com"
+   },
+   {
+    "ten": "Orsted",
+    "url": "https://orsted.com"
+   }
+  ]
+ },
+ {
+  "so": "19",
+  "slug": "19_phieu-luu-dia-hinh",
+  "ten": "Phiêu lưu, bản đồ địa hình",
+  "nganh": "tour du lịch, đồ dã ngoại, leo núi, cắm trại, túi balo, áo khoác outdoor, xe đạp, ứng dụng bản đồ",
+  "tu_khoa": "topographic map web design, outdoor adventure website, expedition field guide",
+  "tinh_than": "Người xem thấy như cầm cuốn sổ tay thám hiểm và tấm bản đồ giấy sắp đi đâu đó: háo hức, bụi đường, đáng tin. Hợp tour và đồ dã ngoại vì sản phẩm gắn với địa điểm, độ cao, thời tiết; đường đồng mức và tọa độ kể điều đó rất tự nhiên.",
+  "mau": [
+   {
+    "ten": "Giấy bản đồ",
+    "hex": [
+     "#EFE4CC",
+     "#F8F0DD",
+     "#2B2A1F",
+     "#B3410F"
+    ],
+    "hop": "Tour, đồ trekking, đồ cắm trại"
+   },
+   {
+    "ten": "Đêm cắm trại",
+    "hex": [
+     "#14201B",
+     "#1E2F27",
+     "#EFE6D2",
+     "#F2A33A"
+    ],
+    "hop": "Lều, đèn, túi ngủ, tour đêm"
+   },
+   {
+    "ten": "Núi tuyết",
+    "hex": [
+     "#F2F5F6",
+     "#FFFFFF",
+     "#14232B",
+     "#C73E15"
+    ],
+    "hop": "Áo khoác, giày leo núi, thiết bị chuyên nghiệp"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Saira Extra Condensed",
+    "noi_dung": "Roboto Mono"
+   },
+   {
+    "tieu_de": "Roboto Slab",
+    "noi_dung": "Noto Sans"
+   },
+   {
+    "tieu_de": "Oswald",
+    "noi_dung": "Bitter"
+   }
+  ],
+  "tranh": [
+   "Chụp ảnh bản đồ thật của Google hoặc dữ liệu bản đồ có bản quyền; dùng đường đồng mức tự vẽ hoặc dữ liệu mở có ghi nguồn.",
+   "Nền giấy cũ quá bẩn, lem làm chữ khó đọc; giữ chữ chính trên nền sạch có tương phản trên 4.5:1.",
+   "Ngập huy hiệu, tem, chữ viết tay: rơi sang Poster retro 70 (05) hoặc Hữu cơ (06).",
+   "Tọa độ, độ cao, quãng đường ghi cho vui; chỉ ghi số thật của chuyến đi hoặc sản phẩm."
+  ],
+  "nguon": [
+   {
+    "ten": "Arc'teryx",
+    "url": "https://www.arcteryx.com"
+   },
+   {
+    "ten": "Komoot",
+    "url": "https://www.komoot.com"
+   },
+   {
+    "ten": "Patagonia",
+    "url": "https://www.patagonia.com"
+   }
+  ]
+ },
+ {
+  "so": "20",
+  "slug": "20_hoc-tap-than-thien",
+  "ten": "Học tập thân thiện",
+  "nganh": "khóa học, đào tạo, edtech, trung tâm ngoại ngữ, sách và dụng cụ học tập, ứng dụng học",
+  "tu_khoa": "friendly edtech landing page, playful learning illustration, gamified course website",
+  "tinh_than": "Người xem thấy được chào đón, không bị phán xét, và tin là mình học được. Hợp khóa học và edtech vì phụ huynh, người đi làm cần cảm giác an toàn, dễ bắt đầu; lộ trình, tiến độ, người thật cần hiện ra rõ.",
+  "mau": [
+   {
+    "ten": "Lớp học nắng",
+    "hex": [
+     "#FFF8E7",
+     "#FFFFFF",
+     "#1F2340",
+     "#4F46E5"
+    ],
+    "hop": "Khóa học tổng quát, ngoại ngữ, kỹ năng"
+   },
+   {
+    "ten": "Bảng xanh",
+    "hex": [
+     "#12403C",
+     "#1B524D",
+     "#F7F4E9",
+     "#FFD166"
+    ],
+    "hop": "Khóa học chuyên môn, đào tạo doanh nghiệp"
+   },
+   {
+    "ten": "Kẹo mềm",
+    "hex": [
+     "#F2F6FF",
+     "#FFFFFF",
+     "#1B2559",
+     "#CC2B42"
+    ],
+    "hop": "Học sinh, ứng dụng học, sách thiếu nhi lớn"
+   }
+  ],
+  "font": [
+   {
+    "tieu_de": "Paytone One",
+    "noi_dung": "Nunito Sans"
+   },
+   {
+    "tieu_de": "Lexend",
+    "noi_dung": "Be Vietnam Pro"
+   },
+   {
+    "tieu_de": "Grandstander",
+    "noi_dung": "Lexend"
+   }
+  ],
+  "tranh": [
+   "Quá trẻ con khi đối tượng là người đi làm; chọn cặp font B và nhấn tiết chế.",
+   "Hứa hẹn kết quả (\"giỏi sau 7 ngày\", \"việc làm đảm bảo\") mà không có nguồn; chỉ nêu số khách cung cấp.",
+   "Màu pastel nhạt làm chữ tụt dưới tương phản 4.5:1; kiểm cả chữ trên nút.",
+   "Lẫn sang Vẽ tay vui nhộn (08) khi đặt nét vẽ tay, bìa sổ, nét nguệch ngoạc ở mọi chỗ; style này sạch và có cấu trúc lộ trình hơn."
+  ],
+  "nguon": [
+   {
+    "ten": "Brilliant",
+    "url": "https://www.brilliant.org"
+   },
+   {
+    "ten": "Codecademy",
+    "url": "https://www.codecademy.com"
+   },
+   {
+    "ten": "Khan Academy",
+    "url": "https://www.khanacademy.org"
+   }
+  ]
+ }
+]

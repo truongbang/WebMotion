@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Web sản phẩm 3D | 20 style gợi ý cho trang giới thiệu sản phẩm</title>
+<meta name="description" content="Plugin Claude Code dựng trang giới thiệu sản phẩm có 3D, cuộn mượt và hình minh họa AI. Thư viện 20 style gợi ý theo ngành để biến tấu cho từng sản phẩm.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Web sản phẩm 3D: 20 style gợi ý">
+<meta property="og:description" content="Dựng trang giới thiệu sản phẩm có 3D, cuộn mượt, hình minh họa AI. 20 hướng thẩm mỹ theo ngành.">
+<meta property="og:image" content="https://andyluu98.github.io/web-san-pham-3d-site/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff5b2e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0c; --surface:#141416; --surface-2:#1b1b1e; --text:#f2eee6; --muted:rgba(242,238,230,.64); --line:rgba(242,238,230,.12);
+  --accent:#ff5b2e; --accent-ink:#140803;
+  --f-head:"Bricolage Grotesque",system-ui,sans-serif; --f-body:"Be Vietnam Pro",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --gutter:clamp(16px,4vw,64px); --r:22px;
+  --s1:13px; --s2:clamp(16px,1.05vw,18px); --s3:clamp(22px,2.2vw,32px); --s4:clamp(44px,min(7.6vw,12vh),124px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);overflow-x:clip;scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--bg);color:var(--text);font:400 var(--s2)/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--f-head);font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--f-mono);font-size:var(--s1);letter-spacing:.06em;text-transform:uppercase}
+.kicker{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn.sec{border:1px solid var(--line);background:rgba(242,238,230,.04)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+
+/* ---------- Thanh điều hướng ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:calc(14px + env(safe-area-inset-top)) var(--gutter) 14px;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(11,11,12,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-mono);font-size:14px;font-weight:600}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,91,46,.18)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{text-decoration:none;color:var(--muted);font-size:15px;transition:color .2s}
+nav ul a:hover{color:var(--text)}
+nav .btn{padding:10px 18px;font-size:15px}
+@media (max-width:860px){nav ul{display:none}}
+
+/* ---------- Hero: bức tường 20 style nghiêng trong không gian 3D ---------- */
+.hero{position:relative;min-height:100dvh;display:grid;align-items:center;padding:120px var(--gutter) 80px;overflow:hidden;isolation:isolate}
+.wall-wrap{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.wall{position:absolute;left:30%;top:-30%;width:110%;height:170%;display:flex;gap:18px;transform-origin:50% 40%;will-change:transform}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px;animation:up 60s linear infinite}
+.col:nth-child(even){animation-direction:reverse;animation-duration:72s}
+.col img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px rgba(242,238,230,.14),0 30px 60px rgba(0,0,0,.45)}
+@keyframes up{to{transform:translateY(-50%)}}
+.paused .col{animation-play-state:paused}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,var(--bg) 0%,rgba(11,11,12,.92) 34%,rgba(11,11,12,.35) 62%,rgba(11,11,12,.15) 100%),
+             linear-gradient(0deg,var(--bg) 0%,rgba(11,11,12,0) 28%)}
+.hero-in{max-width:760px}
+.hero h1{font-size:var(--s4);font-weight:800;margin:22px 0 26px}
+.hero h1 .ln{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em}
+.hero h1 .ln>span{display:block}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:clamp(17px,1.3vw,20px);color:var(--muted);max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:56px}
+.stats b{display:block;font:800 var(--s3)/1 var(--f-head);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:14px}
+@media (max-width:760px){
+  .wall{left:-20%;width:150%;top:-10%}
+  .hero{align-items:end;padding-bottom:56px}
+  .hero::before{background:linear-gradient(0deg,var(--bg) 0%,rgba(11,11,12,.94) 52%,rgba(11,11,12,.6) 80%,rgba(11,11,12,.4) 100%)}
+}
+
+/* ---------- Dải ngành chạy ngang ---------- */
+.band{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;white-space:nowrap}
+.band .track{display:inline-flex;will-change:transform}
+.band span{font:700 clamp(22px,2.6vw,36px)/1 var(--f-head);padding-right:44px;color:var(--muted)}
+.band span::after{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--accent);margin-left:44px;vertical-align:middle}
+
+section.block{padding:clamp(96px,14vh,170px) var(--gutter)}
+.head{display:grid;gap:18px;max-width:880px;margin-bottom:clamp(40px,6vh,72px)}
+.head h2{font-size:clamp(36px,5vw,76px)}
+.head p{color:var(--muted);max-width:60ch}
+
+/* ---------- Cách làm ---------- */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.steps article{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px 30px;min-height:240px;display:flex;flex-direction:column;gap:12px}
+.steps .n{font:800 56px/1 var(--f-head);color:transparent;-webkit-text-stroke:1px rgba(242,238,230,.35)}
+.steps h3{font-size:var(--s3)}
+.steps p{color:var(--muted);font-size:16px}
+.steps article.on .n{color:var(--accent);-webkit-text-stroke:0}
+.rail{height:2px;background:var(--line);margin-bottom:28px;border-radius:2px;overflow:hidden}
+.rail i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.steps{grid-template-columns:1fr}.steps article{min-height:0}}
+
+/* ---------- Thư viện ---------- */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
+.search{flex:1 1 280px;max-width:420px;position:relative}
+.search input{width:100%;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:13px 18px 13px 46px}
+.search svg{position:absolute;left:17px;top:50%;width:18px;height:18px;transform:translateY(-50%);opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--muted);transition:all .2s}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip:hover{color:var(--text)}
+.count{margin-left:auto;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.card{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(242,238,230,.3);transform:translateY(-4px)}
+.card .ph{aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .tx{padding:18px 20px 20px;display:grid;gap:8px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h3{font-size:22px}
+.card .ng{color:var(--muted);font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sw{display:flex}
+.sw i{width:18px;height:18px;border-radius:50%;border:2px solid var(--surface);margin-left:-5px}
+.sw i:first-child{margin-left:0}
+.card[hidden]{display:none}
+.empty{color:var(--muted);padding:40px 0}
+
+/* ---------- Hộp chi tiết style ---------- */
+dialog{margin:auto;width:min(1100px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:26px;background:var(--surface);color:var(--text);padding:0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(5,5,6,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dl .ph{background:var(--surface-2);aspect-ratio:16/9}
+.dl .ph img{width:100%;height:100%;object-fit:cover}
+.dl .tx{padding:30px 30px 34px;display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;align-content:start}
+.dl .tx>.wide{grid-column:1/-1}
+.dl h3{font-size:clamp(30px,3vw,44px)}
+.dl .lab{color:var(--muted);margin-bottom:8px}
+.dl p{color:var(--muted)}
+.pal{display:grid;gap:10px}
+.pal div{display:flex;align-items:center;gap:12px;font-size:14px}
+.pal .sw i{width:26px;height:26px;border-color:var(--surface)}
+.pal small{color:var(--muted)}
+.fonts li,.avoid li,.src li{list-style:none;font-size:15px;padding:9px 0;border-top:1px solid var(--line)}
+.src a{text-decoration-color:rgba(242,238,230,.3);text-underline-offset:3px}
+.dlbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(20,20,22,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.dlbar .nav{display:flex;gap:8px}
+.ico{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s}
+.ico:hover{background:rgba(242,238,230,.08)}
+.ico svg{width:18px;height:18px}
+@media (max-width:860px){.dl .tx{grid-template-columns:1fr;padding:22px 20px 28px}}
+
+/* ---------- Bên trong plugin: lưới bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.bento>div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;min-height:220px;position:relative;overflow:hidden}
+.bento h3{font-size:var(--s3)}
+.bento p{color:var(--muted);font-size:16px}
+.bento code{font-family:var(--f-mono);font-size:13px;color:var(--text);background:rgba(242,238,230,.07);padding:2px 7px;border-radius:6px}
+.b-3d{grid-column:span 3;grid-row:span 2;min-height:480px!important}
+.b-3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.b-3d canvas:active{cursor:grabbing}
+.b-3d .over{position:relative;z-index:1;pointer-events:none;max-width:34ch}
+.b-3d .hint{position:absolute;left:28px;bottom:24px;z-index:1;color:var(--muted)}
+.b-a{grid-column:span 3}.b-b{grid-column:span 3}.b-c{grid-column:span 2}.b-d{grid-column:span 2}.b-e{grid-column:span 2}
+@media (max-width:980px){.bento{grid-template-columns:1fr 1fr}.bento>div{grid-column:span 1!important}.b-3d{grid-column:span 2!important;min-height:420px!important}}
+@media (max-width:620px){.bento{grid-template-columns:1fr}.b-3d{grid-column:span 1!important}}
+
+/* ---------- Cài đặt ---------- */
+.install{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,80px);align-items:start}
+.cmds{display:grid;gap:14px}
+.cmd{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 16px 20px;display:grid;gap:8px}
+.cmd .top{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+.cmd pre{font-family:var(--f-mono);font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+.copy{font-family:var(--f-mono);font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.copy:hover{color:var(--text)}
+.note{border-left:2px solid var(--accent);padding:4px 0 4px 16px;color:var(--muted);font-size:15px;margin-top:22px}
+@media (max-width:860px){.install{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:40px var(--gutter) calc(40px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;color:var(--muted);font-size:14px}
+footer p{max-width:70ch}
+
+/* hiện dần khi cuộn (chỉ khi JS chạy và không giảm chuyển động) */
+.js .rv{opacity:0;transform:translateY(26px)}
+.rm .rv,.fail .rv{opacity:1!important;transform:none!important}
+.rm .col{animation:none}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__ok)document.documentElement.classList.add("fail")},4000);</script>
+
+<nav id="nav" aria-label="Điều hướng chính">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>web-san-pham-3d</a>
+  <ul>
+    <li><a href="#cach-lam">Cách làm</a></li>
+    <li><a href="#thu-vien">Thư viện style</a></li>
+    <li><a href="#ben-trong">Bên trong</a></li>
+    <li><a href="#cai-dat">Cài đặt</a></li>
+  </ul>
+  <a class="btn pri" href="#thu-vien">Xem 20 style</a>
+</nav>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wall-wrap" aria-hidden="true"><div class="wall" id="wall"></div></div>
+    <div class="hero-in">
+      <span class="mono kicker hero-k">Plugin cho Claude Code</span>
+      <h1 id="h1"><span class="ln"><span>Một sản phẩm.</span></span><span class="ln"><span>Hai mươi cách</span></span><span class="ln"><span><em>kể chuyện.</em></span></span></h1>
+      <p class="lead hero-p">Dựng trang giới thiệu sản phẩm có khối 3D xoay được, cuộn mượt và hình minh họa AI. Chọn hướng thẩm mỹ từ thư viện 20 style theo ngành, rồi biến tấu cho đúng chất của sản phẩm.</p>
+      <div class="cta hero-c">
+        <a class="btn pri" href="#thu-vien">Xem thư viện style <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn sec" href="#cai-dat">Cách cài đặt</a>
+      </div>
+      <div class="stats hero-s">
+        <div><b data-n="20">20</b><span>style gợi ý</span></div>
+        <div><b data-n="6">6</b><span>bước quy trình</span></div>
+        <div><b data-n="3">3</b><span>kiểu khối 3D</span></div>
+        <div><b id="nSrc" data-n="0">0</b><span>website tham khảo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section class="block" id="cach-lam" aria-labelledby="h-steps">
+    <div class="head rv">
+      <span class="mono kicker">Cách làm</span>
+      <h2 id="h-steps">Từ tên sản phẩm tới trang hoàn chỉnh trong 6 bước</h2>
+      <p>Skill dẫn Claude đi đúng trình tự, có bước tự chấm ở cuối. Mỗi trang phải có một chi tiết riêng của sản phẩm làm họa tiết xuyên suốt, để không trang nào giống trang mẫu.</p>
+    </div>
+    <div class="rail" aria-hidden="true"><i id="rail"></i></div>
+    <div class="steps" id="steps">
+      <article class="rv"><span class="n">01</span><h3>Brief 5 dòng</h3><p>Sản phẩm, người xem, cảm xúc cần có, thông số có nguồn, câu chuyện 4 tới 6 nhịp cuộn. Số nào thiếu nguồn thì ghi "cần xác nhận", không tự điền.</p></article>
+      <article class="rv"><span class="n">02</span><h3>Chọn style</h3><p>Chọn 2 tới 3 thẻ gần nhất trong thư viện, có thể pha hai style. Sau đó tìm một chi tiết riêng của sản phẩm để biến tấu.</p></article>
+      <article class="rv"><span class="n">03</span><h3>Sinh hình minh họa</h3><p>4 tới 6 ảnh theo khuôn prompt của style: hero, cảnh dùng sản phẩm, họa tiết, không khí. Ảnh đầu làm ảnh mẫu cho các ảnh sau để cả trang đồng bộ.</p></article>
+      <article class="rv"><span class="n">04</span><h3>Dựng khối 3D</h3><p>Tách nền ảnh sản phẩm, rồi chọn khối theo dáng: tròn xoay cho lon, chai; thổi phồng cho đồ ăn, vật dẹt; hộp cho bao bì, thiết bị.</p></article>
+      <article class="rv"><span class="n">05</span><h3>Dựng trang</h3><p>Khung kỹ thuật có sẵn: cuộn mượt, sản phẩm đi qua nhiều chặng, đổi phiên bản, chống tràn trên điện thoại. Phần thẩm mỹ đổi hết theo style.</p></article>
+      <article class="rv"><span class="n">06</span><h3>Tự chấm</h3><p>Checklist thẩm mỹ, chữ tiếng Việt, kỹ thuật và số liệu, chấm ở cả khổ máy tính lẫn 375px. Mục nào trượt thì sửa rồi chấm lại.</p></article>
+    </div>
+  </section>
+
+  <section class="block" id="thu-vien" aria-labelledby="h-lib">
+    <div class="head rv">
+      <span class="mono kicker">Thư viện style</span>
+      <h2 id="h-lib">20 hướng thẩm mỹ, trải khắp các ngành</h2>
+      <p>Mỗi thẻ gồm bảng màu đã kiểm tương phản, cặp font có tiếng Việt, gợi ý bố cục, chuyển động, cách đưa 3D vào, khuôn prompt ảnh và những lỗi nên tránh. Đây là điểm xuất phát để biến tấu, không phải khuôn cố định.</p>
+    </div>
+    <div class="tools rv">
+      <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+        <input id="q" type="search" placeholder="Tìm theo ngành, ví dụ: mỹ phẩm" aria-label="Tìm style theo ngành hoặc tên"></label>
+      <div class="chips" id="chips" role="group" aria-label="Lọc nhanh theo ngành"></div>
+      <span class="count mono" id="count" aria-live="polite"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Chưa có style khớp từ khóa này. Thử một ngành gần nghĩa hoặc xóa ô tìm.</p>
+  </section>
+
+  <section class="block" id="ben-trong" aria-labelledby="h-in">
+    <div class="head rv">
+      <span class="mono kicker">Bên trong plugin</span>
+      <h2 id="h-in">Đủ đồ nghề để trang đẹp ngay lần dựng đầu</h2>
+    </div>
+    <div class="bento">
+      <div class="b-3d rv" id="b3d">
+        <canvas id="c3d" aria-label="Khối tròn xoay 3D minh họa, kéo để xoay"></canvas>
+        <div class="over"><span class="mono kicker">Khối 3D</span><h3>Dựng từ một tấm ảnh</h3><p>Đo dáng sản phẩm từ ảnh chính diện rồi quay thành khối tròn xoay. Khối bên cạnh dựng theo cùng cách.</p></div>
+        <span class="hint mono">Kéo để xoay</span>
+      </div>
+      <div class="b-a rv"><span class="mono kicker">Khung trang</span><h3>Cuộn mượt, không giật</h3><p>Lenis kết hợp GSAP ScrollTrigger, scrub có độ trễ, vòng render chung một nhịp. Thư viện ghim phiên bản: three 0.170.0, gsap 3.13.0, lenis 1.3.11.</p></div>
+      <div class="b-b rv"><span class="mono kicker">Khối dùng lại</span><h3>Lon, đồ ăn, hộp và hơn thế</h3><p><code>lathe</code> cho vật tròn xoay, <code>puffy</code> thổi phồng ảnh phẳng, <code>box</code> cho hộp, kèm tô toon, viền đen, bóng mềm và kéo để xoay.</p></div>
+      <div class="b-c rv"><span class="mono kicker">Script Python</span><h3>Tách nền tự động</h3><p>rembg cắt sát vật thể, loang màu mép để không viền đen khi xoay, đo dáng và tạo bản đồ độ phồng.</p></div>
+      <div class="b-d rv"><span class="mono kicker">Checklist</span><h3>Tự chấm 4 nhóm</h3><p>Thẩm mỹ, chữ tiếng Việt (dấu không bị cắt), kỹ thuật (không tràn ở 375px, không lỗi console), số liệu có nguồn.</p></div>
+      <div class="b-e rv"><span class="mono kicker">Khung kiểm</span><h3>Chụp đúng khổ</h3><p>Nhúng trang vào khung 1280x720 hoặc 375x812 để chấm khi cửa sổ trình duyệt nhỏ, ép được chế độ giảm chuyển động.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="cai-dat" aria-labelledby="h-ins">
+    <div class="install">
+      <div class="head rv" style="margin:0">
+        <span class="mono kicker">Cài đặt</span>
+        <h2 id="h-ins">Ba lệnh là dùng được</h2>
+        <p>Cài qua marketplace của Claude Code, rồi cài các gói Python cho bước tách nền. Sau đó chỉ cần nói với Claude: "Làm web giới thiệu sản phẩm X", kèm ảnh nếu có.</p>
+        <p class="note">Repo plugin hiện để riêng tư. Máy cài cần đăng nhập GitHub bằng tài khoản đã được chủ repo cấp quyền đọc.</p>
+      </div>
+      <div class="cmds rv">
+        <div class="cmd"><div class="top"><span class="mono">1. Thêm marketplace</span><button class="copy" type="button">Chép</button></div><pre>claude plugin marketplace add andyluu98/web-san-pham-3d</pre></div>
+        <div class="cmd"><div class="top"><span class="mono">2. Cài plugin</span><button class="copy" type="button">Chép</button></div><pre>claude plugin install web-san-pham-3d@andyluu98-plugins</pre></div>
+        <div class="cmd"><div class="top"><span class="mono">3. Gói Python (3.10 trở lên)</span><button class="copy" type="button">Chép</button></div><pre>pip install rembg numpy opencv-python-headless Pillow</pre></div>
+        <div class="cmd"><div class="top"><span class="mono">4. Dùng trong Claude Code</span><button class="copy" type="button">Chép</button></div><pre>Làm web giới thiệu sản phẩm [tên sản phẩm], style tùy chọn</pre></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Ảnh xem trước tạo bằng AI, dùng thương hiệu hư cấu. Website trong mục tham khảo thuộc chủ sở hữu tương ứng, chỉ dẫn link để học cách làm; nguồn tra ngày 17/10/2026, nhiều dòng còn ghi "cần xác nhận lại".</p>
+  <span class="mono">web-san-pham-3d · 2026</span>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dName">
+  <div class="dlbar"><span class="mono" id="dNo"></span>
+    <div class="nav">
+      <button class="ico" type="button" id="dPrev" aria-label="Style trước"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="ico" type="button" id="dNext" aria-label="Style sau"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button>
+      <button class="ico" type="button" id="dClose" aria-label="Đóng"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+    </div>
+  </div>
+  <div class="dl">
+    <div class="ph"><img id="dImg" alt=""></div>
+    <div class="tx">
+      <div class="wide"><h3 id="dName"></h3><p id="dNg" style="margin-top:8px"></p></div>
+      <div class="wide"><div class="mono lab">Tinh thần</div><p id="dSpirit"></p></div>
+      <div><div class="mono lab">Bảng màu gợi ý</div><div class="pal" id="dPal"></div></div>
+      <div><div class="mono lab">Cặp font (có tiếng Việt)</div><ul class="fonts" id="dFont"></ul></div>
+      <div><div class="mono lab">Nên tránh</div><ul class="avoid" id="dAvoid"></ul></div>
+      <div><div class="mono lab">Website tham khảo</div><ul class="src" id="dSrc"></ul></div>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce) document.documentElement.classList.add("rm");
+const hasGsap = typeof gsap !== "undefined";
+if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const S = await fetch("data/styles.json").then(r => r.json()).catch(() => []);
+const img = s => `assets/styles/${s.slug}.webp`;
+const fontName = f => f.replace(/\s+,/g, ",");
+
+/* ---------- Bức tường ảnh hero ---------- */
+const nCol = innerWidth < 760 ? 3 : 5;
+$("#wall").innerHTML = Array.from({length:nCol}, (_, c) => {
+  const list = S.filter((_, i) => i % nCol === c);
+  // tải ngay: tường nghiêng 3D làm trình duyệt tưởng ảnh nằm ngoài màn hình, lazy sẽ không tải
+  const imgs = list.map(s => `<img src="${img(s)}" alt="" decoding="async">`).join("");
+  return `<div class="col" style="animation-delay:${-c * 7}s">${imgs}${imgs}</div>`;
+}).join("");
+new IntersectionObserver(([e]) => $(".hero").classList.toggle("paused", !e.isIntersecting)).observe($(".hero"));
+
+/* ---------- Dải ngành ---------- */
+const nganh = ["Đồ uống", "Mỹ phẩm", "Thiết bị gia dụng", "Bất động sản", "Thời trang", "Ẩm thực", "Công nghệ", "Y tế", "Tài chính", "Giáo dục", "Du lịch", "Xe điện"];
+$("#track").innerHTML = [0, 1].map(() => nganh.map(n => `<span>${n}</span>`).join("")).join("");
+
+/* ---------- Thư viện ---------- */
+$("#nSrc").dataset.n = S.reduce((a, s) => a + s.nguon.length, 0);
+$("#grid").innerHTML = S.map((s, i) => `
+  <button class="card rv" type="button" data-i="${i}" data-k="${esc((s.ten + " " + s.nganh + " " + s.tu_khoa).toLowerCase())}" aria-label="Xem chi tiết style ${esc(s.ten)}">
+    <div class="ph"><img src="${img(s)}" alt="Ảnh xem trước style ${esc(s.ten)}" decoding="async"></div>
+    <div class="tx">
+      <div class="row"><span class="mono kicker">${s.so}</span><span class="sw">${(s.mau[0]?.hex || []).map(h => `<i style="background:${h}"></i>`).join("")}</span></div>
+      <h3>${esc(s.ten)}</h3>
+      <p class="ng">${esc(s.nganh)}</p>
+    </div>
+  </button>`).join("");
+const CHIPS = ["Tất cả", "đồ uống", "mỹ phẩm", "thiết bị", "thời trang", "nhà hàng", "bất động sản", "công nghệ", "y tế", "giáo dục", "du lịch"];
+const cards = $$(".card");
+const match = q => cards.filter(c => !q || c.dataset.k.includes(q));
+$("#chips").innerHTML = CHIPS.filter(c => c === "Tất cả" || match(c).length).map((c, i) => `<button class="chip" type="button" aria-pressed="${i === 0}" data-q="${i ? c : ""}">${c}</button>`).join("");
+function filter(q){
+  q = q.toLowerCase().trim(); const hit = new Set(match(q));
+  cards.forEach(c => c.hidden = !hit.has(c));
+  $("#count").textContent = `${hit.size} / ${S.length} style`;
+  $("#empty").hidden = hit.size > 0;
+  if (hasGsap && q) gsap.set([...hit], {opacity:1, y:0});   // thẻ hiện lại sau khi lọc không chờ hiệu ứng cuộn
+  if (hasGsap) ScrollTrigger.refresh();
+}
+$("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return;
+  $$(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("#q").value = b.dataset.q; filter(b.dataset.q); });
+$("#q").addEventListener("input", e => { $$(".chip").forEach((x, i) => x.setAttribute("aria-pressed", String(i === 0 && !e.target.value))); filter(e.target.value); });
+filter("");
+
+/* ---------- Hộp chi tiết ---------- */
+const dlg = $("#dlg"); let cur = 0;
+function show(i){
+  cur = (i + S.length) % S.length; const s = S[cur];
+  $("#dNo").textContent = `Style ${s.so} / ${S.length}`;
+  $("#dImg").src = img(s); $("#dImg").alt = `Ảnh xem trước style ${s.ten}`;
+  $("#dName").textContent = s.ten; $("#dNg").textContent = s.nganh; $("#dSpirit").textContent = s.tinh_than;
+  $("#dPal").innerHTML = s.mau.map(m => `<div><span class="sw">${m.hex.map(h => `<i style="background:${h}" title="${h}"></i>`).join("")}</span><span>${esc(m.ten)}<br><small>${esc(m.hop)}</small></span></div>`).join("");
+  $("#dFont").innerHTML = s.font.map(f => `<li>${esc(fontName(f.tieu_de))} <span style="color:var(--muted)">+</span> ${esc(fontName(f.noi_dung))}</li>`).join("");
+  $("#dAvoid").innerHTML = s.tranh.map(t => `<li>${esc(t)}</li>`).join("");
+  $("#dSrc").innerHTML = s.nguon.map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.ten)}</a></li>`).join("");
+  dlg.scrollTop = 0;
+}
+$("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (!c) return; show(+c.dataset.i); dlg.showModal(); lenis?.stop(); });
+$("#dPrev").onclick = () => show(cur - 1); $("#dNext").onclick = () => show(cur + 1); $("#dClose").onclick = () => dlg.close();
+dlg.addEventListener("close", () => lenis?.start());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+
+/* ---------- Nút chép lệnh ---------- */
+$$(".copy").forEach(b => b.addEventListener("click", async () => {
+  const t = b.closest(".cmd").querySelector("pre").textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = "Đã chép"; } catch { b.textContent = "Chọn và chép tay"; }
+  setTimeout(() => b.textContent = "Chép", 1600);
+}));
+
+/* ---------- Cuộn mượt và chuyển động ---------- */
+let lenis = null;
+const nav = $("#nav"); const navSolid = () => nav.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", navSolid, {passive:true}); navSolid();
+if (hasGsap && !reduce){
+  lenis = new Lenis({lerp:.1, smoothWheel:true});
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const el = $(a.getAttribute("href")); if (!el) return; e.preventDefault(); lenis.scrollTo(el, {duration:1.4, offset:-10}); }));
+
+  // tường ảnh: nghiêng 3D lúc đầu, cuộn thì dựng thẳng, phóng lên và mờ đi
+  gsap.set("#wall", {rotationX:26, rotationY:-16, rotationZ:12, transformPerspective:1600, scale:1});
+  gsap.to("#wall", {rotationX:8, rotationY:-4, rotationZ:4, scale:1.25, opacity:.35, ease:"none",
+    scrollTrigger:{trigger:".hero", start:"top top", end:"bottom top", scrub:.7}});
+  gsap.to(".hero-in", {yPercent:-18, opacity:0, ease:"none", scrollTrigger:{trigger:".hero", start:"30% top", end:"bottom top", scrub:.7}});
+
+  // mở màn
+  gsap.timeline({defaults:{ease:"expo.out"}})
+    .from(".hero h1 .ln>span", {yPercent:110, duration:1.3, stagger:.1})
+    .from(".hero-k, .hero-p, .hero-c, .hero-s", {opacity:0, y:20, duration:1, stagger:.08}, .25)
+    .from("#wall", {opacity:0, scale:.92, duration:2}, 0);
+
+  // dải ngành: chạy liên tục, nhanh hơn khi cuộn nhanh
+  const band = gsap.to("#track", {xPercent:-50, repeat:-1, duration:38, ease:"none"});
+  lenis.on("scroll", ({velocity}) => gsap.to(band, {timeScale:1 + Math.min(Math.abs(velocity) / 6, 5), duration:.3, overwrite:true}));
+
+  // thanh tiến độ các bước, số bước sáng dần
+  gsap.to("#rail", {scaleX:1, ease:"none", scrollTrigger:{trigger:"#steps", start:"top 75%", end:"bottom 60%", scrub:.6}});
+  $$("#steps article").forEach(a => ScrollTrigger.create({trigger:a, start:"top 70%", onEnter:() => a.classList.add("on"), onLeaveBack:() => a.classList.remove("on")}));
+
+  // hiện dần
+  // nhảy cóc qua (bấm menu, kéo thanh cuộn) thì hiện ngay, không để khối nào kẹt ở trạng thái ẩn
+  ScrollTrigger.batch(".rv", {start:"top 90%",
+    onEnter:b => gsap.to(b, {opacity:1, y:0, duration:1, ease:"expo.out", stagger:.06, overwrite:true}),
+    onLeave:b => gsap.set(b, {opacity:1, y:0, overwrite:true}),
+    onEnterBack:b => gsap.to(b, {opacity:1, y:0, duration:.6, overwrite:true})});
+
+  // số đếm
+  $$("[data-n]").forEach(b => { const o = {v:0}; gsap.to(o, {v:+b.dataset.n, duration:1.6, ease:"power2.out", delay:.6, onUpdate:() => b.textContent = Math.round(o.v)}); });
+} else {
+  $$("[data-n]").forEach(b => b.textContent = b.dataset.n);
+  $$("#steps article").forEach(a => a.classList.add("on"));
+}
+window.__ok = true;
+
+/* ---------- Khối 3D trong lưới bento: tải Three.js khi cuộn tới ---------- */
+const box = $("#b3d");
+new IntersectionObserver(async ([e], io) => {
+  if (!e.isIntersecting) return; io.disconnect();
+  const THREE = await import("three");
+  const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+  const cv = $("#c3d");
+  const r = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping;
+  const sc = new THREE.Scene(); sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+  const cam = new THREE.PerspectiveCamera(30, 1, .1, 100); cam.position.set(0, .2, 12);
+  // dáng chai đo theo kiểu do-dang-tron-xoay.py: [độ cao 0..1, bán kính]
+  const prof = [[0,.86],[.02,.98],[.08,1],[.5,1],[.62,.9],[.72,.56],[.8,.4],[.9,.36],[.93,.41],[.97,.41],[1,.36]];
+  const curve = new THREE.SplineCurve(prof.map(([v, rr]) => new THREE.Vector2(rr * .9, (v - .5) * 4)));
+  const pts = [new THREE.Vector2(.001, -2), ...curve.getPoints(90), new THREE.Vector2(.001, 2)];   // dáng mịn, khép đáy và miệng
+  const mat = new THREE.MeshPhysicalMaterial({color:0xff5b2e, metalness:.25, roughness:.18, clearcoat:1, clearcoatRoughness:.08, iridescence:.55, iridescenceIOR:1.4});
+  const obj = new THREE.Mesh(new THREE.LatheGeometry(pts, 96), mat); sc.add(obj);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.7, .015, 8, 160), new THREE.MeshBasicMaterial({color:0xf2eee6, transparent:true, opacity:.25}));
+  ring.rotation.x = Math.PI / 2.3; sc.add(ring);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x222222, .6));
+  const k = new THREE.DirectionalLight(0xffffff, 2); k.position.set(-3, 4, 6); sc.add(k);
+  const rim = new THREE.DirectionalLight(0xff9a6a, 3); rim.position.set(5, 2, -4); sc.add(rim);
+  const size = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); cam.aspect = w / h;
+    const visH = 2 * Math.tan(THREE.MathUtils.degToRad(15)) * cam.position.z, visW = visH * cam.aspect;   // khung nhìn tại z = 0
+    const wide = w / h > .95;   // thẻ ngang: chai bên phải; thẻ dọc (điện thoại): chai phía dưới chữ
+    obj.position.set(wide ? visW * .26 : 0, wide ? -.25 : -visH * .16, 0);
+    obj.scale.setScalar(wide ? .8 : .7);
+    ring.position.set(obj.position.x, obj.position.y - 2 * obj.scale.y - .05, 0); ring.scale.setScalar(obj.scale.x);
+    cam.updateProjectionMatrix(); };
+  addEventListener("resize", size); size();
+  let yaw = 0, vel = 0, down = false, lx = 0, vis = true;
+  cv.style.touchAction = "pan-y";
+  cv.addEventListener("pointerdown", ev => { down = true; lx = ev.clientX; vel = 0; });
+  addEventListener("pointermove", ev => { if (!down) return; vel = (ev.clientX - lx) * .01; lx = ev.clientX; yaw += vel; });
+  addEventListener("pointerup", () => down = false);
+  new IntersectionObserver(([x]) => vis = x.isIntersecting).observe(box);
+  const clock = new THREE.Clock();
+  const loop = () => { requestAnimationFrame(loop); if (!vis) return;
+    const t = clock.getElapsedTime(); if (!down){ yaw += vel; vel *= .95; }
+    obj.rotation.set(.12 + Math.sin(t * .6) * .04, yaw + (reduce ? 0 : t * .35), .06);
+    r.render(sc, cam); };
+  loop();
+}, {rootMargin:"200px"}).observe(box);
+</script>
+</body>
+</html>
