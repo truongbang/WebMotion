@@ -150,7 +150,9 @@ section.block{padding:clamp(96px,14vh,170px) var(--gutter)}
 .demo .tg{display:flex;flex-wrap:wrap;gap:6px}
 .demo .tg span{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .demo .go{color:var(--accent);font-weight:600;font-size:15px}
-@media (max-width:860px){.demos{grid-template-columns:1fr}}
+.demo.wide{grid-column:1 / -1}
+.demo.wide .ph{aspect-ratio:21/9}
+@media (max-width:860px){.demos{grid-template-columns:1fr}.demo.wide .ph{aspect-ratio:16/9}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;
   background:var(--text);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -291,7 +293,7 @@ footer p{max-width:70ch}
     <div class="head rv">
       <span class="mono kicker">Demo</span>
       <h2 id="h-demo">Xem tận mắt, cuộn thử luôn</h2>
-      <p>Hai trang dựng bằng chính quy trình này. Mở ra, cuộn chậm và kéo chuột để xoay. Thương hiệu, giá và số liệu trong demo đều là giả định.</p>
+      <p>Ba trang dựng bằng chính quy trình này. Mở ra, cuộn chậm và kéo chuột để xoay. Thương hiệu, giá và số liệu trong demo đều là giả định.</p>
     </div>
     <div class="demos">
       <a class="demo rv" href="demo/banh-mi-tach-lop/" target="_blank" rel="noopener">
@@ -311,6 +313,16 @@ footer p{max-width:70ch}
           <h3>Ánh sáng cũng có hình khối</h3>
           <p>Khối nút thắt bóng như thủy tinh, dựng hoàn toàn bằng code, không cần ảnh. Di chuột để uốn khối sáng, cuộn để xem tác phẩm và quy trình.</p>
           <span class="tg"><span>Three.js</span><span>vật liệu kính</span><span>Tạp chí sang + Điện ảnh tối</span></span>
+          <span class="go">Mở demo ↗</span>
+        </span>
+      </a>
+      <a class="demo wide rv" href="demo/dong-ho-tuan-trang/" target="_blank" rel="noopener">
+        <span class="ph"><img src="site/demo/dong-ho-tuan-trang.webp" alt="Demo đồng hồ tuần trăng: đồng hồ cơ tách thành từng lớp trên nền tối" decoding="async"></span>
+        <span class="tx">
+          <span class="mono kicker">Đồng hồ · video 3D tua theo cuộn</span>
+          <h3>Đeo một tuần trăng trên cổ tay</h3>
+          <p>Nền là video 3D tua theo thanh cuộn kiểu Apple: cảnh đồng hồ dựng bằng Three.js, xuất thành chuỗi ảnh rồi vẽ lên canvas. Cuộn để xoay, tách mười lớp có chú thích bám theo, soi ô tuần trăng, lật xem bộ máy. Bản điện thoại dùng chuỗi ảnh dọc riêng.</p>
+          <span class="tg"><span>chuỗi ảnh WebP</span><span>canvas scrub</span><span>Tạp chí sang, bảng Đen ngọc trai</span></span>
           <span class="go">Mở demo ↗</span>
         </span>
       </a>

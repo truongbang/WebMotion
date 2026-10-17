@@ -14,6 +14,7 @@ Dùng skill webmotion làm web giới thiệu sản phẩm [tên sản phẩm], 
 |---|---|
 | [Bánh mì, tách từng lớp một](https://andyluu98.github.io/WebMotion/demo/banh-mi-tach-lop/) | Ổ bánh phồng 3D từ ảnh AI, cuộn thì xoay, tách 7 lớp có nhãn rồi ráp lại, kéo để xoay |
 | [Ánh sáng cũng có hình khối](https://andyluu98.github.io/WebMotion/demo/dieu-khac-anh-sang/) | Khối nút thắt bóng như thủy tinh dựng bằng code, di chuột để uốn |
+| [Đeo một tuần trăng trên cổ tay](https://andyluu98.github.io/WebMotion/demo/dong-ho-tuan-trang/) | Nền video 3D tua theo cuộn kiểu Apple: dựng cảnh bằng Three.js, xuất chuỗi ảnh WebP, vẽ lên canvas; tách 10 lớp có chú thích bám theo. Công cụ dựng video ở `demo/dong-ho-tuan-trang/dung-video/` |
 
 [![Demo bánh mì tách lớp](site/demo/banh-mi-tach-lop.webp)](https://andyluu98.github.io/WebMotion/demo/banh-mi-tach-lop/)
 

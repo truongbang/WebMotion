@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dựng cảnh đồng hồ Nguyệt</title>
+<!-- Trang dựng cảnh 3D để XUẤT KHUNG HÌNH, không phải trang cho khách.
+     Mở qua server luu-khung.py (cổng 8781). Kéo thanh trượt để soát; gọi R.run({...}) để xuất chuỗi PNG.
+     Mọi chuyển động là hàm của t (0..1), nên khung nào cũng dựng lại được y hệt. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Epilogue:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#0F0E0D;color:#e8e2d8;font:13px/1.4 Epilogue,sans-serif;overflow:hidden}
+#out{position:fixed;inset:0 0 44px 0;width:100%;height:calc(100% - 44px);object-fit:contain}
+#gl{position:fixed;left:-99999px;top:0}
+#ui{position:fixed;left:10px;right:10px;bottom:8px;display:flex;gap:10px;align-items:center}
+#ui input[type=range]{flex:1}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="out"></canvas>
+<div id="ui"><select id="v"><option value="desk">desk 16:9</option><option value="mob">mob 9:16</option></select>
+<input id="t" type="range" min="0" max="1" step="0.0025" value="0"><span id="lab">t=0</span></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, f) => a + (b - a) * f;
+const TAU = Math.PI * 2;
+
+await Promise.all([
+  document.fonts.load('600 120px "Cormorant Garamond"', "NGUYỆT"),
+  document.fonts.load('500 40px Epilogue', "TỰ ĐỘNG"),
+]).catch(() => {});
+
+/* ---------- renderer ---------- */
+const gl = $("#gl"), out = $("#out"), ctx = out.getContext("2d");
+const renderer = new THREE.WebGLRenderer({canvas:gl, antialias:true, alpha:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.22;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 16 / 9, .05, 200);
+
+/* Studio tối: phòng đen, vài hộp đèn mềm và dải đèn hẹp, để thép bóng chỉ bắt vệt sáng (kiểu ảnh tạp chí) */
+function makeEnv(){
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x030303);
+  const panel = (w, h, pos, color, k) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(k), side:THREE.DoubleSide}));
+    m.position.set(...pos); m.lookAt(0, 0, 0); s.add(m);
+  };
+  panel(5, 2.6, [-3, 4, 4], 0xffffff, 2.4);     // hộp đèn chính, trên trái trước
+  panel(.45, 7, [4.6, .3, 2], 0xffdcb0, 3.2);   // dải ấm bên phải
+  panel(.35, 6, [-4.4, 0, -2.5], 0xcfdcff, 1.6); // dải lạnh trái sau
+  panel(4, .7, [0, 5, -3], 0xffffff, 1.4);      // dải trên sau
+  panel(3, 1.2, [1.5, -4, 3], 0xffe8cc, .5);    // hắt sáng dưới
+  const pm = new THREE.PMREMGenerator(renderer);
+  return pm.fromScene(s, .01).texture;
+}
+scene.environment = makeEnv();
+
+const key = new THREE.DirectionalLight(0xfff4e6, 2.4); key.position.set(-3, 4.5, 5);
+key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+Object.assign(key.shadow.camera, {left:-4, right:4, top:4, bottom:-4, near:.5, far:20});
+key.shadow.bias = -.0004; key.shadow.normalBias = .01; key.shadow.radius = 4;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffd29a, 2.2); rim.position.set(4, 2, -4); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0x8a96b0, 0x1a1410, .35));
+const fillL = new THREE.DirectionalLight(0xdfe6ff, .9); fillL.position.set(2, -1, 6); scene.add(fillL);
+
+/* ---------- texture vẽ bằng canvas ---------- */
+const cnv = (w, h = w) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };
+const tex = (c, srgb = true) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const GOLD = "#d8b47c";
+
+const DR = .835;            // bán kính mặt số
+// Ô cửa tuần trăng (đơn vị thế giới): cung tròn lớn, đáy phẳng, hai "bướu" che trăng ở hai góc
+const MW = {cy:-.62, r:.30, bottom:-.55, hx:.187, hr:.10};
+
+function dialTexture(){
+  const S = 2048, [c, g] = cnv(S), R = S / 2, W = v => v / DR * R;
+  g.translate(R, R);
+  const base = g.createRadialGradient(-R * .15, -R * .25, R * .05, 0, 0, R);
+  base.addColorStop(0, "#22324f"); base.addColorStop(.55, "#121c31"); base.addColorStop(1, "#070b14");
+  g.fillStyle = base; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+  // vân tia mặt trời
+  for (let i = 0; i < 1800; i++){
+    const a = i / 1800 * TAU, k = .5 + .5 * Math.cos(2 * (a + .6));
+    g.strokeStyle = `rgba(200,215,255,${.012 + .035 * k})`; g.lineWidth = 1.1;
+    g.beginPath(); g.moveTo(Math.cos(a) * R * .03, Math.sin(a) * R * .03); g.lineTo(Math.cos(a) * R, Math.sin(a) * R); g.stroke();
+  }
+  // vành phút
+  g.strokeStyle = GOLD; g.lineWidth = 3;
+  g.beginPath(); g.arc(0, 0, R * .965, 0, TAU); g.stroke();
+  g.lineWidth = 2; g.beginPath(); g.arc(0, 0, R * .915, 0, TAU); g.stroke();
+  for (let i = 0; i < 60; i++){
+    const a = i / 60 * TAU, big = i % 5 === 0;
+    g.lineWidth = big ? 6 : 3; g.beginPath();
+    g.moveTo(Math.sin(a) * R * (big ? .905 : .925), -Math.cos(a) * R * (big ? .905 : .925));
+    g.lineTo(Math.sin(a) * R * .962, -Math.cos(a) * R * .962); g.stroke();
+  }
+  // chữ
+  g.fillStyle = GOLD; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = `600 ${R * .13}px "Cormorant Garamond"`; g.letterSpacing = `${R * .03}px`;
+  g.fillText("NGUYỆT", R * .015, -W(.40));
+  g.fillStyle = "rgba(232,226,216,.78)"; g.font = `500 ${R * .042}px Epilogue`; g.letterSpacing = `${R * .018}px`;
+  g.fillText("TỰ ĐỘNG", R * .009, -W(.285));
+  // khoét ô cửa tuần trăng (trong suốt), giữ lại hai bướu
+  g.save(); g.globalCompositeOperation = "destination-out";
+  g.beginPath(); g.rect(-R, -R, 2 * R, R + W(-MW.bottom)); g.clip();
+  g.beginPath(); g.arc(0, W(-MW.cy), W(MW.r), 0, TAU); g.clip();
+  g.beginPath(); g.rect(-R, -R, 2 * R, 2 * R);
+  g.moveTo(W(-MW.hx) + W(MW.hr), W(-MW.bottom)); g.arc(W(-MW.hx), W(-MW.bottom), W(MW.hr), 0, TAU);
+  g.moveTo(W(MW.hx) + W(MW.hr), W(-MW.bottom)); g.arc(W(MW.hx), W(-MW.bottom), W(MW.hr), 0, TAU);
+  g.fill("evenodd"); g.restore();
+  // viền vàng ô cửa
+  const al = Math.asin((MW.bottom - MW.cy) / MW.r);
+  g.strokeStyle = GOLD; g.lineWidth = 5;
+  g.beginPath(); g.arc(0, W(-MW.cy), W(MW.r), Math.PI + al, TAU - al); g.stroke();
+  for (const sx of [-1, 1]){ g.beginPath(); g.arc(W(sx * MW.hx), W(-MW.bottom), W(MW.hr), Math.PI, TAU); g.stroke(); }
+  return tex(c);
+}
+
+function moonTexture(){
+  const S = 1024, [c, g] = cnv(S), R = S / 2; g.translate(R, R);
+  const sky = g.createRadialGradient(0, 0, R * .1, 0, 0, R);
+  sky.addColorStop(0, "#1d3566"); sky.addColorStop(1, "#0b1733");
+  g.fillStyle = sky; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = GOLD;
+  for (let i = 0; i < 70; i++){
+    const a = rnd() * TAU, r = R * (.25 + rnd() * .72), s = 2 + rnd() * 5;
+    g.beginPath(); g.arc(Math.cos(a) * r, Math.sin(a) * r, s, 0, TAU); g.fill();
+  }
+  const mr = .085 / .34 * R, mo = .2 / .34 * R;
+  for (const sy of [-1, 1]){
+    const y = sy * mo, gr = g.createRadialGradient(-mr * .3, y - mr * .3, mr * .1, 0, y, mr);
+    gr.addColorStop(0, "#f6dfae"); gr.addColorStop(.7, "#d7b273"); gr.addColorStop(1, "#a9844b");
+    g.fillStyle = gr; g.beginPath(); g.arc(0, y, mr, 0, TAU); g.fill();
+    g.fillStyle = "rgba(120,90,45,.35)";
+    for (const [dx, dy, rr] of [[-.3, -.2, .18], [.25, .1, .14], [-.05, .35, .1], [.35, -.35, .08]]){ g.beginPath(); g.arc(dx * mr, y + dy * mr, rr * mr, 0, TAU); g.fill(); }
+  }
+  return tex(c);
+}
+
+function stripesTexture(dark = .55){
+  const S = 1024, [c, g] = cnv(S);
+  g.fillStyle = "#fff"; g.fillRect(0, 0, S, S);
+  g.save(); g.translate(S / 2, S / 2); g.rotate(-.55);
+  for (let x = -S; x < S; x += 70){
+    const gr = g.createLinearGradient(x, 0, x + 70, 0);
+    gr.addColorStop(0, `rgba(0,0,0,${dark * .1})`); gr.addColorStop(.45, "rgba(255,255,255,0)"); gr.addColorStop(.55, "rgba(0,0,0,0)"); gr.addColorStop(1, `rgba(0,0,0,${dark * .45})`);
+    g.fillStyle = gr; g.fillRect(x, -S, 70, 2 * S);
+  }
+  g.restore();
+  const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+
+function perlageTexture(){
+  const S = 1024, [c, g] = cnv(S); g.fillStyle = "#cfcfcf"; g.fillRect(0, 0, S, S);
+  const r = 46;
+  for (let y = 0; y < S + r; y += r * 1.1) for (let x = 0; x < S + r; x += r * 1.1){
+    const gr = g.createRadialGradient(x - r * .2, y - r * .2, 2, x, y, r);
+    gr.addColorStop(0, "#ffffff"); gr.addColorStop(.6, "#cfcfcf"); gr.addColorStop(.92, "#9a9a9a"); gr.addColorStop(1, "#bdbdbd");
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  }
+  const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t;
+}
+
+function rotorTexture(){
+  const S = 1024, [c, g] = cnv(S);
+  g.drawImage(stripesTexture(.7).image, 0, 0);
+  g.fillStyle = "rgba(90,60,25,.55)"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = `600 ${S * .085}px "Cormorant Garamond"`; g.letterSpacing = `${S * .02}px`;
+  g.fillText("NGUYỆT", S / 2, S * (.5 - .5 / 1.6 * .95));       // tâm chữ ở y = .5 (thế giới) trên rotor
+  g.font = `500 ${S * .026}px Epilogue`; g.letterSpacing = `${S * .012}px`;
+  g.fillText("ATELIER · TỰ ĐỘNG", S / 2, S * (.5 - .5 / 1.6 * .62));
+  const t = tex(c); t.repeat.set(-1 / 1.6, 1 / 1.6); t.offset.set(.5, .5); return t;   // lật ngang: chữ đọc xuôi khi nhìn qua nắp đáy
+}
+
+function leatherTexture(){
+  const W = 512, H = 2048, [c, g] = cnv(W, H);
+  g.fillStyle = "#2a1c16"; g.fillRect(0, 0, W, H);
+  let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 9000; i++){ g.fillStyle = `rgba(${rnd() > .5 ? "255,230,200" : "0,0,0"},${.03 + rnd() * .05})`; g.fillRect(rnd() * W, rnd() * H, 2 + rnd() * 4, 2 + rnd() * 3); }
+  g.strokeStyle = "#b8976a"; g.lineWidth = 6; g.setLineDash([22, 16]);
+  for (const x of [34, W - 34]){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  return tex(c);
+}
+
+/* ---------- vật liệu ---------- */
+const PM = o => new THREE.MeshPhysicalMaterial(Object.assign({side:THREE.DoubleSide}, o));
+const M = {
+  steel:   PM({color:0xe4e4e8, metalness:1, roughness:.12}),
+  brushed: PM({color:0xd8d9de, metalness:1, roughness:.2}),
+  gold:    PM({color:0xe2bd84, metalness:1, roughness:.18}),
+  goldStr: PM({color:0xd9b47c, metalness:1, roughness:.3, map:rotorTexture()}),
+  rhodium: PM({color:0xc9ccd2, metalness:1, roughness:.26, map:perlageTexture()}),
+  bridge:  PM({color:0xd0d3d8, metalness:1, roughness:.24, map:(() => { const t = stripesTexture(); t.repeat.set(2, 2); return t; })()}),
+  blue:    PM({color:0x2c55b5, metalness:1, roughness:.22}),
+  ruby:    PM({color:0xb5112f, metalness:.1, roughness:.08, clearcoat:1, clearcoatRoughness:.05}),
+  glassBack: PM({color:0x9aa4b8, metalness:0, roughness:.02, transparent:true, opacity:.16, envMapIntensity:1.2, depthWrite:false, side:THREE.FrontSide}),
+  glass:   PM({color:0xffffff, metalness:0, roughness:0, transmission:1, thickness:.05, ior:1.52, specularIntensity:1, side:THREE.FrontSide}),
+  dial:    PM({map:dialTexture(), metalness:.5, roughness:.32, clearcoat:.5, clearcoatRoughness:.2, alphaTest:.5}),
+  moon:    PM({map:moonTexture(), metalness:.35, roughness:.35}),
+  leather: PM({map:leatherTexture(), roughness:.62, metalness:0, sheen:.4, sheenColor:new THREE.Color(0x8a6a50)}),
+};
+
+const mesh = (g, m, cast = true) => { const o = new THREE.Mesh(g, m); o.castShadow = cast; o.receiveShadow = true; return o; };
+const lathe = (pts, seg = 180) => { const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg); g.rotateX(Math.PI / 2); return g; };
+const extrude = (shape, depth, bevel = .003) => new THREE.ExtrudeGeometry(shape, {depth, bevelEnabled:true, bevelThickness:bevel, bevelSize:bevel, bevelSegments:2, curveSegments:24});
+const cylZ = (r, h, seg = 64) => { const g = new THREE.CylinderGeometry(r, r, h, seg); g.rotateX(Math.PI / 2); return g; };
+
+function gearShape(R, n, opt = {}){
+  const {tooth = .028, hole = .025, spokes = 5, rim = .045} = opt, r0 = R - tooth, s = new THREE.Shape();
+  for (let i = 0; i < n; i++){
+    const a = k => (i + k) / n * TAU, P = (r, k) => [Math.cos(a(k)) * r, Math.sin(a(k)) * r];
+    const pts = [P(r0, 0), P(r0, .18), P(R, .3), P(R, .52), P(r0, .66)];
+    pts.forEach((p, j) => (i === 0 && j === 0) ? s.moveTo(...p) : s.lineTo(...p));
+  }
+  s.closePath();
+  const h = new THREE.Path(); h.absarc(0, 0, hole, 0, TAU, true); s.holes.push(h);
+  if (spokes > 0 && R > .1){
+    const ri = hole * 2.6, ro = r0 - rim, sw = .16;
+    for (let k = 0; k < spokes; k++){
+      const a1 = k / spokes * TAU + sw, a2 = (k + 1) / spokes * TAU - sw, p = new THREE.Path();
+      p.absarc(0, 0, ro, a1, a2, false); p.absarc(0, 0, ri, a2, a1, true); s.holes.push(p);
+    }
+  }
+  return s;
+}
+function barShape(x1, y1, x2, y2, w){
+  const a = Math.atan2(y2 - y1, x2 - x1), s = new THREE.Shape();
+  s.absarc(x1, y1, w / 2, a + Math.PI / 2, a + Math.PI * 1.5, false);
+  s.absarc(x2, y2, w / 2, a - Math.PI / 2, a + Math.PI / 2, false);
+  s.closePath(); return s;
+}
+
+/* ---------- dựng đồng hồ: trục đồng hồ là +z, 12 giờ là +y ---------- */
+const flipG = new THREE.Group(), tiltG = new THREE.Group(); scene.add(flipG); flipG.add(tiltG);
+const parts = {};   // tên -> {g, z0, dz, delay, rim, cx, cy}
+function part(name, z0, dz, delay, rimR, cx = 0, cy = 0){ const g = new THREE.Group(); g.position.set(cx, cy, z0); tiltG.add(g); parts[name] = {g, z0, dz, delay, rim:rimR, cx, cy}; return g; }
+
+// vỏ giữa, tai, núm
+const caseG = part("case", 0, 0, 0, 1.0);
+caseG.add(mesh(lathe([[.84, -.30], [.93, -.30], [.985, -.26], [1.0, -.18], [1.0, .06], [.985, .11], [.95, .135], [.84, .135], [.84, -.30]]), M.steel));
+for (const sx of [-1, 1]) for (const sy of [-1, 1]){
+  const l = mesh(new RoundedBoxGeometry(.15, .42, .2, 4, .05), M.steel); l.position.set(sx * .5, sy * .93, -.08); l.rotation.x = -sy * .3; caseG.add(l);
+}
+{
+  const cg = new THREE.CylinderGeometry(.118, .118, .17, 192, 1), p = cg.attributes.position;
+  for (let i = 0; i < p.count; i++){
+    const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z); if (r < .1) continue;
+    const a = Math.atan2(z, x), k = 1 + .045 * (.5 + .5 * Math.cos(a * 36));
+    p.setX(i, x / r * .112 * k); p.setZ(i, z / r * .112 * k);
+  }
+  cg.computeVertexNormals(); cg.rotateZ(Math.PI / 2);
+  const crown = mesh(cg, M.steel); crown.position.set(1.085, 0, -.07); caseG.add(crown);
+  const stem = mesh(new THREE.CylinderGeometry(.055, .055, .12, 48).rotateZ(Math.PI / 2), M.steel); stem.position.set(.99, 0, -.07); caseG.add(stem);
+  const cap = mesh(new THREE.CylinderGeometry(.045, .045, .014, 48).rotateZ(Math.PI / 2), M.gold); cap.position.set(1.172, 0, -.07); caseG.add(cap);
+}
+// vành bezel, kính
+part("bezel", 0, 2.55, .05, .97).add(mesh(lathe([[.83, .13], [.965, .13], [.975, .17], [.94, .225], [.86, .245], [.83, .24], [.83, .13]]), M.steel));
+part("crystal", 0, 3.0, 0, .835).add(mesh(lathe([[0, .262], [.4, .256], [.7, .24], [.835, .226], [.835, .2], [0, .2]], 160), M.glass, false));
+// kim
+const handShape = (L, w, tail) => { const s = new THREE.Shape(); s.moveTo(0, -tail); s.lineTo(w, 0); s.lineTo(w * .45, L * .92); s.lineTo(0, L); s.lineTo(-w * .45, L * .92); s.lineTo(-w, 0); s.closePath(); return s; };
+const hourG = part("hour", .082, 2.05, .1, .45), minG = part("minute", .092, 2.15, .1, .66), secG = part("second", .103, 2.25, .1, .74);
+hourG.add(mesh(extrude(handShape(.44, .045, .07), .006), M.gold));
+minG.add(mesh(extrude(handShape(.66, .036, .08), .006), M.gold));
+{
+  const s = new THREE.Shape(); s.moveTo(-.006, -.2); s.lineTo(.006, -.2); s.lineTo(.004, .74); s.lineTo(-.004, .74); s.closePath();
+  secG.add(mesh(extrude(s, .004, .002), M.gold));
+  const cw = mesh(cylZ(.03, .008), M.gold); cw.position.set(0, -.16, .003); secG.add(cw);
+  const hub = mesh(cylZ(.032, .02), M.gold); hub.position.z = .006; secG.add(hub);
+}
+// mặt số, cọc số đính
+const dialG = part("dial", .06, 1.6, .15, DR);
+dialG.add(mesh(new THREE.CircleGeometry(DR, 160), M.dial, false));
+for (let i = 0; i < 12; i++){
+  const a = i / 12 * TAU, isTop = i === 0;
+  for (const off of isTop ? [-.03, .03] : [0]){
+    const ix = mesh(new RoundedBoxGeometry(.036, i === 6 ? .08 : .13, .024, 2, .008), M.gold);
+    const r = i === 6 ? .735 : .69;
+    ix.position.set(Math.sin(a) * r + Math.cos(a) * off, Math.cos(a) * r - Math.sin(a) * off, .012); ix.rotation.z = -a; dialG.add(ix);
+  }
+}
+// đĩa tuần trăng (sau mặt số)
+const moonG = part("moon", .045, 1.2, .2, .34, 0, MW.cy);
+const moonDisc = mesh(new THREE.CircleGeometry(.34, 120), M.moon, false); moonG.add(moonDisc);
+// cụm bánh răng mặt trước bộ máy (module tuần trăng)
+const gearsG = part("gears", .008, .85, .25, .62);
+const GEARS = [];
+function addGear(g, R, n, x, y, z, mat, dir, opt){
+  const m = mesh(extrude(gearShape(R, n, opt), .018, .0025), mat); m.position.set(x, y, z); g.add(m);
+  const j = mesh(cylZ(.022, .012, 32), M.ruby); j.position.set(x, y, z + .022); g.add(j);
+  GEARS.push({m, n, dir}); return m;
+}
+addGear(gearsG, .26, 48, -.28, .18, 0, M.gold, 1);
+addGear(gearsG, .17, 32, .096, .317, 0, M.gold, -1);
+addGear(gearsG, .20, 40, .266, .023, 0, M.gold, 1);
+addGear(gearsG, .12, 24, .121, -.228, 0, M.gold, -1, {spokes:4});
+addGear(gearsG, .09, 18, -.36, -.22, 0, M.steel, 1, {spokes:0});
+// mâm bộ máy
+const plateG = part("plate", -.03, .5, .3, .80);
+plateG.add(mesh(cylZ(.80, .05, 160), M.rhodium));
+// mặt sau bộ máy: cầu cót, cầu bánh xe, bánh lắc
+const backG = part("back", -.075, .2, .3, .72);
+{
+  const s = new THREE.Shape(); s.absarc(-.24, .12, .4, 0, TAU, false);
+  const b1 = mesh(extrude(s, .022), M.bridge); b1.position.z = -.025; backG.add(b1);
+  const b2 = mesh(extrude(barShape(-.15, -.52, .5, .32, .16), .022), M.bridge); b2.position.z = -.025; backG.add(b2);
+  const ratchet = mesh(extrude(gearShape(.22, 72, {tooth:.016, spokes:0, hole:.03}), .014, .002), M.steel); ratchet.position.set(-.24, .12, -.045); backG.add(ratchet);
+  GEARS.push({m:ratchet, n:72, dir:-1, slow:.25});
+  for (const [x, y] of [[-.24, .12], [-.52, .32], [.02, .42], [-.15, -.52], [.5, .32]]){
+    const sc = mesh(cylZ(.032, .016, 32), M.blue); sc.position.set(x, y, -.05); backG.add(sc);
+    const slot = mesh(new THREE.BoxGeometry(.05, .008, .006), new THREE.MeshStandardMaterial({color:0x0a0f1e})); slot.position.set(x, y, -.0585); slot.rotation.z = x * 3; backG.add(slot);
+  }
+  // bánh lắc
+  const bal = new THREE.Group(); bal.position.set(.42, -.28, -.03); backG.add(bal);
+  const ring = mesh(new THREE.TorusGeometry(.16, .014, 16, 96), M.gold); bal.add(ring);
+  for (let k = 0; k < 3; k++){ const sp = mesh(new THREE.BoxGeometry(.32, .014, .008), M.gold); sp.rotation.z = k / 3 * Math.PI; bal.add(sp); }
+  const pts = []; for (let i = 0; i <= 400; i++){ const a = i / 400 * TAU * 9, r = .03 + i / 400 * .1; pts.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, -.012)); }
+  bal.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 800, .0025, 6), M.blue));
+  const bj = mesh(cylZ(.02, .012, 24), M.ruby); bj.position.z = -.02; bal.add(bj);
+  parts.back.balance = bal;
+  const cock = mesh(extrude(barShape(.42, -.28, .66, .1, .1), .02), M.bridge); cock.position.z = -.07; backG.add(cock);
+}
+// rotor lên cót
+const rotorG = part("rotor", -.17, -.75, .35, .8);
+{
+  const s = new THREE.Shape(); s.absarc(0, 0, .8, 0, Math.PI, false); s.absarc(0, 0, .2, Math.PI, 0, true); s.closePath();
+  rotorG.add(mesh(extrude(s, .03), M.goldStr));
+  const hub = mesh(cylZ(.14, .04, 64), M.steel); hub.position.z = .015; rotorG.add(hub);
+  const hj = mesh(cylZ(.03, .045, 24), M.ruby); hj.position.z = .02; rotorG.add(hj);
+}
+// nắp đáy lộ máy
+const backC = part("caseback", 0, -1.25, .4, .86);
+backC.add(mesh(lathe([[.73, -.30], [.88, -.30], [.865, -.33], [.82, -.355], [.73, -.355], [.73, -.30]]), M.brushed));
+{ const w = mesh(cylZ(.735, .02, 120), M.glassBack, false); w.position.z = -.345; backC.add(w); }
+// dây da (hai nửa, uốn theo cổ tay)
+function strapGeo(sign){
+  const L = 2.5, Rw = 1.35, Y0 = 1.0, Z0 = -.1, g = new THREE.BoxGeometry(.82, .055, 1, 6, 1, 90), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++){
+    const x = p.getX(i), th = p.getY(i), s = (p.getZ(i) + .5) * L, f = s / Rw;
+    const y = Y0 + (Rw + th) * Math.sin(f), z = Z0 - Rw + (Rw + th) * Math.cos(f);
+    p.setXYZ(i, x * (1 - .16 * s / L), sign * y, z);
+  }
+  g.computeVertexNormals(); return g;
+}
+const straps = [1, -1].map(sign => { const g = new THREE.Group(); g.add(mesh(strapGeo(sign), M.leather)); tiltG.add(g); return {g, sign}; });
+
+/* ---------- kịch bản máy quay theo t ----------
+   rx, ry, rz: góc nghiêng đồng hồ; d: khoảng cách máy quay; tx,ty,tz: điểm nhìn (toạ độ đồng hồ);
+   e: mức tách lớp 0..1; flip: số vòng lật quanh trục đứng; ox, oy: dời khung hình (tỉ lệ khung) */
+const BASE = {rx:0, ry:0, rz:0, d:5, tx:0, ty:0, tz:0, e:0, flip:0, ox:0, oy:0};
+const KD = [
+  {t:0,   rx:-.42, ry:-.55, rz:.2,  d:5.6, ox:.17, oy:.01},
+  {t:.10, rx:-.30, ry:-.38, rz:.14, d:4.6},
+  {t:.22, rx:-.12, ry:-1.22, rz:.05, d:3.7, tx:.5, ox:-.13},
+  {t:.30, rx:-.08, ry:-1.34, rz:.02, d:3.4, tx:.55},
+  {t:.39, rx:-1.0, ry:-.25, rz:.3, d:7.4, tx:0, tz:1.0, e:.12, ox:-.03},
+  {t:.48, rx:-1.12, ry:-.38, rz:.32, d:9.0, tz:1.25, e:1},
+  {t:.56, rx:-1.12, ry:-.62, rz:.32, d:9.0},
+  {t:.66, rx:-.06, ry:-.08, rz:0, d:1.55, ty:-.45, tz:.06, e:0, ox:.13},
+  {t:.73, rx:-.04, ry:.02, d:1.4},
+  {t:.82, rx:-.25, ry:-.40, rz:-.12, d:4.3, ty:0, tz:0, flip:.5, ox:-.17},
+  {t:.89, rx:-.22, ry:-.25, rz:-.10, d:4.0},
+  {t:1,   rx:-.45, ry:-.45, rz:.18, d:7.0, flip:1, ox:0, oy:.19},
+];
+// điện thoại: khung dọc, đồng hồ ở nửa trên, chữ ở nửa dưới
+const KM = [
+  {t:0,   rx:-.42, ry:-.55, rz:.2,  d:9.0, oy:.14},
+  {t:.10, d:7.6},
+  {t:.22, rx:-.12, ry:-1.22, rz:.05, d:5.6, tx:.62},
+  {t:.30, rx:-.08, ry:-1.34, rz:.02, d:5.0, tx:.7},
+  {t:.39, rx:-1.0, ry:-.12, rz:.12, d:11, tx:0, tz:1.0, e:.12, oy:.08},
+  {t:.48, rx:-1.12, ry:-.18, rz:.1, d:12.5, e:1},
+  {t:.56, rx:-1.12, ry:-.38, rz:.1, d:12.5},
+  {t:.66, rx:-.06, ry:-.08, rz:0, d:2.4, ty:-.45, tz:.06, e:0, oy:.12},
+  {t:.73, rx:-.04, ry:.02, d:2.2},
+  {t:.82, rx:-.25, ry:-.40, rz:-.12, d:7.4, ty:0, tz:0, flip:.5, oy:.14},
+  {t:.89, rx:-.22, ry:-.25, rz:-.10, d:7.0},
+  {t:1,   rx:-.45, ry:-.45, rz:.18, d:8.6, flip:1, oy:.16},
+];
+function fill(keys){ let prev = {...BASE}; return keys.map(k => (prev = {...prev, ...k})); }
+const KEYS = {desk:fill(KD), mob:fill(KM)};
+function pose(t, v){
+  const K = KEYS[v]; let i = 0; while (i < K.length - 2 && t > K[i + 1].t) i++;
+  const a = K[i], b = K[i + 1], f = sm((t - a.t) / (b.t - a.t)), o = {};
+  for (const k in BASE) o[k] = lerp(a[k], b[k], f);
+  return o;
+}
+const track = (pts, t) => { let i = 0; while (i < pts.length - 2 && t > pts[i + 1][0]) i++; const [ta, va] = pts[i], [tb, vb] = pts[i + 1]; return lerp(va, vb, sm((t - ta) / (tb - ta))); };
+
+let W = 1600, H = 900, VAR = "desk";
+function setSize(w, h, v){
+  W = w; H = h; VAR = v;
+  renderer.setSize(w, h, false); out.width = w; out.height = h;
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+
+function apply(t){
+  const P = pose(t, VAR);
+  flipG.rotation.y = P.flip * TAU;
+  tiltG.rotation.set(P.rx, P.ry, P.rz);
+  for (const n in parts){ const p = parts[n], k = sm((P.e - p.delay) / .6); p.g.position.z = p.z0 + p.dz * k; }
+  const so = sm(P.e * 1.6);
+  for (const s of straps){ s.g.position.set(0, s.sign * 3.4 * so, -1.4 * so); }
+  // thời gian chạy theo cuộn
+  const secs = 32 + t * 150, mins = 9.2 + t * 4, hrs = 10 + mins / 60;
+  secG.rotation.z = -secs / 60 * TAU; minG.rotation.z = -mins / 60 * TAU; hourG.rotation.z = -hrs / 12 * TAU;
+  for (const g of GEARS) g.m.rotation.z = t * TAU * 2.4 * (48 / g.n) * g.dir * (g.slow || 1);
+  parts.back.balance.rotation.z = Math.sin(t * TAU * 9) * 1.4;
+  rotorG.rotation.z = .5 + TAU * 1.25 * sm((t - .74) / .18);
+  moonDisc.rotation.z = track([[0, .28], [.58, .28], [.74, -.34], [1, -.34]], t);
+  scene.environmentRotation.set(0, -.5 + t * 1.5, 0);
+  M.glass.envMapIntensity = lerp(1, .3, sm(P.e * 1.5));   // kính bay ra thì bớt lóa
+  scene.updateMatrixWorld(true);
+  const target = tiltG.localToWorld(new THREE.Vector3(P.tx, P.ty, P.tz));
+  camera.position.copy(target).add(new THREE.Vector3(0, 0, P.d)); camera.lookAt(target);
+  camera.setViewOffset(W, H, -P.ox * W, P.oy * H, W, H);
+  return P;
+}
+
+// điểm neo chú thích: điểm trên vành mỗi bộ phận nằm xa nhất về bên phải màn hình
+const LABELED = ["crystal", "bezel", "minute", "dial", "moon", "gears", "plate", "back", "rotor", "caseback"];
+function anchors(){
+  const o = {}, v = new THREE.Vector3();
+  for (const n of LABELED){
+    const p = parts[n]; let best = null;
+    for (let i = 0; i < 32; i++){
+      const a = i / 32 * TAU;
+      v.set(Math.cos(a) * p.rim, Math.sin(a) * p.rim, 0); p.g.localToWorld(v); v.project(camera);
+      if (!best || v.x > best[0]) best = [v.x, v.y];
+    }
+    o[n] = [+((best[0] + 1) / 2).toFixed(4), +((1 - best[1]) / 2).toFixed(4)];
+  }
+  v.set(0, 0, 0); tiltG.localToWorld(v); v.project(camera);
+  o.center = [+((v.x + 1) / 2).toFixed(4), +((1 - v.y) / 2).toFixed(4)];
+  return o;
+}
+
+function composite(an){
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = "#0F0E0D"; ctx.fillRect(0, 0, W, H);
+  const cx = an.center[0] * W, cy = an.center[1] * H, gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .5);
+  gr.addColorStop(0, "rgba(201,166,107,.10)"); gr.addColorStop(.5, "rgba(201,166,107,.03)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(gl, 0, 0);
+  const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.hypot(W, H) * .6);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)");
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+}
+
+function frame(t){ apply(t); renderer.render(scene, camera); const an = anchors(); composite(an); return an; }
+
+/* ---------- xem thử ---------- */
+function preview(){
+  const v = $("#v").value, t = +$("#t").value;
+  if (v !== VAR || W !== (v === "desk" ? 1280 : 540)) setSize(v === "desk" ? 1280 : 540, v === "desk" ? 720 : 960, v);
+  frame(t); $("#lab").textContent = "t=" + t.toFixed(3);
+}
+$("#t").addEventListener("input", preview); $("#v").addEventListener("change", preview);
+
+/* ---------- xuất ----------
+   R.run({v:"desk", n:150, w:1600, h:900, ss:2}): dựng ở w*ss x h*ss, gửi PNG lên server; Python thu nhỏ và nén WebP.
+   R.still({name, v, t, w, h, ss, over:{...}}): ảnh tĩnh cho phần tạp chí. */
+const R = window.R = {status:"idle", done:0, total:0,
+  async run({v = "desk", n = 150, w = 1600, h = 900, ss = 2}){
+    R.status = "running"; R.done = 0; R.total = n; setSize(w * ss, h * ss, v);
+    const moc = [];
+    for (let i = 0; i < n; i++){
+      const an = frame(i / (n - 1)); moc.push(an);
+      const blob = await new Promise(r => out.toBlob(r, "image/png"));
+      await fetch(`/luu?dir=${v}&name=${String(i + 1).padStart(4, "0")}.png`, {method:"POST", body:blob});
+      R.done = i + 1;
+    }
+    await fetch(`/json?name=moc-${v}.json`, {method:"POST", body:JSON.stringify({n, w, h, moc})});
+    R.status = "done"; return n;
+  },
+  async still({name, v = "desk", t = 0, w = 1200, h = 1500, ss = 2, over = {}}){
+    setSize(w * ss, h * ss, v);
+    const K = KEYS[v], saved = K.map(k => ({...k}));
+    K.forEach(k => Object.assign(k, over));      // ép tư thế riêng cho ảnh tĩnh
+    frame(t); K.forEach((k, i) => Object.assign(k, saved[i]));
+    const blob = await new Promise(r => out.toBlob(r, "image/png"));
+    await fetch(`/luu?dir=still&name=${name}.png`, {method:"POST", body:blob}); return name;
+  },
+  frame, setSize, pose,
+};
+setSize(1280, 720, "desk"); preview();
+window.__ready = true;
+</script>
+</body>
+</html>

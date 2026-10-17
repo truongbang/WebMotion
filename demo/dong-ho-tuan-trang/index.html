@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nguyệt 29,5 | Đồng hồ cơ tuần trăng (trang demo)</title>
+<meta name="description" content="Trang demo: video 3D đồng hồ cơ tua theo thanh cuộn, kiểu tạp chí sang. Thương hiệu và sản phẩm hư cấu.">
+<!-- TỜ ĐỊNH HƯỚNG
+  Brief: đồng hồ cơ tự động có ô tuần trăng, thương hiệu hư cấu "Nguyệt" (không phải thương hiệu thật, không phải của người dùng).
+    Người xem: người thích đồng hồ cơ; 5 giây đầu phải thấy "chậm, hiếm, đáng ngắm".
+    Thông số: sản phẩm hư cấu, chỉ mô tả đúng những gì có trong mô hình 3D; số đo, chống nước, giá: Cần xác nhận lại (không ghi).
+    Câu chuyện 7 nhịp cuộn: mở màn, mặt số, núm vặn, tách lớp, tuần trăng, nắp đáy, kêu gọi.
+  Style gốc: 03 Tạp chí sang, bảng "Đen ngọc trai". Biến tấu: nền video 3D tua theo cuộn kiểu Apple (chuỗi ảnh vẽ lên canvas),
+    chú thích tạp chí bám theo từng bộ phận khi tách lớp, đánh số chương I đến VI như số trang.
+  Họa tiết riêng: tuần trăng. Ô cửa trăng trên mặt số, chương đánh số La Mã, con số 29,5 (ngày của một tuần trăng),
+    kim giây chạy theo thanh cuộn: cuộn là thời gian trôi.
+  3 màu: nền #0F0E0D, chữ #F3EEE6, nhấn vàng đồng #C9A66B (chỉ đường kẻ, chữ nhỏ, một từ nghiêng).
+  2 font: Cormorant Garamond (tiêu đề, có tiếng Việt), Epilogue (nội dung, có tiếng Việt).
+  Nhịp chuyển động: chậm, không nảy; Lenis lerp .07, scrub .6; chữ hiện mờ dần, dịch 24px; ảnh tạp chí kéo clipPath + scale 1.12 về 1.
+  Video: dựng bằng Three.js (dung-video/dung-canh.html), xuất PNG gấp đôi, thu nhỏ và nén WebP (dung-video/ma-hoa.py).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F0E0D; --surface:#1B1917; --text:#F3EEE6; --muted:rgba(243,238,230,.72); --accent:#C9A66B; --line:rgba(243,238,230,.16);
+  --f-head:"Cormorant Garamond", Georgia, serif; --f-body:"Epilogue", system-ui, sans-serif;
+  --s1:13px; --s2:clamp(17px,1.1vw,19px); --s3:clamp(40px,3.8vw,60px); --s4:clamp(52px,7.4vw,118px);
+  --sp1:8px; --sp2:16px; --sp3:24px; --sp4:40px; --sp5:64px; --sp6:104px; --sec:clamp(104px,14vw,200px);
+  --gutter:clamp(16px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);overflow-x:clip}
+body{background:var(--bg);color:var(--text);font:300 var(--s2)/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.loading{overflow:hidden}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+h1,h2,h3{font-family:var(--f-head);font-weight:400;line-height:1.1;text-wrap:balance;letter-spacing:-.005em}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+p{text-wrap:pretty;max-width:42ch}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.cap{font:500 var(--s1)/1.4 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+
+/* nav mảnh, logo giữa */
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:calc(18px + env(safe-area-inset-top)) var(--gutter) 18px;background:linear-gradient(rgba(15,14,13,.7),rgba(15,14,13,0))}
+nav{transition:background .5s}
+nav.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{font:500 22px/1 var(--f-head);letter-spacing:.42em;margin-right:-.42em;text-decoration:none}
+nav .l,nav .r{font:400 var(--s1)/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+nav .r{justify-self:end;border-bottom:1px solid var(--accent);padding-bottom:6px;color:var(--text)}
+
+/* ---------- phim: canvas ghim, chữ đè từng chặng ---------- */
+#film{position:relative;height:1000vh}
+.stage{position:sticky;top:0;height:100dvh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.chap{position:absolute;z-index:3;max-width:min(30rem,40vw);visibility:hidden;opacity:0;--tx:0px;--dy:24px;transform:translate(var(--tx),var(--dy))}
+.chap h1{font-size:var(--s4)}
+.chap h2{font-size:var(--s3);margin:var(--sp2) 0 var(--sp3)}
+.chap .ln{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em}
+.chap .ln>span{display:block}
+.chap p{color:var(--muted)}
+.chap .rule{display:block;width:var(--sp5);height:1px;background:var(--accent);margin-top:var(--sp3)}
+.at-l{left:var(--gutter);bottom:clamp(64px,13vh,140px)}
+.at-r{right:var(--gutter);bottom:clamp(64px,13vh,140px)}
+.at-lt{left:var(--gutter);top:22vh}
+.at-c{left:50%;bottom:clamp(40px,8vh,96px);--tx:-50%;text-align:center;max-width:44rem}
+.at-c p{margin:0 auto}
+#c0{max-width:min(40rem,48vw)}
+#c0 p{margin-top:var(--sp3)}
+.hint{display:flex;align-items:center;gap:var(--sp2);margin-top:var(--sp4)}
+.hint i{display:block;width:1px;height:40px;background:linear-gradient(var(--accent),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.btn{display:inline-block;margin-top:var(--sp4);padding:16px 28px;border:1px solid var(--accent);font:400 var(--s1)/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .4s,color .4s}
+.btn:hover{background:var(--accent);color:var(--bg)}
+/* chương macro tuần trăng: phủ tối mép trái để chữ đọc được trên ảnh cận */
+.shade{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(15,14,13,.88),rgba(15,14,13,.55) 38%,rgba(15,14,13,0) 62%)}
+/* chú thích bám bộ phận */
+#notes{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden}
+#notes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#notes line{stroke:var(--accent);stroke-width:1;opacity:.75}
+#notes circle{fill:var(--accent)}
+#notes .lb{position:absolute;left:0;top:0;white-space:nowrap;font:400 var(--s1)/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
+#notes .lb b{font:italic 400 var(--s2)/1 var(--f-head);letter-spacing:0;color:var(--accent);margin-right:10px;text-transform:none}
+/* thước chương bên phải như số trang tạp chí */
+.rail{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);z-index:3;display:grid;gap:14px;justify-items:end}
+.rail span{font:italic 400 var(--s2)/1 var(--f-head);color:var(--muted);opacity:.45;transition:opacity .5s,color .5s}
+.rail span.on{opacity:1;color:var(--accent)}
+
+/* ---------- các mục tạp chí ---------- */
+main{position:relative;z-index:2}
+.sec{padding:var(--sec) var(--gutter)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.4vw,40px);align-items:end}
+.frame{overflow:hidden;background:var(--surface)}
+.frame img{width:100%;height:100%;object-fit:cover}
+figcaption{margin-top:var(--sp2);font:400 var(--s1)/1.5 var(--f-body);letter-spacing:.06em;color:var(--muted)}
+figcaption b{font-weight:500;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-right:12px}
+.essay h2{font-size:var(--s3);margin:var(--sp2) 0 var(--sp4)}
+.essay p+p{margin-top:var(--sp3)}
+.drop::first-letter{float:left;font:400 5.4em/.8 var(--f-head);color:var(--accent);padding:.08em .1em 0 0}
+#tap-chi figure{grid-column:1 / span 7;aspect-ratio:4/5}
+#tap-chi .essay{grid-column:9 / span 4;padding-bottom:var(--sp6)}
+#chi-tiet{padding-top:0}
+#chi-tiet .a{grid-column:2 / span 4;align-self:start}
+#chi-tiet .a .frame{aspect-ratio:4/5}
+#chi-tiet .essay{grid-column:7 / span 5;align-self:center;padding:var(--sp6) 0}
+#chi-tiet .b{grid-column:6 / span 6;margin-top:var(--sp5)}
+#chi-tiet .b .frame{aspect-ratio:4/5;max-height:92vh;width:100%}
+.title-row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp3);border-bottom:1px solid var(--line);padding-bottom:var(--sp3);margin-bottom:var(--sp5)}
+.title-row h2{font-size:var(--s3)}
+#thong-so .grid{align-items:start}
+#thong-so .cover{grid-column:1 / span 5}
+#thong-so .cover .frame{aspect-ratio:1}
+#thong-so dl{grid-column:7 / span 6;display:grid;grid-template-columns:minmax(8rem,1fr) 2fr}
+#thong-so dt,#thong-so dd{padding:var(--sp3) 0;border-bottom:1px solid var(--line)}
+#thong-so dt{font:500 var(--s1)/1.9 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+#thong-so .note{grid-column:7 / span 6;margin-top:var(--sp3);font-size:var(--s1);letter-spacing:.04em;color:var(--muted);max-width:none}
+#lich{position:relative;min-height:100dvh;display:grid;align-content:center;overflow:hidden;border-top:1px solid var(--line)}
+#lich .bg{position:absolute;inset:0 0 0 38%}
+#lich .bg img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+#lich .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),rgba(15,14,13,0) 30%)}
+#lich .in{position:relative;max-width:min(40rem,52vw)}
+#lich h2{font-size:var(--s4);margin-top:var(--sp3);max-width:11ch}
+#lich p{margin-top:var(--sp3)}
+footer{padding:var(--sp5) var(--gutter) calc(var(--sp5) + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:var(--sp3);flex-wrap:wrap;border-top:1px solid var(--line);font-size:var(--s1);letter-spacing:.06em;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(24px)}
+.clip{clip-path:inset(0 100% 0 0)}
+.clip img{transform:scale(1.12)}
+
+#pre{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:var(--sp3);background:var(--bg)}
+#pre .logo{font:500 28px/1 var(--f-head);letter-spacing:.42em;margin-right:-.42em}
+#pre .bar{width:160px;height:1px;background:var(--line);overflow:hidden}
+#pre .bar i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+
+/* thư viện lỗi hoặc giảm chuyển động: phim thành dãy ảnh tĩnh có chữ, đọc được hết */
+.fail .reveal,.rm .reveal{opacity:1;transform:none}
+.fail .clip,.rm .clip{clip-path:none}.fail .clip img,.rm .clip img{transform:none}
+.rm #film,.fail #film{height:auto}
+.rm .stage,.fail .stage{position:relative;height:auto;overflow:visible;display:grid;gap:var(--sp6);padding:var(--sp6) var(--gutter)}
+.rm #cv,.rm .rail,.rm #notes,.rm .shade,.rm .grain,.fail #cv,.fail .rail,.fail #notes,.fail .shade,.fail .grain{display:none}
+.rm .chap,.fail .chap{position:relative;inset:auto;transform:none;visibility:visible;opacity:1;max-width:46rem;text-align:left}
+.rm .chap img,.fail .chap img{margin-bottom:var(--sp3);width:100%;aspect-ratio:16/9;object-fit:cover}
+.rm .hint,.fail .hint{display:none}
+
+@media (max-width:900px){
+  nav .l{display:none}
+  nav{grid-template-columns:1fr auto}
+  nav .logo{justify-self:start}
+  #film{height:820vh}
+  .chap,#c0{left:16px;right:16px;max-width:none;bottom:calc(20px + env(safe-area-inset-bottom));top:auto;--tx:0px;text-align:left}
+  .over-3d{padding:22px;background:linear-gradient(rgba(15,14,13,.0),rgba(15,14,13,.82) 22%,rgba(15,14,13,.94));margin:0 -16px -20px;padding:56px 22px 26px}
+  .at-c p{margin:0}
+  .rail{display:none}
+  .shade{background:linear-gradient(0deg,rgba(15,14,13,.9),rgba(15,14,13,0) 55%)}
+  .grid{display:block}
+  #tap-chi .essay,#chi-tiet .essay{padding:var(--sp5) 0 0}
+  #chi-tiet .a{width:72%}
+  #chi-tiet .b{margin-top:var(--sp5);margin-left:18%}
+  #thong-so .cover{margin-bottom:var(--sp5)}
+  #thong-so dl{grid-template-columns:7.5rem 1fr}
+  #lich{align-content:end;padding-top:62vh}
+  #lich .bg{left:0;bottom:auto;height:70vh}
+  #lich .bg img{object-position:78% 50%}
+  #lich .bg::after{background:linear-gradient(0deg,var(--bg),rgba(15,14,13,.2) 50%,rgba(15,14,13,0))}
+  .title-row{display:block}
+  .title-row .cap{display:block;margin-top:var(--sp2)}
+}
+</style>
+</head>
+<body class="loading">
+<div id="pre" aria-hidden="true"><span class="logo">NGUYỆT</span><span class="bar"><i id="preBar"></i></span></div>
+<nav aria-label="Điều hướng chính"><a class="l" href="#tap-chi">Ghi chép xưởng</a><a class="logo" href="#top" aria-label="Nguyệt, về đầu trang">NGUYỆT</a><a class="r" href="#lich">Đặt lịch xem</a></nav>
+
+<section id="film" aria-label="Video 3D: đồng hồ Nguyệt 29,5 tua theo thanh cuộn">
+  <div class="stage" id="top">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="shade" id="shade" aria-hidden="true"></div>
+    <div id="notes" aria-hidden="true"><svg id="nsvg"></svg></div>
+
+    <div class="chap at-l over-3d" id="c0" data-f="0">
+      <span class="cap">Số 01 · Mùa thu 2026</span>
+      <h1><span class="ln"><span>Thời gian,</span></span><span class="ln"><span><em>chậm</em> lại.</span></span></h1>
+      <p>Nguyệt 29,5. Đồng hồ cơ tự động có ô tuần trăng, làm cho người vẫn ngước nhìn bầu trời mỗi tối.</p>
+      <div class="hint cap"><i></i>Cuộn để xem</div>
+    </div>
+    <div class="chap at-l over-3d" id="c1" data-f=".1">
+      <span class="cap">I · Mặt số</span>
+      <h2>Màu trời lúc <em>chạng vạng</em></h2>
+      <p>Mặt số xanh đêm vân tia mặt trời, cọc số vàng đính nổi, kim dauphine bắt sáng ở mọi góc nghiêng.</p>
+      <span class="rule"></span>
+    </div>
+    <div class="chap at-r over-3d" id="c2" data-f=".28">
+      <span class="cap">II · Núm vặn</span>
+      <h2>Lên dây bằng <em>tay</em></h2>
+      <p>Núm vặn khía sâu, vặn vài vòng mỗi sáng. Một nghi thức nhỏ trước khi ra khỏi nhà.</p>
+      <span class="rule"></span>
+    </div>
+    <div class="chap at-lt over-3d" id="c3" data-f=".52">
+      <span class="cap">III · Bên trong</span>
+      <h2>Từng lớp, <em>tách</em> rời</h2>
+      <p>Mười lớp chồng lên nhau trong một vỏ thép. Cuộn chậm để xem từng lớp tách ra rồi ráp lại.</p>
+    </div>
+    <div class="chap at-l over-3d" id="c4" data-f=".7">
+      <span class="cap">IV · Tuần trăng</span>
+      <h2>Hai vầng trăng, <em>một</em> vòng quay</h2>
+      <p>Đĩa trăng mang hai mặt trăng, quay hết một vòng sau hai tuần trăng, mỗi tuần trăng chừng 29,5 ngày. Trên ô cửa luôn chỉ thấy một vầng.</p>
+      <span class="rule"></span>
+    </div>
+    <div class="chap at-r over-3d" id="c5" data-f=".86">
+      <span class="cap">V · Nắp đáy</span>
+      <h2>Nhìn <em>xuyên</em> qua lưng</h2>
+      <p>Kính đáy để lộ rotor vàng khắc chữ, cầu máy vân sọc và bánh lắc với dây tóc thép xanh.</p>
+      <span class="rule"></span>
+    </div>
+    <div class="chap at-c over-3d" id="c6" data-f="1">
+      <span class="cap">VI · Nguyệt 29,5</span>
+      <h2>Đeo một tuần trăng trên <em>cổ tay</em>.</h2>
+      <a class="btn" href="#lich">Đặt lịch xem đồng hồ</a>
+    </div>
+
+    <div class="rail" id="rail" aria-hidden="true"><span>I</span><span>II</span><span>III</span><span>IV</span><span>V</span><span>VI</span></div>
+  </div>
+</section>
+
+<main>
+  <section class="sec" id="tap-chi">
+    <div class="grid">
+      <figure class="clip-wrap"><div class="frame clip"><img src="assets/01_o-cua-tuan-trang.webp" alt="Cận cảnh ô cửa tuần trăng trên mặt số xanh đêm, mặt trăng vàng giữa hai bướu che" width="1200" height="1500" loading="lazy"></div>
+        <figcaption><b>Hình 02</b>Ô cửa tuần trăng, nhìn nghiêng dưới đèn xưởng.</figcaption></figure>
+      <div class="essay">
+        <span class="cap reveal">Ghi chép từ xưởng</span>
+        <h2 class="reveal">Một ô cửa nhỏ cho <em>bầu trời</em></h2>
+        <p class="drop reveal">Người xưa chia tháng theo trăng. Ô cửa ở vị trí sáu giờ giữ lại thói quen đó: trăng nhô lên từ bướu phải, đi qua bầu trời xanh đêm rồi lặn sau bướu trái.</p>
+        <p class="reveal muted">Mặt trăng được vẽ tay từng miệng hố, phủ lớp vàng mờ để không chói khi đèn rọi thẳng.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="chi-tiet">
+    <div class="grid">
+      <figure class="a"><div class="frame clip"><img src="assets/02_num-van.webp" alt="Cận cảnh núm vặn khía bằng thép đánh bóng bên hông vỏ" width="1200" height="1500" loading="lazy"></div>
+        <figcaption><b>Hình 03</b>Núm vặn khía, vệt sáng chạy dọc vỏ.</figcaption></figure>
+      <div class="essay">
+        <span class="cap reveal">Chi tiết</span>
+        <h2 class="reveal">Đẹp cả ở <em>mặt sau</em></h2>
+        <p class="reveal">Rotor nửa vành trăng quay theo cổ tay để lên cót. Cầu máy được kẻ sọc, mâm máy chấm vân tròn: những chỗ người đeo hiếm khi thấy vẫn được làm kỹ như mặt số.</p>
+      </div>
+      <figure class="b"><div class="frame clip"><img src="assets/03_bo-may-mat-sau.webp" alt="Bộ máy nhìn qua kính đáy: rotor vàng khắc chữ Nguyệt, bánh lắc và cầu máy vân sọc" width="1200" height="1500" loading="lazy"></div>
+        <figcaption><b>Hình 04</b>Bộ máy qua kính đáy.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="thong-so">
+    <div class="title-row"><h2 class="reveal">Mô tả mẫu</h2><span class="cap reveal">Nguyệt 29,5 · bản demo</span></div>
+    <div class="grid">
+      <figure class="cover"><div class="frame clip"><img src="assets/04_toan-canh.webp" alt="Đồng hồ Nguyệt 29,5 nhìn thẳng từ trên xuống, dây da nâu" width="1200" height="1200" loading="lazy"></div>
+        <figcaption><b>Hình 05</b>Toàn cảnh, nhìn từ trên.</figcaption></figure>
+      <dl class="reveal">
+        <dt>Bộ máy</dt><dd>Cơ tự động, rotor nửa vành</dd>
+        <dt>Chức năng</dt><dd>Giờ, phút, giây, tuần trăng</dd>
+        <dt>Mặt số</dt><dd>Xanh đêm vân tia, cọc số vàng đính nổi</dd>
+        <dt>Vỏ</dt><dd>Thép đánh bóng, kính vòm, nắp đáy lộ máy</dd>
+        <dt>Dây</dt><dd>Da nâu, chỉ khâu màu vàng đồng</dd>
+      </dl>
+      <p class="note reveal">Sản phẩm hư cấu, mô tả theo mô hình 3D của trang demo. Kích thước, độ chống nước, giá: Cần xác nhận lại.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="lich">
+    <div class="bg" aria-hidden="true"><img src="assets/05_dem-trang.webp" alt="" width="1600" height="900" loading="lazy"></div>
+    <div class="in">
+      <span class="cap reveal">Xưởng Nguyệt</span>
+      <h2 class="reveal">Một buổi chiều, <em>một</em> chiếc đồng hồ.</h2>
+      <p class="reveal muted">Hẹn một buổi xem riêng: không vội, có trà, có đèn để soi mặt số.</p>
+      <a class="btn reveal" href="#top">Xem lại từ đầu</a>
+    </div>
+  </section>
+</main>
+<footer><span>Trang demo. Thương hiệu Nguyệt và sản phẩm là hư cấu; hình dựng bằng Three.js.</span><span>Số 01 · Mùa thu 2026</span></footer>
+
+<script>
+/* đường thoát: thư viện hay ảnh lỗi thì sau 5 giây vẫn mở trang */
+setTimeout(function(){var p=document.getElementById('pre');if(p&&!window.__opened){document.documentElement.classList.add('fail');p.remove();document.body.classList.remove('loading');}},5000);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+(function(){
+gsap.registerPlugin(ScrollTrigger);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce) document.documentElement.classList.add("rm");
+
+/* ---------- chuỗi khung hình ----------
+   desk: 150 khung 1600x900 (16:9); mob: 120 khung 720x1280 (9:16). Màn dọc (rộng/cao < .8) dùng bộ mob. */
+const SETS = {desk:{n:150, dir:"assets/khung-desk/"}, mob:{n:120, dir:"assets/khung-mob/"}};
+const pickVar = () => innerWidth / innerHeight < .8 ? "mob" : "desk";
+const cv = $("#cv"), ctx = cv.getContext("2d");
+const st = {p:0};               // tiến độ phim 0..1, chỉ tween lên st
+let V = null, imgs = [], moc = null, dirty = true, loadedFirst = 0, needFirst = 1;
+
+function loadSet(v){
+  V = v; const S = SETS[v]; imgs = new Array(S.n); moc = null; dirty = true;
+  fetch(`assets/moc-${v}.json`).then(r => r.json()).then(j => { if (V === v){ moc = j.moc; dirty = true; } }).catch(() => {});
+  // tải thô trước, mịn sau: bước 16, 8, 4, 2, 1 để cuộn sớm vẫn có khung gần nhất
+  const order = [], seen = new Set();
+  for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < S.n; i += step) if (!seen.has(i)){ seen.add(i); order.push(i); }
+  if (!seen.has(S.n - 1)) order.splice(1, 0, S.n - 1);
+  const first = order.slice(0, Math.ceil(S.n / 16) + 1); needFirst = first.length; loadedFirst = 0;
+  let k = 0, active = 0;
+  const next = () => {
+    while (active < 6 && k < order.length){
+      const i = order[k++], im = new Image(), src = S.dir + String(i + 1).padStart(4, "0") + ".webp"; let tries = 0; active++;
+      im.decoding = "async"; im.src = src;
+      const done = ok => { active--; if (V !== v) return; if (ok) imgs[i] = im; if (first.includes(i)) progress(++loadedFirst / needFirst); dirty = true; next(); };
+      im.onload = () => done(true);
+      im.onerror = () => tries++ < 2 ? setTimeout(() => { im.src = src + "?r=" + tries; }, 400 * tries) : done(false);   // mạng chập chờn: thử lại 2 lần
+    }
+  };
+  next();
+}
+function nearest(i){
+  if (imgs[i]) return i;
+  for (let d = 1; d < imgs.length; d++){ if (imgs[i - d]) return i - d; if (imgs[i + d]) return i + d; }
+  return -1;
+}
+let cw = 0, ch = 0, fit = {s:1, x:0, y:0, w:1, h:1};
+function resize(){
+  const dpr = Math.min(devicePixelRatio || 1, 1.75);
+  cw = cv.width = Math.round(innerWidth * dpr); ch = cv.height = Math.round(innerHeight * dpr);
+  if (pickVar() !== V) loadSet(pickVar());
+  dirty = true;
+}
+function draw(){
+  const S = SETS[V], f = st.p * (S.n - 1), i0 = Math.floor(f), fr = f - i0;
+  const a = nearest(i0); if (a < 0) return;
+  const im = imgs[a], s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+  const w = im.naturalWidth * s, h = im.naturalHeight * s, x = (cw - w) / 2, y = (ch - h) / 2;
+  fit = {x:x / cw, y:y / ch, w:w / cw, h:h / ch};
+  ctx.globalAlpha = 1; ctx.drawImage(im, x, y, w, h);
+  // trộn nhẹ sang khung kế tiếp cho chuyển động liền mạch giữa hai khung
+  if (a === i0 && fr > .02 && imgs[i0 + 1]){ ctx.globalAlpha = fr; ctx.drawImage(imgs[i0 + 1], x, y, w, h); ctx.globalAlpha = 1; }
+}
+
+/* ---------- chú thích bám bộ phận (toạ độ xuất từ bước dựng 3D) ---------- */
+const NOTES = [["crystal", "Kính vòm"], ["bezel", "Vành bezel"], ["minute", "Bộ kim dauphine"], ["dial", "Mặt số vân tia"], ["moon", "Đĩa tuần trăng"],
+  ["gears", "Bánh răng tuần trăng"], ["plate", "Mâm máy vân chấm"], ["back", "Cầu máy, bánh lắc"], ["rotor", "Rotor lên cót"], ["caseback", "Nắp đáy lộ máy"]];
+const MOB_SKIP = new Set(["bezel", "minute", "plate", "back", "gears", "caseback"]);
+const notes = $("#notes"), svg = $("#nsvg");
+const NS = "http://www.w3.org/2000/svg";
+const NE = NOTES.map(([k, txt], i) => {
+  const lb = document.createElement("div"); lb.className = "lb"; lb.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${txt}`; notes.appendChild(lb);
+  const ln = document.createElementNS(NS, "line"), dot = document.createElementNS(NS, "circle"); dot.setAttribute("r", 2.5);
+  svg.append(ln, dot); return {k, lb, ln, dot};
+});
+function placeNotes(){
+  if (!moc || notes.style.visibility !== "visible") return;
+  const S = SETS[V], f = st.p * (S.n - 1), i0 = Math.min(Math.floor(f), S.n - 2), fr = f - i0, A = moc[i0], B = moc[i0 + 1];
+  const W = innerWidth, H = innerHeight, mob = V === "mob";
+  let lastY = -99;
+  const rows = NE.map(n => {
+    const ax = (A[n.k][0] + (B[n.k][0] - A[n.k][0]) * fr), ay = (A[n.k][1] + (B[n.k][1] - A[n.k][1]) * fr);
+    return {n, x:(fit.x + ax * fit.w) * W, y:(fit.y + ay * fit.h) * H};
+  }).sort((a, b) => a.y - b.y);
+  for (const r of rows){
+    const hide = mob && MOB_SKIP.has(r.n.k);
+    r.n.lb.style.display = hide ? "none" : ""; r.n.ln.style.display = r.n.dot.style.display = hide ? "none" : "";
+    if (hide) continue;
+    const ly = Math.max(r.y, lastY + 26, 92); lastY = ly;            // giãn dòng để nhãn không chồng
+    const lw = r.n.lb.offsetWidth, lx = mob ? W - 16 - lw : Math.min(r.x + 64, W - 120 - lw);
+    r.n.lb.style.transform = `translate(${lx}px,${ly - 7}px)`;
+    r.n.ln.setAttribute("x1", r.x); r.n.ln.setAttribute("y1", r.y); r.n.ln.setAttribute("x2", lx - 10); r.n.ln.setAttribute("y2", ly);
+    r.n.dot.setAttribute("cx", r.x); r.n.dot.setAttribute("cy", r.y);
+  }
+}
+
+/* ---------- thước chương ---------- */
+const RAIL = [.1, .28, .52, .7, .86, 1], railEls = $$("#rail span");
+function rail(){ let on = -1; RAIL.forEach((t, i) => { if (st.p >= t - .07) on = i; }); railEls.forEach((e, i) => e.classList.toggle("on", i === on)); }
+
+addEventListener("resize", () => { resize(); ScrollTrigger.refresh(); });
+resize();
+
+let lastP = -1;
+gsap.ticker.add(() => {
+  if (document.hidden) return;
+  if (st.p !== lastP || dirty){ draw(); if (!reduce) beats(); placeNotes(); rail(); lastP = st.p; dirty = false; }
+});
+
+/* ---------- giảm chuyển động: phim thành dãy ảnh tĩnh ---------- */
+function staticFilm(){
+  const S = SETS[pickVar() === "mob" ? "mob" : "desk"];
+  $$(".chap").forEach(c => { const i = Math.round(+c.dataset.f * (S.n - 1)), im = new Image();
+    im.src = S.dir + String(i + 1).padStart(4, "0") + ".webp"; im.alt = ""; im.loading = "lazy"; c.prepend(im); });
+}
+
+/* ---------- cuộn mượt: Lenis + scrub có trễ ---------- */
+let lenis = null;
+if (!reduce){ lenis = new Lenis({lerp:.07, smoothWheel:true}); lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); lenis.stop(); }
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const el = $(a.getAttribute("href")); if (!el) return; e.preventDefault(); lenis ? lenis.scrollTo(el, {duration:1.6}) : el.scrollIntoView(); }));
+
+/* Chữ từng chương, chú thích, lớp tối: tính thẳng từ st.p (không dùng tween), nên cuộn nhảy cóc
+   hay cuộn ngược vẫn đúng. Mỗi dòng: [phần tử, bắt đầu hiện, hiện đủ, bắt đầu ẩn, ẩn hẳn]. */
+const BEATS = [["#c0", -1, 0, .05, .08], ["#c1", .095, .12, .17, .195], ["#c2", .225, .25, .33, .355], ["#c3", .445, .47, .575, .6],
+  ["#c4", .655, .68, .755, .78], ["#c5", .805, .83, .905, .93], ["#c6", .955, .98, 2, 3]].map(([s, a, b, c, d]) => ({el:$(s), a, b, c, d}));
+const ramp = (p, a, b, c, d) => p < a || p > d ? 0 : p < b ? (p - a) / (b - a) : p <= c ? 1 : 1 - (p - c) / (d - c);
+const ease = x => x * x * (3 - 2 * x);
+function beats(){
+  const p = st.p;
+  for (const k of BEATS){
+    const v = ease(ramp(p, k.a, k.b, k.c, k.d)), leaving = p > k.c;
+    k.el.style.opacity = v; k.el.style.visibility = v > .001 ? "visible" : "hidden";
+    k.el.style.setProperty("--dy", ((1 - v) * (leaving ? -16 : 24)).toFixed(1) + "px");
+  }
+  const n = ease(ramp(p, .465, .485, .56, .58)); notes.style.opacity = n; notes.style.visibility = n > .001 ? "visible" : "hidden";
+  $("#shade").style.opacity = ease(ramp(p, .64, .67, .76, .79));
+}
+function buildFilm(){
+  // một dòng thời gian cho cả phim: chỉ đẩy st.p, scrub có trễ
+  gsap.to(st, {p:1, ease:"none", scrollTrigger:{trigger:"#film", start:"top top", end:"bottom bottom", scrub:.6}});
+}
+
+function buildEditorial(){
+  $$(".clip").forEach(fr => {
+    gsap.timeline({scrollTrigger:{trigger:fr, start:"top 85%", end:"top 30%", scrub:.6}})
+      .to(fr, {clipPath:"inset(0 0% 0 0)", ease:"power2.inOut", duration:1}, 0)
+      .to(fr.querySelector("img"), {scale:1, ease:"power2.out", duration:1}, 0);
+    gsap.fromTo(fr.querySelector("img"), {yPercent:-4}, {yPercent:4, ease:"none", scrollTrigger:{trigger:fr, start:"top bottom", end:"bottom top", scrub:.6}});
+  });
+  $$(".reveal").forEach(el => gsap.to(el, {opacity:1, y:0, duration:1.3, ease:"sine.out", scrollTrigger:{trigger:el, start:"top 88%"}}));
+}
+
+if (reduce) staticFilm(); else { buildFilm(); buildEditorial(); }
+// nav có nền khi đã qua khỏi phim (chữ tạp chí trôi bên dưới)
+const navSolid = () => $("nav").classList.toggle("solid", scrollY > $("#film").offsetTop + $("#film").offsetHeight - innerHeight * .9);
+addEventListener("scroll", navSolid, {passive:true}); navSolid();
+
+/* ---------- mở màn ---------- */
+function progress(x){ const b = $("#preBar"); if (b) b.style.transform = `scaleX(${Math.min(1, x)})`; if (x >= 1) openPage(); }
+function openPage(){
+  if (window.__opened) return; window.__opened = true;
+  const pre = $("#pre"); document.body.classList.remove("loading"); lenis?.start(); ScrollTrigger.refresh();
+  if (pre) gsap.to(pre, {opacity:0, duration:reduce ? 0 : .8, ease:"sine.inOut", onComplete:() => pre.remove()});
+  if (!reduce) gsap.from("#c0 .ln>span", {yPercent:110, duration:1.4, ease:"power3.out", stagger:.12, delay:.2});
+  if (!reduce) gsap.from("#c0 p, #c0 .hint, #c0 .cap", {opacity:0, y:16, duration:1.2, ease:"sine.out", stagger:.1, delay:.5});
+}
+if (reduce) openPage();
+})();
+</script>
+</body>
+</html>
